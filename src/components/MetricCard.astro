@@ -1,0 +1,9 @@
+---
+interface Props { value: string; label: string; detail?: string; dark?: boolean; class?: string }
+const { value, label, detail, dark = false, class: className = '' } = Astro.props;
+---
+<div data-metric class:list={['pt-5', dark ? 'rule-dark' : 'rule', className]}>
+  <p class="serif-nums font-serif text-figure font-light">{value}</p>
+  <p class="mt-4 max-w-[20rem] font-medium leading-snug">{label}</p>
+  {detail && <p class:list={['note mt-2 max-w-[20rem]', dark ? 'text-pearl/75' : 'text-charcoal']}>{detail}</p>}
+</div>

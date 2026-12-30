@@ -1,0 +1,10 @@
+---
+import { site } from '@/lib/site';
+import { day } from '@/lib/pages';
+interface Props { published: Date; updated: Date; class?: string }
+const { published, updated, class: className = '' } = Astro.props;
+const long = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<p class:list={['note text-charcoal', className]}>
+  By {site.author}. Published <time datetime={day(published)}>{long(published)}</time>{day(updated) !== day(published) && <Fragment>, updated <time datetime={day(updated)}>{long(updated)}</time></Fragment>}.
+</p>

@@ -1,0 +1,99 @@
+---
+interface Props { query?: string }
+const { query = '' } = Astro.props;
+---
+<form action="/search" method="get" role="search" class="relative max-w-3xl" data-search
+  toolname="search_velbay" tooldescription="Search Velbay for residences, prices, payment plans, amenities, Al Reem Island, Golden Visa and tax answers." toolautosubmit>
+  <label for="search-q" class="note text-charcoal">Search residences, prices, places and rules</label>
+  <div class="mt-1 flex items-end gap-4">
+    <input id="search-q" name="q" type="search" value={query} required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search"
+      class="field field-light !text-[1.35rem]" toolparamdescription="Words to find, for example: payment plan"
+      role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-options" />
+    <button type="submit" class="btn-ink shrink-0">Search</button>
+  </div>
+  <ul id="search-options" role="listbox" aria-label="Suggestions" hidden class="absolute inset-x-0 top-full z-20 mt-2 border border-slate/20 bg-pearl shadow-lg"></ul>
+  <p class="sr-only" role="status" data-search-status></p>
+</form>
+
+<script>
+  type Hit = { title: string; kind: string; url: string };
+  document.querySelectorAll<HTMLFormElement>('[data-search]').forEach((form) => {
+    const input = form.querySelector('input')!;
+    const box = form.querySelector<HTMLUListElement>('[role="listbox"]')!;
+    const status = form.querySelector('[data-search-status]')!;
+    let active = -1;
+    let timer = 0;
+    let request: AbortController | undefined;
+
+    const find = async (q: string, limit: number, signal?: AbortSignal): Promise<Hit[]> => {
+      const res = await fetch(`/api/search?${new URLSearchParams({ q, limit: String(limit) })}`, { signal });
+      if (!res.ok) throw new Error(`search answered ${res.status}`);
+      return (await res.json()).results;
+    };
+    const mark = (next: number) => {
+      active = next;
+      [...box.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === active)));
+      if (active < 0) return input.removeAttribute('aria-activedescendant');
+      input.setAttribute('aria-activedescendant', box.children[active].id);
+      box.children[active].scrollIntoView({ block: 'nearest' });
+    };
+    const close = () => {
+      clearTimeout(timer);
+      request?.abort();
+      box.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      mark(-1);
+    };
+    const go = (li: Element) => window.location.assign(li.getAttribute('data-href')!);
+    const show = (hits: Hit[]) => {
+      box.replaceChildren(...hits.map((h, i) => {
+        const li = document.createElement('li');
+        const kind = document.createElement('span');
+        li.id = `search-option-${i}`;
+        li.role = 'option';
+        // Stay on the host being browsed, whatever address the site was built for.
+        const url = new URL(h.url);
+        li.dataset.href = url.pathname + url.hash;
+        li.className = 'flex cursor-pointer items-baseline justify-between gap-6 px-5 py-3 hover:bg-alabaster aria-selected:bg-slate aria-selected:text-pearl';
+        kind.className = 'note shrink-0';
+        kind.textContent = h.kind;
+        li.append(h.title, kind);
+        return li;
+      }));
+      mark(-1);
+      box.hidden = !hits.length;
+      input.setAttribute('aria-expanded', String(!!hits.length));
+      status.textContent = hits.length ? `${hits.length} suggestions` : 'No suggestions';
+    };
+
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      request?.abort();
+      const q = input.value.trim();
+      if (q.length < 2) return close();
+      timer = window.setTimeout(async () => {
+        request = new AbortController();
+        try { show(await find(q, 6, request.signal)); } catch { /* aborted, or offline: the form still submits */ }
+      }, 120);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (box.hidden) return;
+      const n = box.children.length;
+      if (e.key === 'ArrowDown') mark((active + 1) % n);
+      else if (e.key === 'ArrowUp') mark((active <= 0 ? n : active) - 1);
+      else if (e.key === 'Enter' && active >= 0) go(box.children[active]);
+      else if (e.key === 'Escape') close();
+      else return;
+      e.preventDefault();
+    });
+    box.addEventListener('mousedown', (e) => e.preventDefault()); // keep focus in the field
+    box.addEventListener('click', (e) => { const li = (e.target as Element).closest('li'); if (li) go(li); });
+    input.addEventListener('blur', close);
+    form.addEventListener('submit', (e) => {
+      close();
+      if (!e.agentInvoked || !e.respondWith) return;
+      e.preventDefault();
+      e.respondWith(find(input.value, 8));
+    });
+  });
+</script>

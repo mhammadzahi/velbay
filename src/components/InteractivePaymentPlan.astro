@@ -1,0 +1,79 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { aed, aedM } from '@/lib/format';
+interface Props { project: CollectionEntry<'projects'>['data'] }
+const { project } = Astro.props;
+const { units, paymentPlan: plan, fees } = project;
+const price = units[0].priceFrom;
+let running = 0;
+const rows = plan.map((s) => ({ ...s, cumulative: (running += s.percent) }));
+const before = plan.slice(0, -1).reduce((n, s) => n + s.percent, 0);
+---
+<div data-plan data-registration={fees.registrationPercent} data-admin={fees.administration}>
+  <fieldset>
+    <legend class="mb-4 font-medium">Show the plan for</legend>
+    <div class="grid grid-cols-2 border-l border-t border-slate/25 lg:grid-cols-4">
+      {units.map((u, i) => (
+        <label class="relative cursor-pointer border-b border-r border-slate/25 p-4 transition-colors duration-300 hover:bg-alabaster has-[:checked]:bg-slate has-[:checked]:text-pearl has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-bronze sm:p-5">
+          <input class="sr-only" type="radio" name="plan-unit" value={u.id} data-price={u.priceFrom} checked={i === 0} />
+          <span class="block font-serif text-[1.25rem] leading-tight sm:text-[1.4rem]">{u.name}</span>
+          <span class="nums mt-1 block text-[0.875rem]">from {aedM(u.priceFrom)}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="mt-10 flex h-16 gap-px" aria-hidden="true">
+    {plan.map((s, i) => (
+      <div class:list={['nums flex items-end p-1.5 text-[0.75rem] font-medium sm:p-2 sm:text-[0.8125rem]', i === plan.length - 1 ? 'bg-sand text-night' : 'bg-canal text-pearl']} style={`flex:${s.percent} 1 0`}>
+        <span class:list={[s.percent < 10 && 'max-sm:hidden']}>{s.percent}%</span>
+      </div>
+    ))}
+  </div>
+  <p class="note mt-3 flex justify-between gap-4 text-charcoal"><span>{before}% during construction</span><span>{100 - before}% on handover</span></p>
+
+  <div class="mt-8">
+    <table class="ledger">
+      <caption class="sr-only">Payment schedule for {project.name}, 40/60 plan</caption>
+      <thead><tr><th scope="col">Payment</th><th scope="col" class="max-sm:hidden">Due</th><th scope="col">Share</th><th scope="col" class="max-sm:hidden">Paid to date</th><th scope="col" class="!text-right">Amount</th></tr></thead>
+      <tbody>
+        {rows.map((s) => (
+          <tr>
+            <th scope="row" class="!py-4">{s.label}<span class="mt-1 block font-sans text-[0.875rem] font-normal text-charcoal sm:hidden">{s.due}</span></th>
+            <td class="!py-4 max-sm:hidden">{s.due}</td><td class="!py-4">{s.percent}%</td><td class="!py-4 max-sm:hidden">{s.cumulative}%</td>
+            <td class="whitespace-nowrap !py-4 !text-right font-medium" data-percent={s.percent}>{aed((price * s.percent) / 100)}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td class="max-sm:hidden"></td><td>100%</td><td class="max-sm:hidden"></td><td class="whitespace-nowrap !text-right" data-percent="100">{aed(price)}</td></tr></tfoot>
+    </table>
+  </div>
+
+  <dl class="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-3">
+    <div class="rule pt-4"><dt class="note text-charcoal">Registration fee, {fees.registrationPercent}%</dt><dd class="nums mt-1 text-[1.125rem] font-medium" data-registration-out>{aed((price * fees.registrationPercent) / 100)}</dd></div>
+    <div class="rule pt-4"><dt class="note text-charcoal">Administration fees</dt><dd class="nums mt-1 text-[1.125rem] font-medium">{aed(fees.administration)}</dd></div>
+    <div class="rule pt-4"><dt class="note text-charcoal">Token to reserve a preferred unit</dt><dd class="nums mt-1 text-[1.125rem] font-medium">{aed(fees.bookingToken)}</dd></div>
+  </dl>
+  <p class="note mt-6 max-w-2xl text-charcoal">Amounts use the starting price of each residence. ADGM rules charge the registration fee to the seller, so check your contract for who pays it.</p>
+  <p class="sr-only" aria-live="polite" data-plan-status></p>
+</div>
+
+<script>
+  import { aed } from '@/lib/format';
+  document.querySelectorAll<HTMLElement>('[data-plan]').forEach((root) => {
+    const radios = root.querySelectorAll<HTMLInputElement>('input[name="plan-unit"]');
+    const status = root.querySelector('[data-plan-status]')!;
+    const render = (announce = true) => {
+      const input = [...radios].find((r) => r.checked);
+      if (!input) return;
+      const price = Number(input.dataset.price);
+      root.querySelectorAll<HTMLElement>('[data-percent]').forEach((el) => { el.textContent = aed((price * Number(el.dataset.percent)) / 100); });
+      root.querySelector('[data-registration-out]')!.textContent = aed((price * Number(root.dataset.registration)) / 100);
+      if (!announce) return;
+      status.textContent = `Schedule updated. Total ${aed(price)}.`;
+      document.dispatchEvent(new CustomEvent('velbay:unit', { detail: input.value }));
+    };
+    radios.forEach((r) => r.addEventListener('change', () => render()));
+    render(false); // browsers may restore a different selection on reload
+  });
+</script>

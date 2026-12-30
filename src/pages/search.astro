@@ -1,0 +1,39 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SearchForm from '@/components/SearchForm.astro';
+import { search } from '@/lib/search';
+
+export const prerender = false;
+
+const query = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 200);
+const hits = query ? await search(query) : [];
+const popular = ['Starting prices', 'Payment plan', 'Golden Visa', 'Registration fee', 'Schools', 'Swimming pool'];
+---
+<Layout title={query ? `${query} | Search Velbay` : 'Search Velbay | Homes, Prices and Rules in Abu Dhabi'}
+  description="Search O1 D1STRICT Tower 1 residences, prices, payment plan and amenities, Al Reem Island, and Abu Dhabi buying rules."
+  image={null} noindex={!!query}>
+  <section class="on-light wrap min-h-[80svh] pb-section pt-36 lg:pt-44">
+    <h1 class="mb-12 text-title">Search</h1>
+    <SearchForm query={query} />
+    {query ? (
+      <div class="mt-14 max-w-3xl">
+        <h2 class="text-heading">{hits.length ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'} for “${query}”` : `Nothing found for “${query}”`}</h2>
+        {!hits.length && <p class="mt-4 text-charcoal">Try fewer words, or <a class="link" href="/contact">ask an advisor</a>.</p>}
+        <ol class="mt-8">
+          {hits.map((h) => (
+            <li class="rule py-6">
+              <h3 class="text-[1.45rem] leading-snug"><a class="link" href={h.path}>{h.title}</a></h3>
+              <p class="mt-2 line-clamp-3 text-charcoal">{h.text}</p>
+              <p class="note mt-2 text-charcoal">{h.kind}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ) : (
+      <div class="mt-14 max-w-3xl">
+        <h2 class="text-heading">Often searched</h2>
+        <ul class="mt-6">{popular.map((p) => <li class="rule py-4"><a class="link" href={`/search?q=${encodeURIComponent(p)}`}>{p}</a></li>)}</ul>
+      </div>
+    )}
+  </section>
+</Layout>

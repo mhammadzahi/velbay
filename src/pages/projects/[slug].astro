@@ -1,0 +1,15 @@
+---
+import { getProjects } from '@/lib/pages';
+
+/**
+ * A project is two files with the same name: src/content/projects/<slug>.mdx for its data and
+ * src/views/projects/<slug>.astro for its page. The address is /projects/<slug> in every emirate.
+ */
+export const getStaticPaths = async () => (await getProjects()).map(({ slug }) => ({ params: { slug } }));
+
+const { slug } = Astro.params;
+const views = import.meta.glob<{ default: any }>('../../views/projects/*.astro', { eager: true });
+const View = views[`../../views/projects/${slug}.astro`]?.default;
+if (!View) throw new Error(`src/views/projects/${slug}.astro is missing: "${slug}" is in the content but has no page.`);
+---
+<View />

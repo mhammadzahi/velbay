@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply scroll-smooth bg-pearl text-slate antialiased; scroll-padding-top: 7rem; -webkit-text-size-adjust: 100%; }
+  body { @apply font-sans text-[1rem] leading-[1.7]; font-variant-numeric: lining-nums; }
+  h1, h2, h3, h4 { @apply font-serif font-normal; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .grid > * { min-width: 0; } /* let wide tables scroll inside their cell */
+  :focus-visible { outline: 2px solid theme('colors.sand'); outline-offset: 4px; }
+  .on-light :focus-visible, .on-light:focus-visible { outline-color: theme('colors.bronze'); }
+  ::selection { background: theme('colors.sand'); color: theme('colors.night'); }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-gutter; }
+  .rule { @apply border-t border-slate/20; }
+  .rule-dark { @apply border-t border-pearl/20; }
+  .nums { font-variant-numeric: lining-nums tabular-nums; }
+  .serif-nums { font-variant-numeric: lining-nums; }
+  .note { @apply text-[0.8125rem] leading-relaxed; }
+
+  .btn { @apply inline-flex min-h-[3.25rem] items-center justify-center border px-8 text-[0.875rem] font-medium tracking-[0.03em] transition-colors duration-300; }
+  .btn-gold { @apply btn border-sand bg-sand text-night hover:border-pearl hover:bg-pearl; }
+  .btn-ink { @apply btn border-slate bg-slate text-pearl hover:border-canal hover:bg-canal; }
+  .btn-line { @apply btn border-current hover:bg-pearl hover:text-night; }
+
+  .link { @apply underline decoration-sand decoration-1 underline-offset-[0.4em] transition-[text-underline-offset,text-decoration-thickness] duration-300 hover:decoration-2; }
+
+  /* Ruled ledger table: used for every data set on the site. */
+  .ledger { @apply w-full border-collapse text-left; }
+  .ledger caption { @apply pb-5 text-left font-serif text-heading; }
+  .ledger thead th { @apply border-b border-current pb-3 pr-6 align-bottom text-[0.8125rem] font-medium; }
+  .ledger tbody th { @apply py-5 pr-6 text-left align-baseline font-serif text-[1.35rem] font-medium leading-tight; }
+  .ledger tbody td { @apply nums py-5 pr-6 align-baseline; }
+  .ledger tbody tr, .ledger tfoot tr { @apply border-b border-slate/15; }
+  .ledger-dark tbody tr, .ledger-dark tfoot tr { @apply border-pearl/20; }
+  .ledger tfoot th, .ledger tfoot td { @apply nums py-5 pr-6 text-left font-medium; }
+  .ledger th:last-child, .ledger td:last-child { @apply pr-0; }
+
+  .field { @apply block w-full border-0 border-b border-pearl/45 bg-transparent px-0 py-3 text-[1rem] text-pearl transition-colors duration-200 placeholder:text-pearl/60 hover:border-pearl focus:border-sand focus:outline-none focus:ring-0; }
+  .field::-webkit-search-cancel-button { filter: grayscale(1); }
+  .field:focus-visible { box-shadow: 0 1px 0 0 theme('colors.sand'); }
+  .field[aria-invalid='true'] { @apply border-[#F0A08C]; }
+  select.field { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23C5A87C' stroke-width='1.3'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.1rem center / 0.75rem; }
+  select.field option { @apply bg-slate text-pearl; }
+  .field-light { @apply border-slate/45 text-slate placeholder:text-charcoal hover:border-slate focus:border-bronze; }
+  select.field-light option { @apply bg-pearl text-slate; }
+
+  /* Long-form MDX. */
+  .prose-editorial { @apply max-w-measure text-[1.0625rem] leading-[1.8] text-charcoal; }
+  .prose-editorial > p:first-of-type { @apply mb-8 font-serif text-lede text-slate; }
+  .prose-editorial h2 { @apply mb-4 mt-14 text-heading text-slate; }
+  .prose-editorial h3 { @apply mb-2 mt-9 text-[1.5rem] leading-tight text-slate; }
+  .prose-editorial p { @apply mb-5; }
+  .prose-editorial strong { @apply font-semibold text-slate; }
+  .prose-editorial a { @apply link text-slate; }
+}

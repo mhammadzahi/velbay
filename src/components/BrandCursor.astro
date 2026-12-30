@@ -1,0 +1,114 @@
+---
+/** Dot and trailing ring for a mouse. Without JavaScript, on touch and in text fields the normal cursor stays. */
+---
+<div aria-hidden="true" data-brand-cursor="dot"></div>
+<div aria-hidden="true" data-brand-cursor="ring"></div>
+
+<style is:global>
+  [data-brand-cursor] {
+    position: fixed; top: 0; left: 0; z-index: 100; border-radius: 9999px; pointer-events: none; opacity: 0;
+    transition: opacity 0.2s ease, scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+  }
+  [data-brand-cursor='dot'] { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: theme('colors.bronze'); }
+  [data-brand-cursor='ring'] { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1px solid theme('colors.bronze / 45%'); }
+
+  html[data-cursor], html[data-cursor] * { cursor: none !important; }
+  html[data-cursor] :is(input:not([type='radio'], [type='checkbox'], [type='range']), textarea, [contenteditable='true'], iframe) { cursor: auto !important; }
+  html[data-cursor] [data-brand-cursor] { opacity: 1; }
+
+  html[data-cursor-hover] [data-brand-cursor='dot'] { scale: 0.5; }
+  html[data-cursor-hover] [data-brand-cursor='ring'] { scale: 1.5; background: theme('colors.bronze / 8%'); }
+  html[data-cursor-down] [data-brand-cursor='ring'] { scale: 0.85; }
+  /* The faint edge keeps the white dot visible on pale parts of a photograph. */
+  html[data-cursor-dark] [data-brand-cursor='dot'] { background: #fff; box-shadow: 0 0 0 1px theme('colors.night / 25%'); }
+  html[data-cursor-dark] [data-brand-cursor='ring'] { border-color: rgb(255 255 255 / 0.6); }
+  html[data-cursor-dark][data-cursor-hover] [data-brand-cursor='ring'] { background: rgb(255 255 255 / 0.12); }
+  html[data-cursor-hidden] [data-brand-cursor] { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) { [data-brand-cursor] { transition: none !important; } }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const dot = document.querySelector<HTMLElement>('[data-brand-cursor="dot"]')!;
+  const ring = document.querySelector<HTMLElement>('[data-brand-cursor="ring"]')!;
+  const usable = matchMedia('(any-hover: hover) and (any-pointer: fine) and (forced-colors: none)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const HOVER = 'a, button, [role="button"], [role="option"], label, summary, select, input:is([type="radio"], [type="checkbox"], [type="range"])';
+  const NATIVE = 'input:not([type="radio"], [type="checkbox"], [type="range"]), textarea, [contenteditable="true"], iframe';
+  // The nearest surface decides the colour, so both kinds are listed.
+  const DARK = '.bg-night, .bg-slate, .bg-canal, .btn-ink, .site-header[data-overlay]:not([data-solid]), [data-plan] label:has(:checked)';
+  const LIGHT = '.bg-pearl, .bg-alabaster, .bg-sand, .on-light, .btn-gold, .site-header';
+
+  let x = 0, y = 0, ringX = 0, ringY = 0;
+  let frame = 0, last = 0, queued = 0;
+
+  const put = (el: HTMLElement, px: number, py: number) => { el.style.translate = `${px}px ${py}px`; };
+  const flag = (name: string, on: boolean) => { if (root.hasAttribute(name) !== on) root.toggleAttribute(name, on); };
+
+  const follow = (now: number) => {
+    // 18% of the distance per frame at 60 Hz, and the same speed at any other rate.
+    const k = calm.matches ? 1 : 1 - Math.pow(1 - 0.18, (now - last) / 16.67);
+    last = now;
+    ringX += (x - ringX) * k;
+    ringY += (y - ringY) * k;
+    const there = Math.abs(x - ringX) < 0.1 && Math.abs(y - ringY) < 0.1;
+    if (there) { ringX = x; ringY = y; }
+    put(ring, ringX, ringY);
+    frame = there ? 0 : requestAnimationFrame(follow);
+  };
+
+  const look = (el: Element | null) => {
+    // A modal dialog sits above everything in <body>, so the cursor moves inside it.
+    const host = document.querySelector('dialog:modal') ?? document.body;
+    if (dot.parentElement !== host) host.append(dot, ring);
+    flag('data-cursor-hidden', !el || el.matches(NATIVE));
+    flag('data-cursor-hover', !!el?.closest(HOVER));
+    flag('data-cursor-dark', !!el?.closest(`${DARK}, ${LIGHT}`)?.matches(DARK));
+  };
+  /** The page can change under a still pointer: scrolling, a menu opening or closing. */
+  const relook = () => {
+    if (queued || !root.hasAttribute('data-cursor')) return;
+    queued = requestAnimationFrame(() => { queued = 0; look(document.elementFromPoint(x, y)); });
+  };
+  const off = () => {
+    for (const name of ['data-cursor', 'data-cursor-hover', 'data-cursor-down', 'data-cursor-dark', 'data-cursor-hidden']) root.removeAttribute(name);
+  };
+
+  const move = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return off();
+    x = e.clientX;
+    y = e.clientY;
+    put(dot, x, y);
+    if (!root.hasAttribute('data-cursor') || calm.matches) {
+      ringX = x; ringY = y;
+      put(ring, x, y);
+      flag('data-cursor', true);
+    } else if (!frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(follow);
+    }
+    look(e.target instanceof Element ? e.target : null);
+  };
+  const down = (e: PointerEvent) => { if (e.pointerType === 'mouse') flag('data-cursor-down', true); else off(); };
+  const up = () => flag('data-cursor-down', false);
+  const leave = () => flag('data-cursor-hidden', true);
+
+  let stop: AbortController | undefined;
+  const sync = () => {
+    stop?.abort();
+    off();
+    if (!usable.matches) return;
+    const { signal } = (stop = new AbortController());
+    const passive = { signal, passive: true };
+    window.addEventListener('pointermove', move, passive);
+    window.addEventListener('pointerdown', down, passive);
+    window.addEventListener('pointerup', up, passive);
+    window.addEventListener('pointercancel', up, passive);
+    root.addEventListener('pointerleave', leave, passive);
+    for (const type of ['scroll', 'click', 'keyup', 'close']) window.addEventListener(type, relook, { ...passive, capture: true });
+  };
+  usable.addEventListener('change', sync);
+  sync();
+</script>

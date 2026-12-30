@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { developers, developersConfirmed } from '@/lib/developers';
+const show = developersConfirmed || import.meta.env.DEV;
+const width = (d: (typeof developers)[number]) => Math.round((d.logo!.width / d.logo!.height) * d.height!);
+---
+{show && (
+  <section class="bg-night text-pearl" aria-labelledby="developers-heading">
+    <div class="wrap py-20">
+      <div class="mb-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4">
+        <h2 id="developers-heading" class="text-heading">Leading Real Estate Developers</h2>
+        <fieldset class="pause note text-pearl/80">
+          <label class="flex min-h-[2.75rem] cursor-pointer items-center gap-3"><input type="checkbox" class="h-4 w-4 accent-sand" />Pause the logos</label>
+        </fieldset>
+      </div>
+      <div class="view">
+        <div class="track">
+          {[false, true].map((copy) => (
+            <ul class="set" aria-hidden={copy ? 'true' : undefined}>
+              {developers.map((d) => (
+                <li class="flex h-24 items-center justify-center px-4">
+                  {d.logo
+                    ? <Image src={d.logo} alt={copy ? '' : d.name} width={width(d)} height={d.height} densities={d.logo.format === 'svg' ? undefined : [1, 2]} loading="lazy" decoding="async" />
+                    : <span class="text-center font-serif text-[1.5rem] leading-tight">{d.name}</span>}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .view { --shown: 2; container-type: inline-size; overflow: hidden; }
+  .track { display: flex; width: max-content; animation: slide 35s linear infinite; }
+  .set { display: flex; }
+  .set li { width: calc(100cqw / var(--shown)); }
+  section:has(.view:hover, :focus-visible, .pause :checked) .track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (min-width: 1024px) { .view { --shown: 6; } }
+  @media (prefers-reduced-motion: reduce) {
+    .track { width: auto; animation: none !important; }
+    .set { flex-wrap: wrap; justify-content: center; }
+    .set[aria-hidden], .pause { display: none; }
+  }
+</style>

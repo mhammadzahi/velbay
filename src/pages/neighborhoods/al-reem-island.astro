@@ -1,0 +1,131 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Figure from '@/components/Figure.astro';
+import DefinitionList from '@/components/DefinitionList.astro';
+import DistrictLedger from '@/components/DistrictLedger.astro';
+import MetricCard from '@/components/MetricCard.astro';
+import Faq from '@/components/Faq.astro';
+import Byline from '@/components/Byline.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { adgm, adgmSources } from '@/lib/market';
+import { article, breadcrumbs, faqPage, reemPlace } from '@/lib/schema';
+import almaryah from '@/assets/area/al-maryah.jpg';
+import campus from '@/assets/area/campus.jpg';
+import promenade from '@/assets/area/promenade.jpg';
+import mangroves from '@/assets/area/mangroves.jpg';
+import family from '@/assets/area/family.jpg';
+import waterfront from '@/assets/o1/waterfront.jpg';
+
+const entry = (await getEntry('neighborhoods', 'al-reem-island'))!;
+const n = entry.data;
+const { Content } = await entry.render();
+const dates = { published: n.published!, updated: n.updated! };
+const districts = (await getCollection('neighborhoods')).sort((a, b) => a.data.order - b.data.order);
+const owners = [
+  { title: 'Families stay local', text: 'International schools, a university and a hospital are on the island.' },
+  { title: 'Tenants close to work', text: 'ADGM and Al Maryah’s offices are minutes away, and Al Reem is itself part of ADGM.' },
+  { title: 'Faster trips out', text: 'Direct E12 bridges today, and a planned 30-minute rail link to Dubai.' },
+  { title: 'More to do nearby', text: 'Saadiyat’s museums and Yas’s parks keep adding reasons to live here.' },
+];
+const maryah = [
+  { title: 'ADGM Square', text: 'Home of Abu Dhabi Global Market and the Abu Dhabi Securities Exchange. More than 12,000 people work in its four towers and the hospital beside The Galleria.' },
+  { title: 'The Galleria', text: '400 stores, including 100 restaurants and cafés, and one of the Middle East’s highest concentrations of luxury brands.' },
+  { title: 'Cleveland Clinic Abu Dhabi', text: 'A multi-specialty hospital created by Mubadala and the US-based Cleveland Clinic.' },
+  { title: 'Hotels and promenade', text: 'Four Seasons Hotel Abu Dhabi and Rosewood Abu Dhabi, linked by a waterfront promenade of cafés.' },
+];
+const culture = [
+  { title: 'Saadiyat Cultural District, 15–20 min', places: ['Louvre Abu Dhabi', 'Zayed National Museum', 'Guggenheim Abu Dhabi', 'Natural History Museum Abu Dhabi', 'teamLab Phenomena Abu Dhabi'] },
+  { title: 'Yas Island, 30–35 min', places: ['Ferrari World Abu Dhabi', 'Warner Bros. World Abu Dhabi', 'SeaWorld Yas Island and Yas Waterworld', 'Yas Marina Circuit, home of the Abu Dhabi Grand Prix', 'Disneyland Abu Dhabi, planned for 2030–2032'] },
+];
+---
+<Layout title={n.seoTitle!} description={n.seoDescription!} dates={dates} image={waterfront} type="article"
+  schema={[article({ ...dates, path: '/neighborhoods/al-reem-island', headline: 'Al Reem Island', description: n.seoDescription! }), reemPlace(n), breadcrumbs([{ name: n.name, path: '/neighborhoods/al-reem-island' }]), faqPage(n.faqs)]}>
+
+  <section class="on-light wrap grid gap-10 pb-section pt-36 lg:grid-cols-12 lg:pt-44">
+    <h1 class="text-hero font-light lg:col-span-7">Al Reem Island</h1>
+    <p class="max-w-measure self-end font-serif text-lede text-charcoal lg:col-span-5">{n.summary}</p>
+    <Figure src={n.image!} alt="Kayakers on the turquoise water off Al Reem Island, with white residential towers behind the beach" class="-mx-gutter lg:col-span-12" frame="aspect-[4/3] sm:aspect-[21/9]" position="50% 60%" eager />
+  </section>
+
+  <section class="on-light wrap grid gap-12 pb-section lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7"><div class="prose-editorial"><Content /></div><Byline {...dates} class="mt-8" /></div>
+    <div id="drive-times" class="lg:col-span-5">
+      <table class="ledger">
+        <caption>Drive times from Al Reem</caption>
+        <thead class="sr-only"><tr><th scope="col">Destination</th><th scope="col">By car</th></tr></thead>
+        <tbody>{n.driveTimes.map((d) => <tr class="first:border-t"><th scope="row" class="!py-4">{d.place}</th><td class="whitespace-nowrap !py-4 !text-right font-medium">{d.time}</td></tr>)}</tbody>
+      </table>
+      <Figure src={promenade} alt="Residents walking and cycling along a palm-lined waterfront promenade" class="mt-12" frame="aspect-[4/3]" position="20% 50%" sizes="(min-width: 1024px) 40vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="bg-night text-pearl">
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 class="text-title">Rules international investors already know</h2>
+        <p class="mt-6 max-w-md text-pearl/80">Since 2023 Al Reem Island has been part of Abu Dhabi Global Market, the capital’s international financial centre, with its own legal system.</p>
+        <p class="note mt-8 max-w-md text-pearl/75">{adgmSources}</p>
+      </div>
+      <DefinitionList items={adgm} dark class="lg:col-span-7" />
+    </div>
+  </section>
+
+  <section class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+    <Figure src={almaryah} alt="Hotel towers and the waterfront promenade of Al Maryah Island" class="lg:col-span-6 lg:-ml-gutter" frame="aspect-[4/3] lg:aspect-auto lg:h-full" position="60% 50%" sizes="(min-width: 1024px) 50vw, 100vw" />
+    <div class="lg:col-span-6">
+      <h2 class="mb-10 text-title">Across the bridge, Al Maryah</h2>
+      <DefinitionList items={maryah} />
+    </div>
+  </section>
+
+  <section id="schools-healthcare" class="on-light bg-alabaster">
+    <div class="wrap py-section">
+      <h2 class="mb-14 text-title">Schools and healthcare</h2>
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-12">
+        {([['Education', n.education], ['Healthcare', n.healthcare]] as const).map(([title, list]) => (
+          <table class="ledger h-fit lg:col-span-4">
+            <caption>{title}</caption>
+            <thead class="sr-only"><tr><th scope="col">Name</th></tr></thead>
+            <tbody>{list.map((x) => <tr class="first:border-t"><th scope="row">{x.name}<span class="mt-1 block font-sans text-[0.9375rem] font-normal text-charcoal">{x.note}</span></th></tr>)}</tbody>
+          </table>
+        ))}
+        <Figure src={campus} alt="Domed campus building and gardens on Al Reem Island" class="lg:col-span-4" frame="aspect-[4/5]" sizes="(min-width: 1024px) 33vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-4"><h2 class="text-title">Museums one way, race weekends the other</h2></div>
+    {culture.map((c) => (
+      <div class="lg:col-span-4"><h3 class="mb-4 text-[1.5rem] leading-tight">{c.title}</h3><ul>{c.places.map((x) => <li class="rule py-3">{x}</li>)}</ul></div>
+    ))}
+  </section>
+
+  <Figure src={mangroves} alt="Aerial view over the Abu Dhabi mangroves with a flock of birds" frame="aspect-[4/3] sm:aspect-[21/8]" />
+
+  <section class="on-light wrap py-section">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="space-y-12 lg:col-span-5">
+        <h2 class="text-title">Abu Dhabi’s most traded district</h2>
+        <MetricCard value="AED 29.9bn" label="About USD 8.1bn of transactions in nine months" detail="More than any other district, with about 6,100 sales (ADREC)." />
+        <MetricCard value="+18–22%" label="Annual rise in apartment prices" detail="As measured by two independent consultancies in 2026. Not a guide to future returns." />
+      </div>
+      <DistrictLedger districts={districts.map((d) => ({ ...d.data, slug: d.slug, hasPage: false }))} class="lg:col-span-7" />
+    </div>
+  </section>
+
+  <section class="on-light bg-alabaster">
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h2 class="mb-10 text-title">What the location means for owners</h2>
+        <DefinitionList items={owners} />
+        <a href="/projects/o1-district-tower-1" class="btn-ink mt-8">See O1 D1STRICT Tower 1</a>
+      </div>
+      <Figure src={family} alt="A family walking past planted frontages in warm light" class="lg:col-span-5 lg:-mr-gutter" frame="aspect-[4/5]" sizes="(min-width: 1024px) 45vw, 100vw" />
+    </div>
+  </section>
+
+  <Faq items={n.faqs} heading="Buying on Al Reem Island" />
+  <LeadForm intent="advisor" heading="Speak with an advisor about Al Reem" text="Ask about the island, its freehold rules or current availability in Tower 1." />
+</Layout>

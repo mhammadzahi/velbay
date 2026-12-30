@@ -1,0 +1,48 @@
+{
+  "name": "velbay",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "node server.mjs",
+    "start": "node server.mjs",
+    "check:endpoints": "node scripts/check-endpoints.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/node": "^9.5.5",
+    "@fontsource-variable/cormorant-garamond": "^6.0.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "astro": "^5.18.2",
+    "nodemailer": "^11.4.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "autoprefixer": "^10.7.1",
+    "hast-util-to-string": "^3.0.1",
+    "postcss": "^8.5.35",
+    "rehype-parse": "^9.0.1",
+    "rehype-remark": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-stringify": "^11.0.0",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.0"
+  }
+}

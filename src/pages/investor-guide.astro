@@ -1,0 +1,108 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Figure from '@/components/Figure.astro';
+import DefinitionList from '@/components/DefinitionList.astro';
+import MetricCard from '@/components/MetricCard.astro';
+import DistrictLedger from '@/components/DistrictLedger.astro';
+import InvestmentCalculator from '@/components/InvestmentCalculator.astro';
+import Faq from '@/components/Faq.astro';
+import Byline from '@/components/Byline.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { adgm, adgmSources, buyingSteps, costs, fundamentals, goldenVisa, goldenVisaSource, market, marketSources, taxes, taxNote } from '@/lib/market';
+import { guideFaqs as faqs } from '@/lib/faqs';
+import { staticPages } from '@/lib/pages';
+import { article, breadcrumbs, faqPage } from '@/lib/schema';
+import terrace from '@/assets/area/terrace.jpg';
+import desk from '@/assets/area/desk.jpg';
+import skyline from '@/assets/area/skyline.jpg';
+import signing from '@/assets/area/signing.jpg';
+
+const project = (await getEntry('projects', 'o1-district-tower-1'))!.data;
+const districts = (await getCollection('neighborhoods')).sort((a, b) => a.data.order - b.data.order);
+const { guide } = staticPages;
+---
+<Layout title={guide.title} description={guide.description} dates={guide}
+  image={terrace} imageAlt="Three investors looking over the Abu Dhabi skyline" type="article"
+  schema={[article({ ...guide, headline: 'Buying property in Abu Dhabi, by the numbers' }), breadcrumbs([{ name: 'Investor guide', path: '/investor-guide' }]), faqPage(faqs)]}>
+
+  <section class="on-light wrap pb-section pt-36 lg:pt-44">
+    <h1 class="max-w-[16ch] text-hero font-light">Buying property in Abu Dhabi, by the numbers</h1>
+    <p class="mt-8 max-w-measure font-serif text-lede text-charcoal">Foreigners can buy freehold property in Abu Dhabi’s designated investment zones, including Al Reem Island. This guide sets out what they pay, what law protects them and how residency works.</p>
+    <Byline {...guide} class="mt-6" />
+    <Figure src={terrace} alt="Three men looking out from a terrace restaurant over the Abu Dhabi skyline" class="-mx-gutter mt-14" frame="aspect-[4/3] sm:aspect-[21/9]" eager />
+  </section>
+
+  <section id="market" class="on-light wrap pb-section">
+    <h2 class="mb-14 max-w-[18ch] text-title">The Abu Dhabi market in nine months</h2>
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{market.map((m) => <MetricCard {...m} />)}</div>
+    <p class="note mt-12 max-w-3xl text-charcoal">{marketSources}</p>
+  </section>
+
+  <section id="golden-visa" class="bg-night text-pearl">
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 class="text-title">Golden Visa: ten years of residency</h2>
+        <p class="mt-6 max-w-md text-pearl/80">The Golden Visa gives renewable UAE residency to owners of property worth AED 2 million or more. The authorities decide each application, so confirm current rules before you commit.</p>
+        <p class="note mt-6 max-w-md text-pearl/75">Source: <a class="link" href={goldenVisaSource.url} rel="noopener">{goldenVisaSource.text}</a>, checked {goldenVisaSource.checked}.</p>
+        <Figure src={skyline} alt="Mangroves in front of the Abu Dhabi skyline at sunrise" class="mt-10" frame="aspect-[3/2]" sizes="(min-width: 1024px) 40vw, 100vw" />
+      </div>
+      <DefinitionList items={goldenVisa} dark class="lg:col-span-7" />
+    </div>
+  </section>
+
+  <section class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+    <div id="tax" class="lg:col-span-6">
+      <h2 class="mb-10 text-title">What you don’t pay</h2>
+      <table class="w-full border-collapse text-left">
+        <caption class="sr-only">UAE tax for individual property owners</caption>
+        <thead><tr><th scope="col" class="note pb-3 text-charcoal">UAE tax for individual owners</th><th scope="col" class="note pb-3 text-right text-charcoal">Rate</th></tr></thead>
+        <tbody>{taxes.map((t) => <tr class="rule"><th scope="row" class="py-6 font-serif text-[1.5rem] font-normal leading-tight">{t.item}</th><td class="serif-nums py-6 text-right font-serif text-figure font-light">{t.rate}</td></tr>)}</tbody>
+      </table>
+      <p class="note rule pt-5 text-charcoal">{taxNote}</p>
+    </div>
+    <div id="costs" class="lg:col-span-6">
+      <h2 class="mb-10 text-title">What you do</h2>
+      <DefinitionList items={costs} />
+      <Figure src={desk} alt="Hands signing on a tablet beside an open property brochure" class="mt-8" frame="aspect-[2/1]" sizes="(min-width: 1024px) 45vw, 100vw" />
+    </div>
+  </section>
+
+  <section id="adgm" class="on-light bg-alabaster">
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 class="text-title">The ADGM advantage</h2>
+        <p class="mt-6 max-w-md text-charcoal">Al Reem Island joined Abu Dhabi Global Market in 2023. Property there is owned, registered and disputed under rules that international buyers recognise.</p>
+        <p class="note mt-8 max-w-md text-charcoal">{adgmSources}</p>
+        <p class="mt-6"><a class="link font-medium" href="/neighborhoods/al-reem-island">Read about Al Reem Island</a></p>
+      </div>
+      <DefinitionList items={adgm} class="lg:col-span-7" />
+    </div>
+  </section>
+
+  <section class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+    <div id="fundamentals" class="lg:col-span-5"><h2 class="mb-10 text-title">Four fundamentals</h2>
+      <ul>{fundamentals.map((f) => <li class="rule py-6"><h3 class="text-[1.5rem]">{f.title}</h3><p class="mt-2 text-charcoal">{f.text}</p></li>)}</ul>
+    </div>
+    <DistrictLedger id="districts" districts={districts.map((d) => ({ ...d.data, slug: d.slug }))} class="lg:col-span-7" />
+  </section>
+
+  <section id="calculator" class="bg-canal text-pearl">
+    <div class="wrap py-section">
+      <h2 class="mb-4 max-w-[18ch] text-title">Test a purchase in Tower 1</h2>
+      <p class="mb-14 max-w-measure text-pearl/80">Starting prices from O1 D1STRICT Tower 1. You supply the rent and growth assumptions.</p>
+      <InvestmentCalculator project={project} />
+    </div>
+  </section>
+
+  <section id="buying-steps" class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="text-title">Buying from abroad, step by step</h2>
+      <Figure src={signing} alt="Two people shaking hands over a signed folder and a set of keys" class="mt-10" frame="aspect-[4/3]" position="70% 50%" sizes="(min-width: 1024px) 40vw, 100vw" />
+    </div>
+    <DefinitionList items={buyingSteps} ordered class="lg:col-span-7" />
+  </section>
+
+  <div class="bg-alabaster"><Faq items={faqs} /></div>
+  <LeadForm intent="advisor" heading="Speak with an Abu Dhabi investment advisor" text="Bring your budget, timing and residency questions. We will reply with figures for the homes that fit." />
+</Layout>

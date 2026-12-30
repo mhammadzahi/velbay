@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { aedM, num, sqft } from '@/lib/format';
+import { day } from '@/lib/pages';
+interface Props { project: CollectionEntry<'projects'>['data']; full?: boolean }
+const { project, full = false } = Astro.props;
+---
+<div>
+  <table class="ledger">
+    <caption>{full ? `Residences at ${project.name}` : 'Starting prices'}</caption>
+    <thead><tr>
+      <th scope="col">Residence</th>
+      {full && <th scope="col" class="max-sm:hidden">Homes</th>}
+      <th scope="col" class="max-sm:hidden">Size</th>
+      <th scope="col" class="!text-right">Starting price</th>
+    </tr></thead>
+    <tbody>
+      {project.units.map((u) => (
+        <tr>
+          <th scope="row">{u.name}<span class="mt-1 block font-sans text-[0.875rem] font-normal text-charcoal">{u.detail}</span><span class="nums mt-1 block font-sans text-[0.875rem] font-normal text-charcoal sm:hidden">{sqft(u.sizeMin, u.sizeMax)}{full && `, ${u.count} homes`}</span></th>
+          {full && <td class="max-sm:hidden">{u.count}</td>}
+          <td class="whitespace-nowrap max-sm:hidden">{sqft(u.sizeMin, u.sizeMax)}</td>
+          <td class="whitespace-nowrap !text-right text-[1.125rem] font-medium">{aedM(u.priceFrom)}</td>
+        </tr>
+      ))}
+    </tbody>
+    {full && (
+      <tfoot><tr>
+        <th scope="row">Total residences</th><td class="max-sm:!text-right">{num(project.residencesTotal)}</td>
+        <td colspan="2" class="!font-normal text-charcoal max-sm:hidden">Plus {project.retail.count} retail units, {sqft(project.retail.sizeMin, project.retail.sizeMax)}</td>
+      </tr></tfoot>
+    )}
+  </table>
+  <p class="note mt-5 text-charcoal">Source: {project.developer} brochure and fact sheet. Published here <time datetime={day(project.updated)}>{project.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>. Prices may change.</p>
+</div>

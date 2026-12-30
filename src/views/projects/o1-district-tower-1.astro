@@ -1,0 +1,205 @@
+---
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Layout from '@/layouts/Layout.astro';
+import Figure from '@/components/Figure.astro';
+import UnitsTable from '@/components/UnitsTable.astro';
+import AmenitiesGrid from '@/components/AmenitiesGrid.astro';
+import InteractivePaymentPlan from '@/components/InteractivePaymentPlan.astro';
+import InvestmentCalculator from '@/components/InvestmentCalculator.astro';
+import Faq from '@/components/Faq.astro';
+import Byline from '@/components/Byline.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { breadcrumbs, faqPage, listing } from '@/lib/schema';
+import { site } from '@/lib/site';
+import { aed, aedM, num, sqft } from '@/lib/format';
+import mangroves from '@/assets/o1/mangrove-towers.jpg';
+import canal from '@/assets/o1/canal.jpg';
+import podium from '@/assets/o1/podium.jpg';
+import aerial from '@/assets/o1/aerial.jpg';
+import chauffeur from '@/assets/o1/chauffeur.jpg';
+import living from '@/assets/o1/living.jpg';
+import bedroom from '@/assets/o1/bedroom.jpg';
+import bath from '@/assets/o1/bath.jpg';
+import vanity from '@/assets/o1/vanity.jpg';
+import level02 from '@/assets/plans/level-02.jpg';
+import typical from '@/assets/plans/typical-floor.jpg';
+
+const entry = (await getEntry('projects', 'o1-district-tower-1'))!;
+const p = entry.data;
+const { Content } = await entry.render();
+const reem = (await getEntry('neighborhoods', 'al-reem-island'))!.data;
+const og = await getImage({ src: p.heroImage, width: 1200, height: 900, format: 'jpg' });
+const schema = [
+  ...listing(p, entry.slug, new URL(og.src, site.url).href),
+  breadcrumbs([{ name: p.name, path: `/projects/${entry.slug}` }]),
+  faqPage(p.faqs),
+];
+const sections = [['residences', 'Residences'], ['amenities', 'Twenty countries'], ['services', 'Services'], ['payment-plan', 'Payment plan'], ['calculator', 'Calculator'], ['fact-sheet', 'Fact sheet']];
+const facts: [string, string][] = [
+  ['Project', p.name], ['Developer', p.developer], ['Location', `${p.island}, ${p.city}`],
+  ['Coordinates', `${p.coordinates.lat}, ${p.coordinates.lng}`],
+  ['Tenure', 'Freehold, in a designated investment zone within ADGM'],
+  ['Anticipated completion', p.completion], ['Building configuration', p.configuration],
+  ['Residences', `${p.residencesTotal}: ${p.units.map((u) => `${u.count} × ${u.name.toLowerCase()}`).join(', ')}`],
+  ['Retail', `${p.retail.count} units, ${sqft(p.retail.sizeMin, p.retail.sizeMax)}`],
+  ['Townhouses', `Numbered 1 to 5, ${sqft(p.units[3].sizeMin, p.units[3].sizeMax)}`],
+  ['Amenities', '20, each inspired by a different country, plus a pool deck with sun loungers and accessible parking'],
+  ['Resident services', '45+, through a single Resident App with an integrated AI concierge in English and Arabic'],
+  ['Payment plan', '40/60'], ['Booking deposit', '5%, within 14 days of reservation'],
+  ['Registration fee', `${p.fees.registrationPercent}%`], ['Administration fees', aed(p.fees.administration)],
+  ['Reservation token', aed(p.fees.bookingToken)], ['Payment methods', p.paymentMethods.join(', ')],
+];
+---
+<Layout overlay title={p.seoTitle} description={p.seoDescription} dates={p} place={{ name: p.island, emirate: p.emirate }} image={p.heroImage} imageAlt="O1 D1STRICT Tower 1 at golden hour" schema={schema}>
+  <section class="relative flex min-h-[42rem] flex-col justify-end bg-night text-pearl lg:min-h-[92svh]">
+    <Figure src={mangroves} alt="The O1 D1STRICT towers seen from a kayak through the mangroves of Al Reem Island" class="absolute inset-0" frame="h-full" position="55% 40%" eager />
+    <div class="absolute inset-0 bg-gradient-to-t from-night via-night/35 to-night/65" aria-hidden="true"></div>
+    <div class="wrap relative pb-14 pt-40">
+      <h1 class="text-hero font-light">O1 D1STRICT <span class="block">Tower 1</span></h1>
+      <div class="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <p class="max-w-xl font-serif text-lede">{p.residencesTotal} freehold residences by {p.developer} on {p.island}, {p.city}. From {aedM(p.units[0].priceFrom)}.</p>
+        <a href="#enquire" class="btn-gold">Request brochure and availability</a>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="On this page" class="on-light border-b border-slate/15 bg-pearl">
+    <ul class="wrap flex gap-8 overflow-x-auto whitespace-nowrap py-5 text-[0.9375rem]">
+      {sections.map(([id, label]) => <li><a class="link decoration-transparent hover:decoration-sand" href={`#${id}`}>{label}</a></li>)}
+    </ul>
+  </nav>
+
+  <section class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 class="mb-10 text-title">The world is home</h2>
+      <div class="prose-editorial"><Content /></div>
+    </div>
+    <div class="space-y-6 lg:col-span-6 lg:-mr-gutter">
+      <Figure src={canal} alt="Terraced podium and palms along the turquoise canal at sunset" frame="aspect-[3/2]" sizes="(min-width: 1024px) 50vw, 100vw" />
+      <Figure src={aerial} alt="Aerial view of the rooftop pool, canal and landscaped promenade" class="ml-auto w-4/5" frame="aspect-[3/2]" sizes="(min-width: 1024px) 40vw, 80vw" caption="The podium and canal. Developer’s renders." />
+    </div>
+  </section>
+
+  <section class="on-light wrap pb-section">
+    <h2 class="mb-12 text-title">What sets the district apart</h2>
+    <ul class="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {p.differences.map((d) => <li class="rule pt-5"><h3 class="text-[1.6rem] leading-tight">{d.title}</h3><p class="mt-3 text-charcoal">{d.text}</p></li>)}
+    </ul>
+  </section>
+
+  <section id="residences" class="on-light bg-alabaster">
+    <div class="wrap py-section">
+      <UnitsTable project={p} full />
+      <div class="mt-20 space-y-20">
+        {p.units.map((u) => (
+          <article class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <div class="lg:col-span-4">
+              <h3 class="text-heading">{u.name}</h3>
+              <p class="nums mt-2 font-medium">{sqft(u.sizeMin, u.sizeMax)}, from {aedM(u.priceFrom)}</p>
+              <p class="mt-5 text-charcoal">{u.description}</p>
+              <ul class="mt-6">{u.features.map((f) => <li class="rule py-2.5 text-[0.9375rem]">{f}</li>)}</ul>
+            </div>
+            {u.plans.length > 0 ? (
+              <div class:list={['grid gap-4 lg:col-span-8', u.plans.length > 1 && 'sm:grid-cols-2']}>
+                {u.plans.map((pl) => (
+                  <div class="flex items-center justify-center bg-slate p-6 sm:p-10">
+                    <Figure src={pl.src} alt={pl.alt} class="w-full" frame="!bg-transparent h-[20rem] sm:h-[26rem] [&_img]:!object-contain" sizes="(min-width: 1024px) 33vw, 90vw" />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <Figure src={podium} alt="The tower’s lit podium with terraces above the canal at dusk" class="lg:col-span-8" frame="aspect-[16/9]" sizes="(min-width: 1024px) 66vw, 100vw" caption="The podium at dusk" />
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="on-light wrap py-section">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <Figure src={living} alt="Living room in warm plaster tones with a looped pendant light and relief artwork" class="lg:col-span-12" frame="aspect-[4/3] lg:aspect-[21/9]" position="50% 65%" />
+      <div class="py-8 lg:col-span-5 lg:pr-10">
+        <h2 class="text-title">Finished, not just built</h2>
+        <p class="mt-6 text-charcoal">Appliances and finishes are included in every apartment. The developer’s renders show pale stone, timber and warm neutral walls from the living room through to the bath.</p>
+      </div>
+      <Figure src={bedroom} alt="Bedroom with a glass-fronted wardrobe and sage bedding" class="lg:col-span-3" frame="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 100vw" />
+      <Figure src={bath} alt="Freestanding bath before a backlit marble wall" class="lg:col-span-2" frame="aspect-[3/4] lg:aspect-auto lg:h-full" sizes="(min-width: 1024px) 17vw, 100vw" />
+      <Figure src={vanity} alt="Stone vanity with a bronze tap" class="lg:col-span-2" frame="aspect-[3/4] lg:aspect-auto lg:h-full" sizes="(min-width: 1024px) 17vw, 100vw" />
+    </div>
+  </section>
+
+  <section id="amenities" class="on-light wrap pb-section">
+    <div class="mb-16 grid gap-6 lg:grid-cols-12">
+      <h2 class="text-title lg:col-span-6">Twenty amenities, twenty countries</h2>
+      <p class="max-w-measure text-charcoal lg:col-span-5 lg:col-start-8 lg:pt-3">The lobby and café receive you on the ground floor. The other eighteen countries share Level 02, an elevator ride from home.</p>
+    </div>
+    <AmenitiesGrid amenities={p.amenities} />
+  </section>
+
+  <section class="on-light bg-alabaster">
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <h2 class="text-title">How the floors are laid out</h2>
+        <p class="mt-6 text-charcoal">Level 02 sets the pool along one side of the building, with the gardens, sport and social rooms behind it. The residential floors above ring a central core, so homes look to the canal, the community park or the pool.</p>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:col-span-8">
+        <Figure src={level02} alt="Furnished plan of Level 02 showing the pool, gardens and amenity rooms" frame="aspect-square" sizes="(min-width: 1024px) 33vw, 100vw" caption="Level 02, wellness and leisure" />
+        <Figure src={typical} alt="Furnished plan of a residential floor with apartments around a central core" frame="aspect-square" sizes="(min-width: 1024px) 33vw, 100vw" caption="Residential floor plan" />
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="bg-night text-pearl">
+    <Figure src={chauffeur} alt="A chauffeur holding open the door of an O1 car at the airport" frame="aspect-[4/3] sm:aspect-[21/9]" position="30% 40%" />
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 class="text-title">More than 45 services, run by the developer</h2>
+        <p class="mt-6 max-w-md text-pearl/80">For the first time, Object 1 will launch its own hospitality company. Every service will be booked through a single Resident App with an integrated AI concierge, in English and Arabic.</p>
+      </div>
+      <ul class="lg:col-span-7">
+        {p.services.map((s) => <li class="rule-dark py-4 font-serif text-[1.35rem] leading-snug last:border-b">{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="payment-plan" class="on-light wrap py-section">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <h2 class="text-title">Pay 40% as it rises, 60% when it opens</h2>
+        <p class="mt-6 text-charcoal">Six payments bring you to June 2029. The balance is due on handover, anticipated in {p.completion}. Off-plan payments go into the project’s regulated escrow account.</p>
+        <h3 class="mt-10 text-[1.5rem]">Payment methods</h3>
+        <ul class="mt-3">{p.paymentMethods.map((m) => <li class="rule py-2.5 text-[0.9375rem]">{m}</li>)}</ul>
+      </div>
+      <div class="min-w-0 lg:col-span-8"><InteractivePaymentPlan project={p} /></div>
+    </div>
+  </section>
+
+  <section id="calculator" class="bg-canal text-pearl">
+    <div class="wrap py-section">
+      <h2 class="mb-14 max-w-[16ch] text-title">Work out your own numbers</h2>
+      <InvestmentCalculator project={p} />
+    </div>
+  </section>
+
+  <section id="fact-sheet" class="on-light wrap py-section">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <h2 class="text-title">Fact sheet</h2>
+        <p class="mt-6 text-charcoal">Figures from the developer’s fact sheet and brochure. {num(p.residencesTotal)} is the residential total and excludes retail.</p>
+        <Byline {...p} class="mt-4" />
+        <h3 class="mt-10 text-[1.5rem]">Drive times</h3>
+        <dl class="mt-3">{reem.driveTimes.map((d) => <div class="rule flex justify-between gap-6 py-2.5 text-[0.9375rem]"><dt>{d.place}</dt><dd class="nums whitespace-nowrap font-medium">{d.time}</dd></div>)}</dl>
+        <p class="mt-6"><a class="link font-medium" href="/neighborhoods/al-reem-island">Read about Al Reem Island</a></p>
+      </div>
+      <table class="lg:col-span-8 h-fit w-full border-collapse text-left">
+        <caption class="sr-only">{p.name} fact sheet</caption>
+        <tbody>{facts.map(([k, v]) => <tr class="rule block py-4 align-top sm:table-row sm:py-0"><th scope="row" class="block font-medium sm:table-cell sm:w-2/5 sm:py-4 sm:pr-6">{k}</th><td class="nums block text-charcoal sm:table-cell sm:py-4">{v}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="bg-alabaster"><Faq items={p.faqs} /></div>
+  <LeadForm heading="Request the brochure and availability for Tower 1" image={p.amenities[19].image} imageAlt={p.amenities[19].alt} />
+</Layout>

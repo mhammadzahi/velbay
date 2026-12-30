@@ -1,0 +1,18 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: ImageMetadata; alt: string; caption?: string; sizes?: string;
+  class?: string; frame?: string; position?: string; eager?: boolean; dark?: boolean;
+}
+const { src, alt, caption, sizes = '100vw', class: className = '', frame = 'aspect-[4/3]', position = 'center', eager = false, dark = false } = Astro.props;
+const widths = [480, 800, 1200, 1800, 2400].filter((w) => w < src.width).concat(src.width <= 2400 ? src.width : []);
+---
+<figure class={className}>
+  <div class:list={['overflow-hidden bg-canal', frame]}>
+    <Picture src={src} alt={alt} widths={widths} sizes={sizes} formats={['webp']} fallbackFormat="jpg" quality={76}
+      loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async"
+      class="h-full w-full object-cover" style={`object-position:${position}`} pictureAttributes={{ class: 'block h-full w-full' }} />
+  </div>
+  {caption && <figcaption class:list={['note mt-3', dark ? 'text-pearl/75' : 'text-charcoal']}>{caption}</figcaption>}
+</figure>

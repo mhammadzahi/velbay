@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.lighthouse/
+
+# Source material: large, includes private broker files, and the site does not use it.
+Object-1/
+.claude/settings.local.json

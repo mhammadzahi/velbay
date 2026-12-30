@@ -1,0 +1,13 @@
+---
+interface Props { items: { title: string; text: string }[]; dark?: boolean; ordered?: boolean; class?: string }
+const { items, dark = false, ordered = false, class: className = '' } = Astro.props;
+const Tag = ordered ? 'ol' : 'ul';
+---
+<Tag class={className}>
+  {items.map((it, i) => (
+    <li class:list={['grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]', dark ? 'rule-dark' : 'rule']}>
+      <h3 class="serif-nums text-[1.5rem] leading-tight">{ordered && `${i + 1}. `}{it.title}</h3>
+      <p class={dark ? 'text-pearl/80' : 'text-charcoal'}>{it.text}</p>
+    </li>
+  ))}
+</Tag>

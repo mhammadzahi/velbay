@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '@/lib/site';
+---
+<footer class="border-t border-pearl/15 bg-night text-pearl">
+  <div class="wrap grid gap-12 py-16 md:grid-cols-12 md:py-20">
+    <div class="md:col-span-5">
+      <Logo class="h-9 w-auto" />
+      <p class="mt-7 max-w-sm font-serif text-[1.35rem] leading-snug text-pearl/85">New residential developments in Abu Dhabi, presented with the numbers and their sources.</p>
+    </div>
+    <nav aria-label="Footer" class="md:col-span-3 md:col-start-7">
+      <ul class="space-y-3">
+        {[...nav, { href: '/contact', label: 'Private enquiries' }].map((n) => <li><a class="link decoration-transparent hover:decoration-sand" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <address class="not-italic text-pearl/85 md:col-span-3">
+      {site.address && <p>{site.address}</p>}
+      {site.phone && <p><a class="link" href={`tel:${site.phone}`}>{site.phone}</a></p>}
+      {site.whatsapp && <p><a class="link" href={`https://wa.me/${site.whatsapp}`} rel="noopener">WhatsApp</a></p>}
+      {site.email && <p><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>}
+      <p>Abu Dhabi, United Arab Emirates</p>
+      {site.social.length > 0 && (
+        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2" aria-label="Velbay on social media">
+          {site.social.map((s) => <li><a class="link decoration-transparent hover:decoration-sand" href={s.url} rel="noopener me">{s.name}</a></li>)}
+        </ul>
+      )}
+    </address>
+  </div>
+  <div class="wrap">
+    <div class="rule-dark note space-y-3 py-8 text-pearl/75">
+      <p class="max-w-4xl">O1 D1STRICT Tower 1 is developed by Object 1. Prices are starting prices and, with sizes, availability, specifications and dates, may change without notice. Images are the developer’s illustrative renders and photography. Nothing on this site is financial, tax or legal advice.</p>
+      <p>© {new Date().getFullYear()} {site.name}.{site.licence && ` ${site.licence}.`}</p>
+    </div>
+  </div>
+</footer>

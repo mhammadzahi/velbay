@@ -1,0 +1,24 @@
+---
+interface Props { districts: { name: string; summary: string; transactionsBn: number; hasPage: boolean; slug: string }[]; class?: string; id?: string }
+const { districts, class: className = '', id } = Astro.props;
+const max = Math.max(...districts.map((d) => d.transactionsBn));
+---
+<div id={id} class={className}>
+  <table class="w-full border-collapse text-left">
+    <caption class="note pb-4 text-left text-charcoal">Value of real estate transactions by district, January to September 2026, all property types</caption>
+    <thead class="sr-only"><tr><th scope="col">District</th><th scope="col">Transactions</th></tr></thead>
+    <tbody>
+      {districts.map((d) => (
+        <tr class="rule align-top">
+          <th scope="row" class="py-6 pr-6 font-normal">
+            <span class="block font-serif text-[1.7rem] leading-tight">{d.hasPage ? <a class="link" href={`/neighborhoods/${d.slug}`}>{d.name}</a> : d.name}</span>
+            <span class="mt-2 block max-w-md text-[0.9375rem] text-charcoal">{d.summary}</span>
+            <span class:list={['mt-4 block h-1', d.hasPage ? 'bg-sand' : 'bg-canal/45']} style={`width:${(d.transactionsBn / max) * 100}%`} aria-hidden="true"></span>
+          </th>
+          <td class="serif-nums whitespace-nowrap py-6 text-right font-serif text-[1.7rem] leading-tight">AED {d.transactionsBn}bn</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="note rule pt-4 text-charcoal">Source: Abu Dhabi Real Estate Centre (ADREC), published 7 November 2026.</p>
+</div>

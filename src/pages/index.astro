@@ -1,0 +1,126 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Figure from '@/components/Figure.astro';
+import MetricCard from '@/components/MetricCard.astro';
+import UnitsTable from '@/components/UnitsTable.astro';
+import DefinitionList from '@/components/DefinitionList.astro';
+import Developers from '@/components/Developers.astro';
+import DistrictLedger from '@/components/DistrictLedger.astro';
+import Faq from '@/components/Faq.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { homeFaqs } from '@/lib/faqs';
+import { market, marketSources } from '@/lib/market';
+import { staticPages } from '@/lib/pages';
+import { faqPage, reemPlace } from '@/lib/schema';
+import { aedM } from '@/lib/format';
+import dusk from '@/assets/o1/hero-dusk.jpg';
+import tower from '@/assets/o1/tower.jpg';
+import waterfront from '@/assets/o1/waterfront.jpg';
+import saadiyat from '@/assets/area/saadiyat.jpg';
+
+const project = (await getEntry('projects', 'o1-district-tower-1'))!.data;
+const districts = (await getCollection('neighborhoods')).sort((a, b) => a.data.order - b.data.order);
+const reem = districts[0].data;
+const href = '/projects/o1-district-tower-1';
+const pick = (c: string) => project.amenities.find((a) => a.country === c)!;
+const reasons = [
+  { title: 'Freehold for foreigners', text: 'Al Reem Island is a designated investment zone, where foreign buyers own property outright.' },
+  { title: 'English common law', text: 'The island has been part of ADGM since 2023, with its own independent courts and property register.' },
+  { title: '10-year residency', text: 'The renewable Golden Visa is open to owners of property worth AED 2 million or more.' },
+  { title: '0% tax for individuals', text: 'The UAE levies no annual property tax, and none on an individual’s rental income or sale gains.' },
+];
+const faqs = homeFaqs(project, reem);
+---
+<Layout overlay title={staticPages.home.title} description={staticPages.home.description} dates={staticPages.home}
+  image={dusk} schema={[reemPlace(reem), faqPage(faqs)]}>
+
+  <section class="relative flex min-h-[44rem] flex-col justify-end bg-night text-pearl lg:min-h-svh">
+    <Figure src={dusk} alt="The four towers of O1 D1STRICT lit at dusk above the canals of Al Reem Island" class="absolute inset-0" frame="h-full" position="12% 50%" eager />
+    <div class="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/50" aria-hidden="true"></div>
+    <div class="wrap relative pt-40">
+      <h1 class="max-w-[13ch] text-hero font-light">Twenty countries, one address</h1>
+      <div class="mt-8 flex flex-col gap-8 pb-12 lg:flex-row lg:items-end lg:justify-between">
+        <p class="max-w-lg font-serif text-lede">O1 D1STRICT Tower 1 is an off-plan tower beside the canal on Al Reem Island, Abu Dhabi, with 349 freehold homes by Object 1.</p>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a href="#enquire" class="btn-gold">Request the private brochure</a>
+          <a href={href} class="btn-line">Explore the tower</a>
+        </div>
+      </div>
+      <dl class="rule-dark grid grid-cols-2 gap-y-6 py-7 lg:grid-cols-4">
+        {[['Starting price', aedM(project.units[0].priceFrom)], ['Payment plan', '40/60'], ['Completion', project.completion], ['Homes', '1.5 to 3.5 bed, townhouses']].map(([t, d]) => (
+          <div><dt class="note text-pearl/75">{t}</dt><dd class="nums mt-1 text-[1.0625rem] font-medium">{d}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-6 lg:pt-20">
+      <h2 class="text-title">A building that gives the world a home</h2>
+      <p class="mt-8 max-w-measure font-serif text-lede text-charcoal">More than two hundred nationalities call the UAE home. Tower 1 gives that spirit an address: twenty shared spaces, each drawn from the materials and rituals of a different country.</p>
+      <p class="mt-6 max-w-measure text-charcoal">A morning may begin in a French café and continue in the clear water of a pool inspired by Singapore. An evening may gather friends around an Argentine fire or beneath an Italian pergola. Object 1’s own hospitality company will run more than 45 services, from valet to private chefs.</p>
+      <p class="mt-8"><a class="link font-medium" href={`${href}#amenities`}>See all twenty countries</a></p>
+    </div>
+    <Figure src={tower} alt="O1 D1STRICT Tower 1 at golden hour with the Abu Dhabi skyline behind" class="lg:col-span-5 lg:col-start-8 lg:-mr-gutter" frame="aspect-[4/5]" position="42% 50%" sizes="(min-width: 1024px) 45vw, 100vw" caption="Tower 1, Al Reem Island. Developer’s render." />
+  </section>
+
+  <section class="on-light wrap pb-section" aria-label="Inside the tower">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <Figure src={pick('Singapore').image} alt={pick('Singapore').alt} class="lg:col-span-8" frame="aspect-[4/3] lg:aspect-auto lg:h-[36rem]" sizes="(min-width: 1024px) 66vw, 100vw" caption="Swimming pool, after Singapore" />
+      <div class="grid grid-cols-2 gap-6 lg:col-span-4 lg:grid-cols-1">
+        <Figure src={pick('Japan').image} alt={pick('Japan').alt} frame="aspect-[4/3] lg:aspect-auto lg:h-[15.9rem]" sizes="(min-width: 1024px) 33vw, 50vw" caption="Garden and tea area, after Japan" />
+        <Figure src={pick('United Kingdom').image} alt={pick('United Kingdom').alt} frame="aspect-[4/3] lg:aspect-auto lg:h-[15.9rem]" sizes="(min-width: 1024px) 33vw, 50vw" caption="Reading club, after the United Kingdom" />
+      </div>
+    </div>
+  </section>
+
+  <section class="on-light bg-alabaster">
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7"><UnitsTable project={project} />
+        <a href={`${href}#payment-plan`} class="btn-ink mt-10">See the payment plan</a>
+      </div>
+      <div class="lg:col-span-4 lg:col-start-9">
+        <p class="serif-nums font-serif text-figure font-light">40/60</p>
+        <p class="mt-4 text-charcoal">Pay 40% in stages between reservation and June 2029, starting with a 5% booking deposit. The remaining 60% falls due on handover, anticipated in {project.completion}.</p>
+        <p class="mt-5 text-charcoal">Every starting price is above AED 2 million, the Golden Visa threshold. For off-plan homes Abu Dhabi counts the money you have paid, not the price. <a class="link" href="/investor-guide#golden-visa">Read the Golden Visa rules</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-night text-pearl">
+    <div class="wrap py-section">
+      <h2 class="max-w-[18ch] text-title">2026 has already beaten all of 2025</h2>
+      <div class="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {market.map((m) => <MetricCard {...m} dark />)}
+      </div>
+      <p class="note mt-14 max-w-3xl text-pearl/75">{marketSources}</p>
+      <p class="mt-6"><a class="link font-medium" href="/investor-guide">Read the investor guide</a></p>
+    </div>
+  </section>
+
+  <section class="on-light wrap py-section">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 class="text-title">Abu Dhabi’s districts, by money spent</h2>
+        <p class="mt-6 max-w-md text-charcoal">Al Reem led every district in Abu Dhabi by the value of its transactions in the first nine months of 2026.</p>
+        <Figure src={saadiyat} alt="The museums of Saadiyat Cultural District reflected in the water" class="mt-10" frame="aspect-[3/2]" position="40% 50%" sizes="(min-width: 1024px) 40vw, 100vw" caption="Saadiyat Cultural District, 15 to 20 minutes from Al Reem" />
+      </div>
+      <DistrictLedger districts={districts.map((d) => ({ ...d.data, slug: d.slug }))} class="lg:col-span-7" />
+    </div>
+  </section>
+
+  <section class="on-light wrap pb-section">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <Figure src={waterfront} alt="O1 D1STRICT towers on the waterfront with gulls over the mangroves" class="lg:col-span-6 lg:-ml-gutter" frame="aspect-[4/3] lg:aspect-auto lg:h-full" sizes="(min-width: 1024px) 50vw, 100vw" />
+      <div class="lg:col-span-6 lg:py-10">
+        <h2 class="mb-10 text-title">Why international buyers choose Al Reem Island</h2>
+        <DefinitionList items={reasons} />
+      </div>
+    </div>
+  </section>
+
+  <Developers />
+  <div class="bg-alabaster"><Faq items={faqs} /></div>
+  <LeadForm image={project.amenities[0].image} imageAlt={project.amenities[0].alt} />
+</Layout>
