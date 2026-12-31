@@ -18,12 +18,12 @@ export const site = {
   licence: null as string | null, // brokerage licence / advertising permit no.
   // Official Velbay profiles, linked in the footer and named in the structured data.
   social: [
-    { name: 'Instagram', url: 'https://www.instagram.com/velbay/' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/velbay/' },
-    { name: 'Facebook', url: 'https://www.facebook.com/velbay' },
-    { name: 'X', url: 'https://x.com/velbay' },
-    { name: 'YouTube', url: 'https://www.youtube.com/@velbay' },
-    { name: 'TikTok', url: 'https://www.tiktok.com/@velbay' },
+    { name: 'Instagram', url: 'https://www.instagram.com/velbay7/' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/velbay7/' },
+    { name: 'Facebook', url: 'https://www.facebook.com/velbay7' },
+    { name: 'X', url: 'https://x.com/velbay7' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@velbay7' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@velbay7' },
   ],
   securityContact: 'mailto:info@velbay.com' as string | null, // mailto: or https: URI. Falls back to the contact page.
 };
