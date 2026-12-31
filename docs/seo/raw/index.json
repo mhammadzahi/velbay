@@ -1683,5 +1683,292 @@
    "type": "city"
   },
   "units": 100
+ },
+ {
+  "file": "98-phrase_these-ae-service-charges-in-abu-dhabi.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "service charges in abu dhabi;service charge abu dhabi;service charge dubai;what is service charge in dubai;service charge index abu dhabi;off plan vs ready property;off plan vs ready property dubai;off plan vs secondary;adgm property registration;accessrp;access rp adgm;adgm tenancy contract;adgm real estate;adrec abu dhabi;adrec broker license check;adrec project status;madhmoun;madhmoun abu dhabi;dari abu dhabi;dari app;mortgage in abu dhabi;home loan abu dhabi;mortgage for non residents uae;non resident mortgage dubai;off plan mortgage uae;uae mortgage calculator;mortgage calculator abu dhabi;down payment for property in uae;abu dhabi vs dubai;invest in abu dhabi real estate;abu dhabi property investment;snagging;snagging checklist;property snagging abu dhabi;sale and purchase agreement;sale and purchase agreement uae;spa agreement;noc for property sale;power of attorney abu dhabi;power of attorney for property uae;title deed abu dhabi;property transfer fee abu dhabi;adm fees property abu dhabi;40/60 payment plan;property handover checklist;handover payment plan;adgm rent increase;title deed verification abu dhabi",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "competitive_density",
+    "intent",
+    "keyword_difficulty",
+    "trend"
+   ]
+  },
+  "units": 150
+ },
+ {
+  "file": "99-phrase_these-uk-buying-property-in-abu-dhabi.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "uk",
+   "phrase": "buying property in abu dhabi;buy property in abu dhabi;buying off plan;off plan property;off plan vs ready property;off plan abu dhabi;is abu dhabi a good place to invest in property;invest in abu dhabi property;abu dhabi vs dubai;abu dhabi or dubai;buying property in dubai from uk;can uk citizens buy property in dubai;can foreigners buy property in dubai;uk tax on dubai property;do i pay uk tax on dubai rental income;dubai service charges;dubai property mortgage for non residents;dubai mortgage;uae mortgage;non resident mortgage dubai;snagging checklist;snagging list;is dubai property a good investment;risks of buying off plan dubai;buying off plan risks;adgm;off plan payment plan;saadiyat island;yas island;moving to abu dhabi",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "competitive_density",
+    "intent",
+    "keyword_difficulty",
+    "trend"
+   ]
+  },
+  "units": 260
+ },
+ {
+  "file": "100-phrase_these-ae-mortgage-for-expats-in-uae.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "mortgage for expats in uae;mortgage for expats in dubai;home loan uae;home loan in uae for expats;mortgage uae;mortgage dubai;off plan property;off plan meaning;oqood;buying off plan property in dubai;is it good to buy off plan property in dubai;property management abu dhabi;property valuation abu dhabi;living in abu dhabi;best places to live in abu dhabi;saadiyat island vs yas island;branded residences dubai;branded residences abu dhabi;abu dhabi property market;rental yield abu dhabi;escrow account;escrow account uae;rent increase abu dhabi;adgm courts;inheritance law uae;wills for expats in uae;adgm wills;abu dhabi wills;will registration abu dhabi;non muslim will uae;abu dhabi or dubai;difference between abu dhabi and dubai;dubai or abu dhabi which is better;cost of living abu dhabi vs dubai;property registration abu dhabi;power of attorney uae;poa for property;mortgage registration fee abu dhabi;real estate investment abu dhabi;sell property in abu dhabi;property tax in abu dhabi;property tax uae",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "competitive_density",
+    "intent",
+    "keyword_difficulty",
+    "trend"
+   ]
+  },
+  "units": 240
+ },
+ {
+  "file": "101-phrase_questions-uk-off-plan.csv",
+  "report": "phrase_questions",
+  "date": "2026-12-31",
+  "params": {
+   "database": "uk",
+   "phrase": "off plan",
+   "display_limit": 10,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 400
+ },
+ {
+  "file": "102-phrase_organic-ae-abu-dhabi-vs-dubai.csv",
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "abu dhabi vs dubai",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 100
+ },
+ {
+  "file": "103-phrase_organic-uk-buying-off-plan.csv",
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "uk",
+   "phrase": "buying off plan",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 100
+ },
+ {
+  "file": "104-phrase_organic-ae-power-of-attorney-abu-dhabi.csv",
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "power of attorney abu dhabi",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 100
+ },
+ {
+  "file": null,
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "non resident mortgage dubai",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 0,
+  "result": "no data"
+ },
+ {
+  "file": null,
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "service charge dubai",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 0,
+  "result": "no data"
+ },
+ {
+  "file": null,
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "abu dhabi wills",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 0,
+  "result": "no data"
+ },
+ {
+  "file": "105-phrase_organic-ae-oqood.csv",
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "oqood",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 100
+ },
+ {
+  "file": "106-phrase_organic-uk-abu-dhabi-vs-dubai.csv",
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "uk",
+   "phrase": "abu dhabi vs dubai",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 100
+ },
+ {
+  "file": "107-phrase_organic-ae-mortgage-dubai.csv",
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "mortgage dubai",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 100
+ },
+ {
+  "file": "108-phrase_organic-ae-off-plan-property.csv",
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "off plan property",
+   "display_limit": 10,
+   "export_columns": [
+    "position",
+    "domain",
+    "url",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 100
+ },
+ {
+  "file": "109-phrase_fullsearch-ae-power-of-attorney.csv",
+  "report": "phrase_fullsearch",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "power of attorney",
+   "display_limit": 10,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 200
+ },
+ {
+  "file": "110-phrase_fullsearch-ae-non-resident-mortgage.csv",
+  "report": "phrase_fullsearch",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "non resident mortgage",
+   "display_limit": 10,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 200
  }
 ]

@@ -1,7 +1,7 @@
 import { faqId, goldenVisaFaqs, guideFaqs, homeFaqs } from './faqs';
 import { aed, aedM, sqft } from './format';
 import { adgm, buyingSteps, costs, freeholdAreas, fundamentals, goldenVisa, market, taxes, taxNote } from './market';
-import { getAreas, getPages, getProjects, getReem } from './pages';
+import { getAreas, getPages, getPosts, getProjects, getReem } from './pages';
 
 type Doc = { title: string; text: string; path: string; kind: string };
 export type Hit = Doc;
@@ -9,6 +9,9 @@ export type Hit = Doc;
 const fold = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').toLowerCase();
 const words = (s: string) => fold(s).match(/[a-z0-9]+(?:[.,][0-9]+)*/g) ?? [];
 const STOP = new Set('a an and are at be by can do does for from how i in is it me my of on or the there to what when where which who will with you'.split(' '));
+
+/** Article prose without its Markdown, tables and components. */
+const plain = (s: string) => s.replace(/<[A-Z][\s\S]*?\/>/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]|^(?:[-#>]+|\d+\.) /gm, '').replace(/\s+/g, ' ').trim();
 
 /** Everything the pages say, cut into answers that each link to the right place on the page. */
 async function build(): Promise<Doc[]> {
@@ -48,6 +51,13 @@ async function build(): Promise<Doc[]> {
   facts('adgm', 'ADGM', adgm);
   facts('fundamentals', 'Abu Dhabi', fundamentals);
   facts('buying-steps', 'How to buy', buyingSteps);
+  for (const post of await getPosts()) {
+    const path = `/blog/${post.slug}`;
+    docs.push({ title: post.data.name, text: post.data.answer, path, kind: 'Article' });
+    const headings = (await post.render()).headings.filter((h) => h.depth === 2);
+    const sections = post.body.split(/^## .+$/m).slice(1);
+    headings.forEach((h, i) => { const text = plain(sections[i]); if (text) docs.push({ title: h.text, text, path: `${path}#${h.slug}`, kind: 'Article' }); });
+  }
   faqs(visa, goldenVisaFaqs);
   faqs(guide, guideFaqs);
   faqs('/', homeFaqs(projects[0].data, reem));

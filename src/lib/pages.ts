@@ -32,6 +32,15 @@ export const staticPages = {
     published: new Date('2026-12-31'),
     updated: new Date('2026-12-31'),
   },
+  blog: {
+    path: '/blog',
+    name: 'Blog',
+    title: 'Blog: Buying Off-Plan Property in Abu Dhabi | Velbay',
+    description: 'Plain answers for people buying off-plan in Abu Dhabi: contract rights, mortgages and powers of attorney, with worked figures and official sources.',
+    summary: 'Articles on contracts, mortgages and buying from abroad, with official sources',
+    published: new Date('2026-12-31'),
+    updated: new Date('2026-12-31'),
+  },
   contact: {
     path: '/contact',
     name: 'Private enquiries',
@@ -54,6 +63,7 @@ export const staticPages = {
 
 export const getProjects = () => getCollection('projects');
 export const getAreas = async () => (await getCollection('neighborhoods')).sort((a, b) => a.data.order - b.data.order);
+export const getPosts = async () => (await getCollection('blog')).sort((a, b) => +b.data.published - +a.data.published || a.slug.localeCompare(b.slug));
 export const getReem = async () => (await getEntry('neighborhoods', 'al-reem-island'))!.data;
 
 /** Every indexable page. Sitemaps, llms.txt, search and the discovery files all read this list. */
@@ -66,7 +76,10 @@ export async function getPages(): Promise<PageInfo[]> {
     path: `/neighborhoods/${slug}`, name: n.name, title: n.seoTitle!, description: n.seoDescription!,
     summary: 'Location, ADGM rules, drive times, schools, healthcare and market data', published: n.published!, updated: n.updated!,
   }));
-  return [staticPages.home, ...projects, ...areas, staticPages.guide, staticPages.goldenVisa, staticPages.contact, staticPages.privacy];
+  const posts = (await getPosts()).map(({ slug, data: b }) => ({
+    path: `/blog/${slug}`, name: b.name, title: b.seoTitle, description: b.seoDescription, summary: b.summary, published: b.published, updated: b.updated,
+  }));
+  return [staticPages.home, ...projects, ...areas, staticPages.guide, staticPages.goldenVisa, staticPages.blog, ...posts, staticPages.contact, staticPages.privacy];
 }
 
 export const day = (d: Date) => d.toISOString().slice(0, 10);

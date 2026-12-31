@@ -45,6 +45,7 @@ export const nav = [
   { href: '/projects/o1-district-tower-1', label: 'O1 D1STRICT Tower 1' },
   { href: '/neighborhoods/al-reem-island', label: 'Al Reem Island' },
   { href: '/investor-guide', label: 'Investor guide' },
+  { href: '/blog', label: 'Blog' },
   { href: '/search', label: 'Search' },
 ];
 

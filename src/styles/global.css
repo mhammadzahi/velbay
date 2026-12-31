@@ -56,10 +56,13 @@
 
   /* Long-form MDX. */
   .prose-editorial { @apply max-w-measure text-[1.0625rem] leading-[1.8] text-charcoal; }
-  .prose-editorial > p:first-of-type { @apply mb-8 font-serif text-lede text-slate; }
+  .prose-editorial > p:first-child { @apply mb-8 font-serif text-lede text-slate; }
   .prose-editorial h2 { @apply mb-4 mt-14 text-heading text-slate; }
+  .prose-editorial > h2:first-child { @apply mt-0; }
   .prose-editorial h3 { @apply mb-2 mt-9 text-[1.5rem] leading-tight text-slate; }
   .prose-editorial p { @apply mb-5; }
   .prose-editorial strong { @apply font-semibold text-slate; }
+  .prose-editorial > ul { @apply mb-6 list-disc space-y-2.5 pl-5 marker:text-bronze; }
+  .prose-editorial > ol { @apply mb-6 list-decimal space-y-2.5 pl-6 marker:text-bronze; }
   .prose-editorial a { @apply link text-slate; }
 }

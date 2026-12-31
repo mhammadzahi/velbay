@@ -70,6 +70,19 @@ for (const p of pages) {
   const file = await check(`markdown ${mdPath}`, mdPath, md(front));
   await check(`negotiated ${p}`, p, { type: 'text/markdown', headers: { Accept: 'text/markdown, text/html;q=0.9' }, test: ({ text, res }) => need(text === file.text && /\bAccept\b(?!-)/.test(res.headers.get('vary')), 'differs from the .md file') });
 }
+const posts = pages.filter((p) => p.startsWith('/blog/'));
+const hrefs = (html) => new Set([...html.matchAll(/href="([^"#]*)/g)].map((m) => m[1]));
+const linked = new Set();
+for (const p of pages.filter((p) => !p.startsWith('/blog'))) for (const h of hrefs(await (await fetch(base + p)).text())) linked.add(h);
+await check('blog lists every article', '/blog', { test: ({ text }) => need(posts.length > 0 && posts.every((p) => hrefs(text).has(p)), 'an article is missing') });
+for (const p of posts) await check(`article ${p}`, p, { test: ({ text }) => {
+  const graph = JSON.parse(text.match(LD)[1])['@graph'];
+  const post = graph.find((n) => n['@type'] === 'BlogPosting');
+  need(post?.headline && post.author.name && post.datePublished && post.dateModified && post.image.startsWith(site) && post.citation.length > 1, 'BlogPosting is incomplete');
+  need(graph.find((n) => n['@type'] === 'BreadcrumbList')?.itemListElement.length === 3, 'no breadcrumbs');
+  need(text.includes(`By ${post.author.name}`) && text.includes('href="#enquire"') && text.includes('id="enquire"') && text.includes('id="sources"'), 'no byline, enquiry button or sources');
+  need(linked.has(p) && [...hrefs(text)].some((h) => /^\/(projects|guides|neighborhoods|investor-guide)/.test(h)), 'not linked both ways');
+} });
 await check('HTML preferred by q', '/', { type: 'text/html', headers: { Accept: 'text/html, text/markdown;q=0.5' } });
 await check('thank-you is noindex', '/thank-you', { type: 'text/html', test: ({ text }) => need(/content="noindex/.test(text), 'indexable') });
 if (!target) await check('HSTS behind HTTPS', '/', { headers: { 'X-Forwarded-Proto': 'https' }, test: ({ res }) => need(/max-age=\d{8}/.test(res.headers.get('strict-transport-security')), 'no HSTS header') });
@@ -127,6 +140,7 @@ await check('API search without q', '/api/search', { status: 400, type: 'applica
 for (const path of Object.keys(api?.paths ?? {})) need(/projects|areas|search/.test(path), `OpenAPI path ${path} is not covered here`);
 await check('search page', '/search', { type: 'text/html', test: ({ text }) => need(!/content="noindex/.test(text), 'should be indexable') });
 await check('search results', '/search?q=payment+plan', { type: 'text/html', test: ({ text }) => need(/<h3[^>]*><a/.test(text) && /content="noindex/.test(text), 'no results, or indexable') });
+for (const [q, path] of [['power of attorney', 'power-of-attorney'], ['missed payments', 'contract-rights'], ['non-resident mortgage', 'mortgage']]) await check(`search: ${q}`, `/api/search?q=${encodeURIComponent(q)}`, { test: ({ data }) => need(data.results.some((r) => r.url.includes('/blog/') && r.url.includes(path)), 'the article is not found') });
 await check('search as Markdown', '/search?q=visa', { ...md(front), headers: { Accept: 'text/markdown' } });
 
 const V = '2026-07-28';
@@ -173,6 +187,8 @@ for (const [question, expected, unwanted] of [
   ['Apartments under AED 3 million', [money(twoBed?.priceFrom), 'up to AED 3,000,000'], money(townhouse?.priceFrom)],
   ['Homes under 1M', ['no home of the type asked for with a starting price up to AED 1,000,000']],
   ['Does an off-plan home qualify for the Golden Visa?', ['/guides/golden-visa-off-plan']],
+  ['How much can I borrow for an off-plan mortgage?', ['/blog/off-plan-mortgage']],
+  ['Can I use a power of attorney?', ['/blog/power-of-attorney']],
   ['What is the weather in Paris?', ['Nothing on velbay.com answers that']],
   ['Best pasta recipe', ['Nothing on velbay.com answers that']],
 ]) await check(`A2A: ${question}`, a2aPath, { ...ask(question), test: ({ data }) => {

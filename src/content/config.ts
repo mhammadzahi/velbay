@@ -88,4 +88,25 @@ const neighborhoods = defineCollection({
     }).refine((n) => !n.hasPage || (n.seoTitle && n.seoDescription && n.published && n.updated), 'An area with a page needs seoTitle, seoDescription, published and updated'),
 });
 
-export const collections = { projects, neighborhoods };
+const blog = defineCollection({
+  type: 'content',
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(), // headline, also used in lists and breadcrumbs
+      seoTitle: z.string().max(65),
+      seoDescription: z.string().max(160),
+      answer: z.string(), // the main question answered first, shown under the headline
+      summary: z.string(),
+      published: z.coerce.date(),
+      updated: z.coerce.date(),
+      image: image(),
+      alt: z.string(),
+      position: z.string().default('center'),
+      enquiry: z.object({ heading: z.string(), text: z.string() }),
+      related: z.array(z.object({ href: z.string().startsWith('/'), label: z.string() })).min(2),
+      // Official pages only. `date` is the date the source gives itself; `checked` is the day we read it.
+      sources: z.array(z.object({ title: z.string(), url: z.string().url(), date: z.string(), checked: z.string() })).min(2),
+    }),
+});
+
+export const collections = { projects, neighborhoods, blog };

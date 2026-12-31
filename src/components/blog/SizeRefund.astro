@@ -1,0 +1,10 @@
+---
+import { getEntry } from 'astro:content';
+import { num } from '@/lib/format';
+import Ledger from './Ledger.astro';
+const { units } = (await getEntry('projects', 'o1-district-tower-1'))!.data;
+const refund = (price: number, percent: number) => num(Math.round((price * percent) / 100));
+---
+<Ledger caption="Refund for a smaller home, in AED" head={['Tower 1 home', 'Starting price', '6% smaller', '11% smaller']}
+  rows={units.map((u) => [u.name, num(u.priceFrom), refund(u.priceFrom, 6), refund(u.priceFrom, 11)])}
+  note="Our calculation: starting price multiplied by the whole shortfall. The law says “proportionate” and gives no formula, so ask for the method in your contract." />

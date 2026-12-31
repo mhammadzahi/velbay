@@ -1,0 +1,10 @@
+---
+import { num, USD_PEG } from '@/lib/format';
+import Ledger from './Ledger.astro';
+// ADGM Courts, Notary Public Fees for individuals, effective 8 February 2025. Per year of validity.
+const AED = 100;
+const USD = 30;
+---
+<Ledger caption="ADGM notary fees for a power of attorney" head={['Valid for', 'Judicial Department fee', 'ADGM Courts fee', 'Total, about']}
+  rows={[1, 2, 3].map((y) => [`${y} ${y === 1 ? 'year' : 'years'}`, `AED ${AED * y}`, `USD ${USD * y}`, `AED ${num(Math.round(AED * y + USD * y * USD_PEG))}`])}
+  note={`For one individual’s document. Dollars converted at the fixed rate of ${USD_PEG}. Translation is extra.`} />

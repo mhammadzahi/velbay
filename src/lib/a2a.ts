@@ -19,7 +19,7 @@ type Answer = { text: string; data: Record<string, unknown> };
 
 const NUMBERS = ['studio', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 /** Subjects the pages explain in words. These go to site search, even when the question also says "price" or "apartment". */
-const EXPLAINED = /visa|residency|\btax|\bvat\b|school|nurser|universit|hospital|clinic|drive|minutes|airport|\badgm\b|market|transaction|freehold|foreign|mortgage|\brent|yield|\broi\b|\bfees?\b|registration|charge|method|credit card|cheque|amenit|\bgym\b|\bpool|sauna|cinema|concierge|\bservices?\b|developer|\bwho\b|\bwhere\b|escrow|\blaw|\brules?\b|resale|resell/i;
+const EXPLAINED = /visa|residency|\btax|\bvat\b|school|nurser|universit|hospital|clinic|drive|minutes|airport|\badgm\b|market|transaction|freehold|foreign|mortgage|\bloans?\b|attorney|\bpoa\b|notar|contract|\bspa\b|refund|cancel|terminat|smaller|\brent|yield|\broi\b|\bfees?\b|registration|charge|method|credit card|cheque|amenit|\bgym\b|\bpool|sauna|cinema|concierge|\bservices?\b|developer|\bwho\b|\bwhere\b|escrow|\blaw|\brules?\b|resale|resell/i;
 const PAYMENT = /\bpay|instal|deposit|schedule|hand-?over/i;
 const HOMES = /\bpric|\bcosts?\b|how much|cheap|expensive|budget|\baed\b|\bsizes?\b|sq\.? ?ft|square|\bunits?\b|apartment|\bflats?\b|\bhomes?\b|\bhouses?\b|residence|penthouse|\bvillas?\b|floor ?plan|complet|ready/i;
 const LISTING = /\b(projects|developments|listings|portfolio)\b/i;

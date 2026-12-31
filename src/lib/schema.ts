@@ -48,6 +48,25 @@ export const article = (a: { path: string; headline: string; description: string
   ...(a.about && { about: a.about }),
 });
 
+export const blogPosting = (a: Parameters<typeof article>[0] & { image: string; sources: { title: string; url: string }[] }): Node => ({
+  ...article(a),
+  '@type': 'BlogPosting',
+  image: a.image,
+  isPartOf: { '@id': `${abs('/blog')}#blog` },
+  citation: a.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
+});
+
+export const blog = (b: { name: string; description: string }, posts: { path: string; name: string; published: Date; updated: Date }[]): Node => ({
+  '@type': 'Blog',
+  '@id': `${abs('/blog')}#blog`,
+  url: abs('/blog'),
+  name: b.name,
+  description: b.description,
+  inLanguage: 'en',
+  publisher: { '@id': ORG },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', '@id': `${abs(p.path)}#article`, headline: p.name, url: abs(p.path), datePublished: day(p.published), dateModified: day(p.updated), author: author() })),
+});
+
 export const breadcrumbs = (items: { name: string; path: string }[]): Node => ({
   '@type': 'BreadcrumbList',
   itemListElement: [{ name: 'Velbay', path: '/' }, ...items].map((it, i) => ({

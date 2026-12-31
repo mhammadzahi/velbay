@@ -1,0 +1,66 @@
+---
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Figure from '@/components/Figure.astro';
+import Byline from '@/components/Byline.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import Ledger from '@/components/blog/Ledger.astro';
+import SizeRefund from '@/components/blog/SizeRefund.astro';
+import CashNeeded from '@/components/blog/CashNeeded.astro';
+import FullExample from '@/components/blog/FullExample.astro';
+import AttorneyCost from '@/components/blog/AttorneyCost.astro';
+import { getPosts, staticPages } from '@/lib/pages';
+import { blogPosting, breadcrumbs } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+export const getStaticPaths = async () => (await getPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { data: b, slug } = post;
+const { Content, headings } = await post.render();
+const path = `/blog/${slug}`;
+const dates = { published: b.published, updated: b.updated };
+const social = new URL((await getImage({ src: b.image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src, site.url).href;
+const others = (await getPosts()).filter((p) => p.slug !== slug);
+---
+<Layout title={b.seoTitle} description={b.seoDescription} dates={dates} image={b.image} imageAlt={b.alt} type="article"
+  schema={[blogPosting({ ...dates, path, headline: b.name, description: b.seoDescription, image: social, sources: b.sources }), breadcrumbs([{ name: staticPages.blog.name, path: '/blog' }, { name: b.name, path }])]}>
+
+  <article>
+    <header class="on-light wrap pt-36 lg:pt-44">
+      <nav aria-label="Breadcrumb" class="note mb-6"><a class="link" href="/blog">Blog</a></nav>
+      <h1 class="max-w-[20ch] text-title">{b.name}</h1>
+      <p class="mt-8 max-w-[46rem] font-serif text-lede text-charcoal">{b.answer}</p>
+      <Byline {...dates} class="mt-6" />
+      <a href="#enquire" class="btn-ink mt-8">Ask us about this</a>
+      <Figure src={b.image} alt={b.alt} class="-mx-gutter mt-14" frame="aspect-[4/3] sm:aspect-[21/9]" position={b.position} eager />
+    </header>
+
+    <div class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <nav aria-label="On this page" class="lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          <p class="mb-3 font-medium">On this page</p>
+          <ul>{headings.filter((h) => h.depth === 2).map((h) => <li class="rule py-2.5 text-[0.9375rem]"><a class="link decoration-transparent hover:decoration-sand" href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </div>
+      </nav>
+      <div class="lg:col-span-7 lg:col-start-6">
+        <div class="prose-editorial !max-w-[44rem]"><Content components={{ Ledger, SizeRefund, CashNeeded, FullExample, AttorneyCost }} /></div>
+        <section class="mt-14 max-w-[44rem]" aria-labelledby="sources">
+          <h2 id="sources" class="mb-4 text-heading">Sources</h2>
+          <ul>{b.sources.map((s) => <li class="rule py-3 text-[0.9375rem] text-charcoal"><a class="link text-slate" href={s.url} rel="noopener">{s.title}</a>. {s.date}. Checked {s.checked}.</li>)}</ul>
+          <p class="note rule pt-5 text-charcoal">Velbay presents O1 D1STRICT Tower 1 to buyers. This article is general information, not legal or financial advice. Rules and fees change, so confirm them before you act.</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <section class="on-light bg-alabaster" aria-labelledby="related">
+    <div class="wrap grid gap-10 py-section lg:grid-cols-12 lg:gap-16">
+      <h2 id="related" class="text-title lg:col-span-5">Read next</h2>
+      <ul class="lg:col-span-7">
+        {[...others.map((p) => ({ href: `/blog/${p.slug}`, label: p.data.name })), ...b.related].map((r) => <li class="rule py-5 font-serif text-[1.45rem] leading-snug"><a class="link" href={r.href}>{r.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <LeadForm intent="advisor" heading={b.enquiry.heading} text={b.enquiry.text} />
+</Layout>

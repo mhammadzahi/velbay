@@ -1,0 +1,19 @@
+---
+import { getEntry } from 'astro:content';
+import { num } from '@/lib/format';
+import Ledger from './Ledger.astro';
+const { units, fees } = (await getEntry('projects', 'o1-district-tower-1'))!.data;
+const [home] = units;
+const own = home.priceFrom / 2;
+const registration = (home.priceFrom * fees.registrationPercent) / 100;
+const loan = own / 1000; // ADGM: 0.1% of the mortgage
+---
+<Ledger caption={`Cash for a ${home.name} home at AED ${num(home.priceFrom)}`} head={['Item', 'How it is worked out', 'AED']}
+  rows={[
+    ['Your half of the price', '50% of the price', num(own)],
+    ['Registration fee', `${fees.registrationPercent}%, as the developer lists it`, num(registration)],
+    ['Administration', 'Fixed, as the developer lists it', num(fees.administration)],
+    ['Registering the loan', '0.1% of the loan, charged by ADGM', num(loan)],
+    ['Total', 'Before bank and valuation fees', num(own + registration + fees.administration + loan)],
+  ]}
+  note="Bank fees, valuation and insurance are not included: they differ by bank." />

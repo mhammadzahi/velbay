@@ -1,0 +1,12 @@
+---
+import { getEntry } from 'astro:content';
+import { num } from '@/lib/format';
+import Ledger from './Ledger.astro';
+const { units, paymentPlan } = (await getEntry('projects', 'o1-district-tower-1'))!.data;
+const LOAN = 50; // Central Bank limit for off-plan homes, percent of the value
+const before = paymentPlan.slice(0, -1).reduce((n, s) => n + s.percent, 0);
+const share = (price: number, percent: number) => num(Math.round((price * percent) / 100));
+---
+<Ledger caption="Your own money with a 50% loan, in AED" head={['Tower 1 home', `Before handover (${before}%)`, `At handover (${100 - LOAN - before}%)`, `Total (${100 - LOAN}%)`]}
+  rows={units.map((u) => [u.name, share(u.priceFrom, before), share(u.priceFrom, 100 - LOAN - before), share(u.priceFrom, 100 - LOAN)])}
+  note="Calculated from the published starting prices and payment plan. Fees are extra. Your bank’s valuation can be lower than the price, which lowers the loan." />

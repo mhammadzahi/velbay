@@ -1,0 +1,15 @@
+---
+/** A small table inside an article. The first column names the row. */
+interface Props { caption: string; head: string[]; rows: string[][]; note?: string }
+const { caption, head, rows, note } = Astro.props;
+---
+<div class="my-10">
+  <table class="ledger">
+    <caption class="!pb-4 !text-[1.4rem] leading-snug">{caption}</caption>
+    <thead><tr>{head.map((h) => <th scope="col" class="!pr-3 sm:!pr-6">{h}</th>)}</tr></thead>
+    <tbody>{rows.map(([name, ...cells]) => (
+      <tr><th scope="row" class="!py-4 !pr-3 !text-[1.2rem] sm:!pr-6">{name}</th>{cells.map((c) => <td class="!py-4 !pr-3 text-[0.875rem] leading-relaxed sm:!pr-6 sm:text-[0.9375rem]">{c}</td>)}</tr>
+    ))}</tbody>
+  </table>
+  {note && <p class="note !mb-0 mt-4">{note}</p>}
+</div>

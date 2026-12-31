@@ -1,0 +1,30 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Figure from '@/components/Figure.astro';
+import Byline from '@/components/Byline.astro';
+import { getPosts, staticPages } from '@/lib/pages';
+import { blog, breadcrumbs } from '@/lib/schema';
+
+const page = staticPages.blog;
+const posts = await getPosts();
+---
+<Layout title={page.title} description={page.description} dates={page} image={posts[0].data.image} imageAlt={posts[0].data.alt}
+  schema={[blog({ name: 'Velbay blog', description: page.description }, posts.map((p) => ({ path: `/blog/${p.slug}`, ...p.data }))), breadcrumbs([{ name: page.name, path: page.path }])]}>
+  <section class="on-light wrap pb-section pt-36 lg:pt-44">
+    <h1 class="max-w-[18ch] text-title">Buying off-plan in Abu Dhabi, explained</h1>
+    <p class="mt-8 max-w-measure font-serif text-lede text-charcoal">Contracts, mortgages and buying from abroad. Each article answers one question, shows the sums and links to the official source.</p>
+    <Byline {...page} class="mt-6" />
+    <ul class="mt-16">
+      {posts.map(({ slug, data: b }, i) => (
+        <li class="rule grid gap-8 py-12 lg:grid-cols-12 lg:gap-16">
+          <Figure src={b.image} alt={b.alt} class="lg:col-span-5" frame="aspect-[3/2]" position={b.position} sizes="(min-width: 1024px) 40vw, 100vw" eager={i === 0} />
+          <div class="lg:col-span-7">
+            <h2 class="text-heading"><a class="link" href={`/blog/${slug}`}>{b.name}</a></h2>
+            <p class="mt-4 max-w-measure text-charcoal">{b.answer}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <a href="/contact" class="btn-ink mt-6">Send a private enquiry</a>
+  </section>
+</Layout>
