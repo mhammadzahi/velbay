@@ -24,6 +24,7 @@ export const site = {
     { name: 'X', url: 'https://x.com/velbay7' },
     { name: 'YouTube', url: 'https://www.youtube.com/@velbay7' },
     { name: 'TikTok', url: 'https://www.tiktok.com/@velbay7' },
+    { name: 'Medium', url: 'https://medium.com/@velbay' },
   ],
   securityContact: 'mailto:info@velbay.com' as string | null, // mailto: or https: URI. Falls back to the contact page.
 };
