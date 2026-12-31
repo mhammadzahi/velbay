@@ -72,7 +72,7 @@ The proxy or CDN in front must:
 - pass on `Host`, `Accept`, `Accept-Encoding` and `Origin`, and set `X-Forwarded-Proto` and `X-Forwarded-Host`;
 - respect `Vary: Accept`, or not cache HTML. Cloudflare ignores it by default, and could then serve Markdown to a browser;
 - not block `/.well-known/` or challenge bots on it;
-- limit request rates on `/api/search`, `/mcp` and `/api/enquiry`. The app has no rate limit.
+- limit request rates on `/api/search`, `/mcp`, `/a2a` and `/api/enquiry`. In the app itself only `/a2a` is limited, to 30 requests a minute for each address, so set `X-Real-IP` and overwrite any value the visitor sent.
 
 The Nginx site written by `deploy_velbay.sh` does all of this.
 

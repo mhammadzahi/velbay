@@ -1,6 +1,6 @@
 import { skillDescription, skillName } from '@/lib/docs/skill';
 import { absolute } from '@/lib/pages';
-import { json, mcpDescription, mcpTitle, version } from '@/lib/resources';
+import { a2aDescription, a2aTitle, json, mcpDescription, mcpTitle, version } from '@/lib/resources';
 import { site } from '@/lib/site';
 
 /**
@@ -22,6 +22,15 @@ export const GET = () => json({
       version,
       capabilities: ['search_site', 'list_projects', 'get_project'],
       representativeQueries: ['what does a two-bedroom at O1 D1STRICT Tower 1 cost', 'show the payment schedule for a Tower 1 apartment', 'can foreigners buy freehold on Al Reem Island'],
+    },
+    {
+      identifier: id('property', 'a2a'),
+      type: 'application/a2a-agent-card+json',
+      url: absolute('/.well-known/agent-card.json'),
+      displayName: a2aTitle,
+      description: a2aDescription,
+      version,
+      representativeQueries: ['how much is a two-bedroom apartment in Abu Dhabi', 'show the payment plan for a townhouse on Al Reem Island'],
     },
     {
       identifier: id(skillName, 'skill'),

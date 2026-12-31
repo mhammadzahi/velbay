@@ -63,8 +63,11 @@ const score = (term: string, list: string[], weight: number) => {
   return best;
 };
 
-/** Matches word beginnings, titles first. Falls back to partial matches when nothing has every word. */
-export async function search(query: string, limit = 20): Promise<Hit[]> {
+/**
+ * Matches word beginnings, titles first. Falls back to partial matches when nothing has every word,
+ * down to `minShare` of the words.
+ */
+export async function search(query: string, limit = 20, minShare = 0): Promise<Hit[]> {
   const all = words(query.slice(0, 200));
   const terms = [...new Set(all.filter((w) => !STOP.has(w)))].slice(0, 12);
   if (!terms.length) terms.push(...all.slice(0, 1));
@@ -76,5 +79,6 @@ export async function search(query: string, limit = 20): Promise<Hit[]> {
     })
     .filter((r) => r.matched);
   const best = Math.max(0, ...ranked.map((r) => r.matched));
+  if (best < terms.length * minShare) return [];
   return ranked.filter((r) => r.matched === best).sort((a, b) => b.total - a.total).slice(0, limit).map((r) => r.doc);
 }

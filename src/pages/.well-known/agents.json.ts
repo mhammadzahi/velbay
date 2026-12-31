@@ -1,5 +1,5 @@
 import { absolute } from '@/lib/pages';
-import { json, mcpUrl } from '@/lib/resources';
+import { a2aDescription, a2aLimit, a2aUrl, json, mcpUrl } from '@/lib/resources';
 import { site } from '@/lib/site';
 
 /** https://www.ietf.org/archive/id/draft-car-agents-txt-wellknown-00.txt */
@@ -14,8 +14,9 @@ export const GET = () => {
       rest('project-list', '/api/projects.json', 'List projects, each with a link to units, prices and payment schedules'),
       rest('area-list', '/api/areas.json', 'List Abu Dhabi districts with transaction values'),
       { id: 'property-mcp', description: 'Search and read projects over Model Context Protocol', endpoint: mcpUrl, method: 'POST', protocol: 'MCP', auth },
+      { id: 'property-questions', description: a2aDescription, endpoint: a2aUrl, method: 'POST', protocol: 'A2A', auth, rateLimit: { requests: a2aLimit, window: 'minute' } },
     ],
-    access: { allow: ['/*'], disallow: ['/api/enquiry', '/thank-you'] },
+    access: { allow: ['/*'], disallow: ['/api/enquiry'] },
     agents: { '*': {} },
   });
 };

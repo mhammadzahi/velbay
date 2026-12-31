@@ -11,7 +11,7 @@ const site = new URL(SITE_URL);
 if (site.protocol !== 'https:' || site.pathname !== '/') throw new Error(`SITE_URL must be an https origin, got "${SITE_URL}"`);
 const host = site.hostname.replace(/^www\./, '');
 
-// Every page is prerendered to static HTML. Only search, the enquiry form and MCP run on the server.
+// Every page is prerendered to static HTML. Only search, the enquiry form, MCP and A2A run on the server.
 export default defineConfig({
   site: site.origin,
   output: 'static',

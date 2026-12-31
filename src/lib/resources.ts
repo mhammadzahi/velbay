@@ -7,6 +7,11 @@ export const mcpUrl = absolute('/mcp');
 export const mcpName = `${site.domain.replace(/^www\./, '').split(':')[0].split('.').reverse().join('.')}/property`;
 export const mcpTitle = 'Velbay property data';
 export const mcpDescription = 'Read-only prices, units, payment plans and area facts for new homes in Abu Dhabi.';
+export const a2aUrl = absolute('/a2a');
+export const a2aTitle = 'Velbay property assistant';
+export const a2aDescription = 'Answers questions about new homes in Abu Dhabi: projects, home types, starting prices and payment plans.';
+/** Requests per minute from one address. */
+export const a2aLimit = 30;
 
 /** Machine-readable files, listed in sitemap.md, AGENTS.md and llms.txt. */
 export const resources = [
@@ -18,8 +23,9 @@ export const resources = [
   { path: '/api/projects.json', name: 'Projects as JSON', text: 'every project, with links to full details' },
   { path: '/api/areas.json', name: 'Areas as JSON', text: 'Abu Dhabi districts with transaction values' },
   { path: '/mcp', name: 'MCP server', text: 'the same data over Model Context Protocol, by POST' },
+  { path: '/.well-known/agent-card.json', name: 'A2A Agent Card', text: 'describes the read-only question service at /a2a, by POST' },
   { path: '/.well-known/api-catalog', name: 'API catalog', text: 'RFC 9727 link set' },
-  { path: '/.well-known/ai-catalog.json', name: 'AI catalog', text: 'MCP server, skill and API for agent registries' },
+  { path: '/.well-known/ai-catalog.json', name: 'AI catalog', text: 'MCP server, A2A agent, skill and API for agent registries' },
   { path: '/.well-known/agent-skills/index.json', name: 'Agent Skills', text: 'a skill for querying this data' },
   { path: '/ai.txt', name: 'ai.txt', text: 'AI usage policy' },
   { path: '/sitemap.xml', name: 'XML sitemap', text: 'for search engines' },

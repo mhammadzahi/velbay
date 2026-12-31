@@ -406,7 +406,7 @@ EOF
 }
 
 # HTTPS site only. File names in /_astro/ change with their content, so browsers
-# may keep them for a year. The app has no rate limits of its own.
+# may keep them for a year. Of these, only /a2a also has a rate limit in the app.
 app_blocks() {
   cat <<EOF
     location /_astro/ {
@@ -425,6 +425,10 @@ app_blocks() {
     location = /mcp {
         limit_req zone=${APP}_api burst=40 nodelay;
         proxy_buffering off; # answers may be streamed
+        proxy_pass http://127.0.0.1:$PORT;
+    }
+    location = /a2a {
+        limit_req zone=${APP}_api burst=40 nodelay;
         proxy_pass http://127.0.0.1:$PORT;
     }
 EOF

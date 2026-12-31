@@ -1,7 +1,7 @@
 /**
  * Production server. Astro's own handler sends prerendered files before any middleware runs, so the
  * headers, content types, compression and Markdown negotiation for them are done here. Everything
- * else (search, the enquiry form, MCP, redirects, 404) is passed on to Astro.
+ * else (search, the enquiry form, MCP, A2A, redirects, 404) is passed on to Astro.
  */
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -44,6 +44,9 @@ for (const entry of readdirSync(root, { recursive: true, withFileTypes: true }))
   files.set(url, { file, variants, type: EXACT[path] ?? TYPES[path.split('.').pop()] ?? 'application/octet-stream', page, etag: `"${createHash('sha256').update(readFileSync(file)).digest('base64url').slice(0, 22)}"` });
 }
 files.set('/mcp/server-card', files.get('/.well-known/mcp/server-card.json')); // the address the MCP spec recommends
+
+/** Endpoints for agents that take POST only: no Markdown version and no compression. */
+const RPC = new Set(['/mcp', '/a2a']);
 
 const markdownFor = (path) => files.get(path === '/' ? '/index.md' : `${path}.md`);
 
@@ -164,8 +167,8 @@ const server = http.createServer((req, res) => {
       if (wantsMarkdown(req)) req.url = req.url.replace(/^\/search/, '/search.md');
       res.setHeader('Link', DISCOVERY);
     } else if (path.endsWith('.md') && path !== '/search.md') return missingMarkdown(req, res);
-    else if (!path.startsWith('/api/') && path !== '/mcp' && wantsMarkdown(req) && path !== '/inquire') return missingMarkdown(req, res);
-    if (path !== '/mcp') {
+    else if (!path.startsWith('/api/') && !RPC.has(path) && wantsMarkdown(req) && path !== '/inquire') return missingMarkdown(req, res);
+    if (!RPC.has(path)) {
       if (!path.startsWith('/api/')) res.setHeader('Vary', 'Accept');
       compress(req, res);
     }

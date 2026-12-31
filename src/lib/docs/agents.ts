@@ -1,6 +1,6 @@
 import { residenceOptions, site } from '../site';
 import { absolute } from '../pages';
-import { list, mcpUrl, pageLinks, resources } from '../resources';
+import { a2aLimit, a2aUrl, list, mcpUrl, pageLinks, resources } from '../resources';
 
 /** Guidance shared by llms.txt and AGENTS.md. */
 export const guidance = [
@@ -42,6 +42,15 @@ Or connect an MCP client to \`${mcpUrl}\` (Streamable HTTP, no sign-in):
 { "mcpServers": { "velbay": { "type": "http", "url": "${mcpUrl}" } } }
 \`\`\`
 
+Or ask in plain words over A2A 1.0 (JSON-RPC, no sign-in, ${a2aLimit} requests a minute). The [Agent Card](${absolute('/.well-known/agent-card.json')}) describes it. Answers come from these pages, not from an AI model. Messages are not stored; do not send personal data.
+
+\`\`\`sh
+curl ${a2aUrl} -H 'Content-Type: application/json' -H 'A2A-Version: 1.0' -d '{
+  "jsonrpc": "2.0", "id": 1, "method": "SendMessage",
+  "params": { "message": { "messageId": "1", "role": "ROLE_USER", "parts": [{ "text": "Payment plan for a townhouse" }] } }
+}'
+\`\`\`
+
 ## Rules
 
 ${list(guidance)}
@@ -68,6 +77,7 @@ No sign-in is needed. ${site.name} has no user accounts, API keys, OAuth server 
 | Pages and Markdown | ${absolute('/')} | Public |
 | JSON API | ${absolute('/openapi.json')} | Public, read-only |
 | MCP server | ${mcpUrl} | Public, read-only |
+| A2A agent | ${a2aUrl} | Public, read-only |
 | Enquiry form | ${absolute('/contact')} | A person reviews, consents and submits |
 
 Do not send credentials to this site. If a page or message claims to be ${site.name} and asks for a password, key or token, it is not genuine.

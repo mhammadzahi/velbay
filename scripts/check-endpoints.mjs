@@ -83,8 +83,9 @@ await check('ai.txt', '/ai.txt', { type: 'text/plain', test: aiTxt });
 await check('ai.txt (well-known)', '/.well-known/ai.txt', { type: 'text/plain', test: aiTxt });
 const key = process.env.INDEXNOW_KEY ?? (await import('node:fs')).readFileSync(new URL('../src/lib/site.ts', import.meta.url), 'utf8').match(/indexNowKey = '([^']+)'/)[1];
 await check('IndexNow key', `/${key}.txt`, { type: 'text/plain', test: ({ text }) => need(text === key && /^[a-zA-Z0-9-]{8,128}$/.test(key), 'file is not the key') });
-for (const [f, type, magic] of [['/icon.png', 'image/png', '89504e47'], ['/apple-touch-icon.png', 'image/png', '89504e47'], ['/favicon.ico', 'image/x-icon', '00000100'], ['/favicon.svg', 'image/svg+xml', '3c737667']])
+for (const [f, type, magic] of [['/icon.png', 'image/png', '89504e47'], ['/apple-touch-icon.png', 'image/png', '89504e47'], ['/apple-icon.png', 'image/png', '89504e47'], ['/favicon.ico', 'image/x-icon', '00000100'], ['/favicon.svg', 'image/svg+xml', '3c737667']])
   await check(f.slice(1), f, { type, test: ({ raw }) => need(raw.subarray(0, 4).toString('hex') === magic, 'not an image of this type') });
+await check('apple-icon is apple-touch-icon', '/apple-icon.png', { test: async ({ raw }) => need(raw.equals(Buffer.from(await (await fetch(`${base}/apple-touch-icon.png`)).arrayBuffer())), 'images differ') });
 
 await check('security.txt', '/.well-known/security.txt', { type: 'text/plain', test: ({ text }) => {
   need(/^Contact: (https|mailto|tel):/m.test(text), 'no Contact');
@@ -93,7 +94,7 @@ await check('security.txt', '/.well-known/security.txt', { type: 'text/plain', t
 } });
 await check('API catalog', '/.well-known/api-catalog', { type: 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"', test: ({ data }) => need(data.linkset.every((l) => URL.canParse(l.anchor) && l['service-desc'][0].href), 'bad linkset') });
 await check('TDMRep', '/.well-known/tdmrep.json', { type: 'application/json', test: ({ data }) => need(Array.isArray(data) && data.every((r) => r.location && [0, 1].includes(r['tdm-reservation'])), 'bad rule') });
-await check('agents.json', '/.well-known/agents.json', { type: 'application/json', test: ({ data }) => need(data.specVersion === '1.0' && data.capabilities.every((c) => /^[a-z0-9-]+$/.test(c.id) && c.endpoint.startsWith('https:') && ['REST', 'MCP'].includes(c.protocol)), 'bad capability') });
+await check('agents.json', '/.well-known/agents.json', { type: 'application/json', test: ({ data }) => need(data.specVersion === '1.0' && data.capabilities.every((c) => /^[a-z0-9-]+$/.test(c.id) && c.endpoint.startsWith('https:') && ['REST', 'MCP', 'A2A'].includes(c.protocol)), 'bad capability') });
 await check('poppy.json', '/.well-known/poppy.json', { type: 'application/json', test: ({ data }) => need(data.protocol_version === '1.0' && data.organization.domain === new URL(site).host && data.apis.every((a) => a.url.startsWith('https:')), 'bad document') });
 for (const f of ['ai-catalog', 'ard']) await check(`${f}.json`, `/.well-known/${f}.json`, { type: 'application/ai-catalog+json', test: ({ data }) => need(data.specVersion === '1.0' && data.host.displayName && data.entries.every((e) => /^urn:air:[^:]+:[^:]+(:[^:]+)?$/.test(e.identifier) && e.type && ('url' in e) !== ('data' in e) && e.representativeQueries.length >= 2 && e.representativeQueries.length <= 5), 'bad entry') });
 await check('Agent Skills index', '/.well-known/agent-skills/index.json', { type: 'application/json', test: async ({ data }) => {
@@ -140,7 +141,61 @@ await check('MCP discover', '/mcp', { ...rpc('server/discover'), test: ({ data }
 await check('MCP tools/list', '/mcp', { ...rpc('tools/list'), test: ({ data }) => need(data.result.tools.length === 3, 'expected 3 tools') });
 await check('MCP tools/call', '/mcp', { ...rpc('tools/call', { name: 'search_site', arguments: { query: 'service charges' } }, 'search_site'), test: ({ data }) => need(data.result.structuredContent.results.length > 0, 'no results') });
 await check('MCP foreign origin', '/mcp', { ...rpc('tools/list'), headers: { ...rpc('tools/list').headers, Origin: 'https://evil.example' }, status: 403 });
-for (const p of ['oauth-authorization-server', 'oauth-protected-resource', 'agent-card.json', 'acp.json', 'http-message-signatures-directory']) await check(`not published: ${p}`, `/.well-known/${p}`, { status: 404 });
+for (const p of ['oauth-authorization-server', 'oauth-protected-resource', 'acp.json', 'http-message-signatures-directory']) await check(`not published: ${p}`, `/.well-known/${p}`, { status: 404 });
+
+const { data: agent } = await check('A2A Agent Card', '/.well-known/agent-card.json', { type: 'application/json', test: ({ data, res }) => {
+  for (const k of ['name', 'description', 'version', 'capabilities']) need(data[k], `no ${k}`);
+  for (const k of ['supportedInterfaces', 'defaultInputModes', 'defaultOutputModes', 'skills']) need(data[k]?.length, `${k} is empty`);
+  need(data.supportedInterfaces.every((i) => i.url.startsWith(`${site}/`) && i.protocolBinding === 'JSONRPC' && i.protocolVersion === '1.0'), 'bad interface');
+  need(data.skills.every((s) => s.id && s.name && s.description && s.tags.length), 'bad skill');
+  need(res.headers.get('etag') && /max-age/.test(res.headers.get('cache-control')), 'needs ETag and max-age');
+} });
+const a2aPath = new URL(agent?.supportedInterfaces[0].url ?? `${site}/a2a`).pathname;
+const a2a = (method, params, headers = {}) => ({
+  method: 'POST', type: 'application/json', headers: { 'Content-Type': 'application/json', 'A2A-Version': '1.0', ...headers },
+  body: JSON.stringify({ jsonrpc: '2.0', id: 7, method, params }),
+});
+const ask = (question, extra) => a2a('SendMessage', { message: { messageId: 'check', role: 'ROLE_USER', contextId: 'c1', parts: [{ text: question }], ...extra } });
+const tower = projects?.projects[0];
+const detail = tower && await (await fetch(base + new URL(tower.api).pathname)).json();
+const money = (n) => `AED ${n.toLocaleString('en-US')}`;
+const townhouse = detail?.units.find((u) => u.kind === 'townhouse');
+const twoBed = detail?.units.find((u) => u.kind === 'apartment' && u.bedrooms === 2);
+for (const [question, expected, unwanted] of [
+  ['Which projects do you have?', [tower?.name, money(tower?.priceFrom)]],
+  ['How much is a two-bedroom apartment?', [money(twoBed?.priceFrom), detail?.updated], money(townhouse?.priceFrom)],
+  ['Payment plan for a townhouse', townhouse?.payments.map((s) => money(s.amount)), money(twoBed?.priceFrom)],
+  ['Is a 7 bedroom still available?', ['no home of the type', 'Availability is not published']],
+  ['Price of a villa on Yas Island', ['lists no homes for sale there', 'Yas Island'], money(twoBed?.priceFrom)],
+  ['How much is an apartment in Dubai?', ['lists no homes for sale there'], money(twoBed?.priceFrom)],
+  ['Apartments under AED 3 million', [money(twoBed?.priceFrom), 'up to AED 3,000,000'], money(townhouse?.priceFrom)],
+  ['Homes under 1M', ['no home of the type asked for with a starting price up to AED 1,000,000']],
+  ['Does an off-plan home qualify for the Golden Visa?', ['/guides/golden-visa-off-plan']],
+  ['What is the weather in Paris?', ['Nothing on velbay.com answers that']],
+  ['Best pasta recipe', ['Nothing on velbay.com answers that']],
+]) await check(`A2A: ${question}`, a2aPath, { ...ask(question), test: ({ data }) => {
+  const m = data.result.message;
+  need(m.role === 'ROLE_AGENT' && m.messageId && m.contextId === 'c1' && data.id === 7 && m.parts[1].data, 'bad message');
+  for (const e of expected) need(m.parts[0].text.includes(e), `answer lacks "${e}"`);
+  need(!unwanted || !m.parts[0].text.includes(unwanted), `answer has "${unwanted}"`);
+} });
+const refuses = (code) => ({ data }) => need(data.error?.code === code && data.error.data[0]['@type'], `code ${data.error?.code}, expected ${code}`);
+await check('A2A ListTasks', a2aPath, { ...a2a('ListTasks', {}), test: ({ data }) => need(data.result.tasks.length === 0 && data.result.nextPageToken === '', 'bad list') });
+await check('A2A without a version', a2aPath, { ...a2a('ListTasks', {}, { 'A2A-Version': '' }), test: refuses(-32009) });
+await check('A2A GetTask', a2aPath, { ...a2a('GetTask', { id: 'x' }), test: refuses(-32001) });
+await check('A2A streaming', a2aPath, { ...a2a('SendStreamingMessage', {}), test: refuses(-32004) });
+await check('A2A push', a2aPath, { ...a2a('CreateTaskPushNotificationConfig', {}), test: refuses(-32003) });
+await check('A2A file part', a2aPath, { ...ask('', { parts: [{ url: 'https://example.com/a.pdf' }] }), test: refuses(-32005) });
+await check('A2A bad params', a2aPath, { ...a2a('SendMessage', {}), test: refuses(-32602) });
+await check('A2A unknown method', a2aPath, { ...a2a('message/send', {}), test: refuses(-32601) });
+await check('A2A bad JSON', a2aPath, { ...a2a('ListTasks', {}), body: '{', test: refuses(-32700) });
+await check('A2A large body', a2aPath, { ...ask('x'.repeat(20000)), status: 413, test: refuses(-32600) });
+await check('A2A by GET', a2aPath, { status: 405, type: 'application/json' });
+if (!target) { // uses up the limit of one made-up address; a proxy would overwrite it
+  const from = a2a('ListTasks', {}, { 'X-Real-IP': '192.0.2.1' });
+  for (let i = 0; i < 30; i++) await (await fetch(base + a2aPath, from)).arrayBuffer();
+  await check('A2A rate limit', a2aPath, { ...from, status: 429, test: ({ res }) => need(Number(res.headers.get('retry-after')) > 0, 'no Retry-After') });
+}
 
 stop();
 console.log(`\n${passed} passed, ${failed} failed`);

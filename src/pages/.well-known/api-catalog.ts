@@ -1,5 +1,5 @@
 import { absolute } from '@/lib/pages';
-import { json, mcpUrl } from '@/lib/resources';
+import { a2aUrl, json, mcpUrl } from '@/lib/resources';
 
 /** RFC 9727 */
 export const GET = () => json({
@@ -13,6 +13,11 @@ export const GET = () => json({
     {
       anchor: mcpUrl,
       'service-desc': [{ href: absolute('/mcp/server-card'), type: 'application/mcp-server-card+json' }],
+      'service-doc': [{ href: absolute('/AGENTS.md'), type: 'text/markdown' }],
+    },
+    {
+      anchor: a2aUrl,
+      'service-desc': [{ href: absolute('/.well-known/agent-card.json'), type: 'application/json' }],
       'service-doc': [{ href: absolute('/AGENTS.md'), type: 'text/markdown' }],
     },
   ],
