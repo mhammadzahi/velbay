@@ -88,7 +88,9 @@ To host on Vercel, Netlify or Cloudflare, swap the `@astrojs/node` adapter for t
 | Al Reem Island and district figures | `src/content/neighborhoods/*.mdx` |
 | Market, tax, visa and ADGM facts | `src/lib/market.ts` |
 | Home and investor guide questions | `src/lib/faqs.ts` |
-| Titles, descriptions and dates of the home, guide and contact pages | `src/lib/pages.ts` |
+| Titles, descriptions and dates of the home, guide, contact and privacy pages | `src/lib/pages.ts` |
+| Analytics IDs | `src/lib/site.ts` |
+| Cookie banner, and who is asked first | `src/components/Analytics.astro`, with `src/pages/privacy.astro` to match |
 | Guidance for AI agents | `src/lib/docs/` |
 | Colours and type | `tailwind.config.mjs` |
 

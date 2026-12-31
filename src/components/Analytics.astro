@@ -1,0 +1,88 @@
+---
+import { analytics, site } from '@/lib/site';
+
+/**
+ * Google Tag Manager, which holds the Google Analytics tag, and Microsoft Clarity.
+ * - They start once the page has loaded, and only on the public address, so tests are not counted.
+ * - Devices on a UK or European time zone, or on none, are asked first: nothing loads until they accept.
+ *   Elsewhere they start at once. "Cookie choices" in the footer changes the answer anywhere.
+ * - Advertising storage is always denied. /privacy describes all of this: keep the two in step.
+ */
+const vars = { gtm: analytics.gtm, clarityId: analytics.clarity, host: new URL(site.url).hostname };
+---
+<section id="cookie-choices" hidden tabindex="-1" aria-labelledby="cookie-title" class="fixed inset-x-0 bottom-0 z-30 border-t border-pearl/20 bg-night text-pearl">
+  <div class="wrap flex flex-col gap-5 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+    <div class="max-w-3xl">
+      <h2 id="cookie-title" class="text-[1.45rem] leading-tight">May we use analytics cookies?</h2>
+      <p class="note mt-2 text-pearl/85">Google Analytics and Microsoft Clarity show us how this site is used, including recordings of clicks and scrolling. The site works the same without them. <a class="link" href="/privacy#cookies">Read about cookies</a></p>
+    </div>
+    <div class="grid shrink-0 grid-cols-2 gap-4">
+      <button type="button" class="btn-line" data-cookies="no">Decline</button>
+      <button type="button" class="btn-line" data-cookies="yes">Accept</button>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={vars}>
+  {
+    const KEY = 'analytics-choice';
+    const YEAR = 365 * 864e5;
+    const box = document.getElementById('cookie-choices');
+    // Privacy browsers hide the time zone as UTC, so they are asked too. The overseas zones are parts of the EU.
+    const ASK = /^(Europe|Arctic|Etc)\/|^(UTC|GMT|GB|Eire)|^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)|^Asia\/(Nicosia|Famagusta)|^Africa\/Ceuta|^America\/(Martinique|Guadeloupe|Cayenne|Marigot|St_Barthelemy)|^Indian\/(Reunion|Mayotte)/;
+
+    const read = () => {
+      try {
+        const [answer, at] = (localStorage.getItem(KEY) || '').split(' ');
+        return Date.now() - Number(at) < YEAR ? answer : undefined;
+      } catch { return undefined; }
+    };
+    const mustAsk = () => {
+      let zone;
+      try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
+      return !zone || ASK.test(zone) || navigator.globalPrivacyControl === true;
+    };
+
+    let started = false;
+    const add = (src) => document.head.append(Object.assign(document.createElement('script'), { async: true, src }));
+    const start = () => {
+      if (started || location.hostname.replace(/^www\./, '') !== host.replace(/^www\./, '')) return;
+      started = true;
+      window.dataLayer = window.dataLayer || [];
+      const gtag = function () { window.dataLayer.push(arguments); }; // Google reads the arguments object, not an array
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      add(`https://www.googletagmanager.com/gtm.js?id=${gtm}`);
+      window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+      add(`https://www.clarity.ms/tag/${clarityId}`);
+    };
+    const startAfterLoad = () => (document.readyState === 'complete' ? start() : addEventListener('load', start, { once: true }));
+
+    const forget = () => {
+      const root = host.replace(/^www\./, '');
+      for (const name of document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => /^(_ga|_gid|_cl[cs]k)/.test(n)))
+        for (const domain of ['', `; domain=${location.hostname}`, `; domain=.${root}`]) document.cookie = `${name}=; path=/; max-age=0${domain}`;
+    };
+
+    box.addEventListener('click', (e) => {
+      const answer = e.target.closest('[data-cookies]')?.dataset.cookies;
+      if (!answer) return;
+      try { localStorage.setItem(KEY, `${answer} ${Date.now()}`); } catch {}
+      box.hidden = true;
+      if (answer === 'yes') return startAfterLoad();
+      removeEventListener('load', start);
+      forget();
+      if (started) location.reload(); // the only sure way to stop scripts that already run
+    });
+    for (const button of document.querySelectorAll('[data-cookie-settings]')) {
+      button.hidden = false;
+      button.addEventListener('click', () => { box.hidden = false; box.focus(); });
+    }
+
+    const answer = read();
+    if (answer === 'yes' || (!answer && !mustAsk())) startAfterLoad();
+    else if (answer === 'no') forget();
+    else box.hidden = false;
+  }
+</script>

@@ -1,0 +1,61 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Byline from '@/components/Byline.astro';
+import { staticPages } from '@/lib/pages';
+import { breadcrumbs } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+/** Describes what the code does: Analytics.astro, LeadForm.astro, api/enquiry.ts and a2a.ts. Change it with them. */
+const page = staticPages.privacy;
+const cookies = [
+  { name: '_ga, _ga_K52997PLM2', by: 'Google Analytics', use: 'Tell one visitor from another and group page views into visits', kept: 'Up to 2 years' },
+  { name: '_clck', by: 'Microsoft Clarity', use: 'Keeps a visitor number across visits', kept: 'Up to 1 year' },
+  { name: '_clsk', by: 'Microsoft Clarity', use: 'Joins page views into one recording', kept: '1 day' },
+  { name: 'CLID', by: 'Microsoft Clarity, on its own domain clarity.ms', use: 'Recognises a browser on sites that use Clarity', kept: 'Up to 1 year' },
+];
+---
+<Layout title={page.title} description={page.description} dates={page} schema={[breadcrumbs([{ name: page.name, path: page.path }])]}>
+  <section class="on-light wrap pb-section pt-36 lg:pt-44">
+    <h1 class="text-title">Privacy</h1>
+    <Byline {...page} class="mt-6" />
+    <div class="prose-editorial mt-12">
+      <p>You can read this whole site without telling us who you are. We learn your name and contact details only if you send an enquiry.</p>
+
+      <h2 id="who">Who is responsible</h2>
+      <p>{site.name}, in Abu Dhabi, United Arab Emirates, decides how the information described here is used. For any question or request, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+      <h2 id="enquiries">When you send an enquiry</h2>
+      <p>The form asks for your name, email address, phone number, the residence that interests you and what you would like us to do. You can add a message. It also notes which page you sent it from.</p>
+      <p>We use these details to contact you about your enquiry, because you ticked the box that allows it. The website sends them to our team by email, through our email provider, and does not keep its own copy. We keep the email for as long as we need it to deal with your enquiry. You can withdraw your permission or ask us to delete it at any time.</p>
+
+      <h2 id="cookies">Cookies and analytics</h2>
+      <p>We use two services to see which pages are read and where people get stuck. Neither is needed for the site to work.</p>
+      <p><strong>Google Analytics</strong> counts visits and records the pages viewed, actions such as scrolling or following a link, the site you came from, your approximate location, and your browser and device.</p>
+      <p><strong>Microsoft Clarity</strong> makes heatmaps and recordings of visits: clicks, scrolling, mouse movement and the pages shown. Text typed into form fields is masked before it is sent to Clarity.</p>
+      <table class="ledger my-10">
+        <caption>Analytics cookies</caption>
+        <thead><tr><th scope="col">Cookie</th><th scope="col">Purpose</th><th scope="col">Kept</th></tr></thead>
+        <tbody>{cookies.map((c) => (
+          <tr><th scope="row" class="!font-sans !text-[0.9375rem]">{c.name}</th><td>{c.use} ({c.by})</td><td>{c.kept}</td></tr>
+        ))}</tbody>
+      </table>
+      <p>If your device is set to a UK or European time zone, hides its time zone, or sends the Global Privacy Control signal, we ask first, and neither service loads unless you accept. Elsewhere they start when you open a page. Wherever you are, you can change your mind with “Cookie choices” at the foot of every page. If you decline, both services stop and we delete their cookies from this site. We cannot delete CLID, because it belongs to clarity.ms; you can remove it in your browser’s settings.</p>
+      <p>Your answer is saved in your browser for a year so that we do not have to ask again. We show no advertising, and we tell both services that storage for advertising is refused.</p>
+
+      <h2 id="server">What our server records</h2>
+      <p>Like most websites, our server keeps a log of requests: the IP address, the time, the address requested, the page you came from and the browser. If you use the search, your search words are part of that address. We use the log to keep the site secure and to find faults.</p>
+      <p>Questions sent by software to our <a href="/AGENTS.md">services for AI assistants</a> are answered automatically. The website does not store their text.</p>
+
+      <h2 id="others">Who else handles this information</h2>
+      <p>Google and Microsoft process the analytics data, and our hosting and email providers handle data on our behalf. Some of this happens outside the country you live in. Read <a href="https://policies.google.com/privacy" rel="noopener">Google’s privacy policy</a> and <a href="https://www.microsoft.com/privacy/privacystatement" rel="noopener">Microsoft’s privacy statement</a> for how they treat it.</p>
+      <p>Links to other sites, such as our social media profiles, lead to services with their own policies.</p>
+
+      <h2 id="rights">Your choices and rights</h2>
+      <p>You can ask us for a copy of the information we hold about you, or ask us to correct it, delete it or stop using it. Write to <a href={`mailto:${site.email}`}>{site.email}</a>. We may need to check that the request comes from you.</p>
+      <p>Depending on where you live, the law may give you further rights. In the UK you can complain to the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commissioner’s Office</a>, and in the EU to the data protection authority of your country.</p>
+
+      <h2 id="changes">Changes to this page</h2>
+      <p>When what we do changes, we update this page and the date at the top.</p>
+    </div>
+  </section>
+</Layout>

@@ -62,6 +62,8 @@ for (const p of pages) {
     need(text.includes(`<link rel="canonical" href="${site}${p === '/' ? '' : p}"`), 'wrong canonical');
     need(text.includes(`type="text/markdown" href="${site}${mdPath}"`), 'no link to the Markdown version');
     for (const m of ['og:title', 'og:image', 'og:url', 'twitter:card', 'twitter:image', 'article:published_time', 'author']) need(text.includes(`="${m}"`), `no ${m}`);
+    need(/GTM-[A-Z0-9]+/.test(text) && text.includes('www.clarity.ms/tag/'), 'no analytics');
+    need(text.includes('id="cookie-choices" hidden') && text.includes('data-cookie-settings') && text.includes('href="/privacy"'), 'no cookie banner or privacy link');
     const graph = JSON.parse(text.match(LD)[1])['@graph'];
     need(graph.find((n) => n['@type'] === 'WebSite').potentialAction['@type'] === 'SearchAction', 'no SearchAction');
   } });

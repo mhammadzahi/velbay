@@ -34,6 +34,9 @@ export const site = {
  */
 export const aiTraining: 'allow' | 'deny' = 'allow';
 
+/** Public IDs. Google Analytics (G-K52997PLM2) is set up inside the Tag Manager container. */
+export const analytics = { gtm: 'GTM-KDTTFWWZ', clarity: '101prdnbgax' };
+
 /** Public by design: search engines fetch /<key>.txt to confirm that IndexNow pings are ours. */
 export const indexNowKey = '71524fc80d4e948d0a054f8196a33532';
 

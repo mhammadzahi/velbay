@@ -8,6 +8,7 @@ import '@/styles/global.css';
 import SEO from '@/components/SEO.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import Analytics from '@/components/Analytics.astro';
 import BrandCursor from '@/components/BrandCursor.astro';
 
 type Props = ComponentProps<typeof SEO> & { overlay?: boolean };
@@ -31,6 +32,7 @@ const { overlay = false, ...seo } = Astro.props;
     <Header overlay={overlay} />
     <main id="main"><slot /></main>
     <Footer />
+    <Analytics />
     <BrandCursor />
   </body>
 </html>

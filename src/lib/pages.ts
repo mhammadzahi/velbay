@@ -41,6 +41,15 @@ export const staticPages = {
     published: new Date('2026-12-30'),
     updated: new Date('2026-12-30'),
   },
+  privacy: {
+    path: '/privacy',
+    name: 'Privacy',
+    title: 'Privacy and Cookies | Velbay, Abu Dhabi Property',
+    description: 'What Velbay learns when you visit this site or send an enquiry, which analytics cookies it uses, how to refuse them, and how to have your details deleted.',
+    summary: 'What the site records, analytics cookies and how to refuse them, and how to have details deleted',
+    published: new Date('2026-12-31'),
+    updated: new Date('2026-12-31'),
+  },
 } satisfies Record<string, PageInfo>;
 
 export const getProjects = () => getCollection('projects');
@@ -57,7 +66,7 @@ export async function getPages(): Promise<PageInfo[]> {
     path: `/neighborhoods/${slug}`, name: n.name, title: n.seoTitle!, description: n.seoDescription!,
     summary: 'Location, ADGM rules, drive times, schools, healthcare and market data', published: n.published!, updated: n.updated!,
   }));
-  return [staticPages.home, ...projects, ...areas, staticPages.guide, staticPages.goldenVisa, staticPages.contact];
+  return [staticPages.home, ...projects, ...areas, staticPages.guide, staticPages.goldenVisa, staticPages.contact, staticPages.privacy];
 }
 
 export const day = (d: Date) => d.toISOString().slice(0, 10);
