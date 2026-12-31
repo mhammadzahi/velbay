@@ -1,6 +1,6 @@
 # Keyword map and market research
 
-Source: Semrush, pulled 30 December 2026. Raw rows, parameters and cost are in [`raw/`](raw/) and [`raw/index.json`](raw/index.json): 30 queries, 7,910 API units. Volumes are monthly averages over 12 months. KD is Semrush's generic keyword difficulty (0 to 100), not adjusted for a new domain.
+Source: Semrush, pulled 30 and 31 December 2026. Raw rows, parameters and cost are in [`raw/`](raw/) and [`raw/index.json`](raw/index.json). The proposed work is in [`plan.md`](plan.md). Volumes are monthly averages over 12 months. KD is Semrush's generic keyword difficulty (0 to 100), not adjusted for a new domain. A KD of 0 with no intent in the raw files means "not calculated", not "easy".
 
 ## Main findings
 
@@ -17,10 +17,10 @@ Source: Semrush, pulled 30 December 2026. Raw rows, parameters and cost are in [
 | `/` | Off-plan and new homes in Abu Dhabi | off plan abu dhabi (320, 4); new projects in abu dhabi (170, 16); abu dhabi property (320, 14) |
 | `/projects/o1-district-tower-1` | This tower, and buying an apartment on Al Reem | O1 D1STRICT Tower 1 (no data); al reem island apartments for sale (30, 9); 3 bedroom apartment for sale in abu dhabi (210, 12) |
 | `/neighborhoods/al-reem-island` | What the island is and who can buy there | al reem island (60,500, 35) |
-| `/investor-guide` | Can a foreigner buy, and how | freehold property abu dhabi (110, 5); freehold areas in abu dhabi (50, 17); can foreigners buy property in abu dhabi (20, no KD) |
+| `/investor-guide` | How to buy, and whether a foreigner can | buy property in abu dhabi (320, 12); freehold property abu dhabi (110, 5); freehold areas in abu dhabi (50, 17); can foreigners buy property in abu dhabi (20, no KD) |
 | `/contact` | Contact Velbay | Brand only |
 
-The Golden Visa stays a section of the guide. "Golden visa uae" (3,600, KD 50) is held by strong sites and most searchers are not property buyers.
+The Golden Visa for off-plan homes has its own page, `/guides/golden-visa-off-plan`. The broad term "golden visa uae" (3,600, KD 50) is held by strong sites and most searchers are not property buyers, so the page answers the narrower off-plan question. The investor guide keeps a short summary that links to it.
 
 ## Abu Dhabi and Dubai compared (UAE searches)
 
@@ -63,23 +63,62 @@ The Golden Visa stays a section of the guide. "Golden visa uae" (3,600, KD 50) i
 
 These terms show interest in buying *in* an emirate. Semrush reports the UAE as one country, so it cannot show which emirate a buyer lives in.
 
-## Top five foreign markets
+## Foreign markets
 
-Ranked by the summed monthly volume of the buying terms measured in each country. For Germany and France these are mostly local-language terms, so the totals are a guide to order, not an exact comparison.
+Monthly searches for buying terms, visa and rental terms left out. Each country was measured with its own list of 3 to 19 terms, and close variants overlap, so read the totals as an order of size. KD and CPC are weighted by volume.
 
-| Rank | Market | Total | What stands out |
-| --- | --- | --- | --- |
-| 1 | India | about 14,600 | Largest volume, lowest ad prices (often under USD 1 a click) |
-| 2 | United Kingdom | about 8,100 | Highest interest in Abu Dhabi: 430 across three terms. High ad prices, up to USD 5 |
-| 3 | United States | about 6,600 | "Dubai real estate" alone is 3,600 |
-| 4 | France | about 5,600 | "immobilier dubai" 1,900, KD 24; "appartement dubai" 1,600, KD 11 |
-| 5 | Germany | about 5,400 | "immobilien dubai" 1,900, KD 17; "wohnung dubai kaufen" 1,000, KD 10 |
+| Priority | Market | Buying | Of which Abu Dhabi | Renting | KD | CPC, USD | Fit with homes from AED 2.018M |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | United Kingdom | 9,090 | 920 | 490 | 46 | 2.05 | Best: most Abu Dhabi interest, English |
+| 2 | United States | 7,130 | 570 | 750 | 49 | 1.60 | Good, English |
+| 3 | India | 21,700 | 260 | 6,810 | 46 | 0.63 | Mixed: largest volume, but low ad prices and many "flat price" searches |
+| 4 | Germany | 6,910 | 180 | 1,990 | 20 | 0.78 | Good and easy, but about Dubai |
+| 5 | France | 5,890 | 220 | 930 | 19 | 1.07 | Good and easy, but about Dubai |
+| 6 | Saudi Arabia | 1,570 | 90 | 400 | 44 | 3.71 | Small volume, highest ad price |
+| 7 | Netherlands | 2,520 | 30 | 170 | 10 | 1.26 | Easiest terms, about Dubai |
+| 8 | Canada, Australia | 1,650 and 1,830 | 170 and 80 | 500 and 160 | 48, 54 | 1.55, 1.82 | English pages already serve them |
 
-Next: Pakistan (4,300), Australia (2,700), Canada (2,600). For Germany, "immobilien dubai" and "dubai immobilien" are counted once.
+Lower priority: Turkey (5,490, of which 3,600 is the single term "dubai ev fiyatları", house prices), Pakistan (3,510), Russia (2,190), Italy (1,720), Spain (1,450), Poland (1,360), Switzerland (1,120), Ireland (560), Egypt (550), Belgium (530), South Africa (430), Kazakhstan (360), Kuwait (290), Qatar (270), Morocco (250), Singapore (230), Oman (170), Jordan (140), Bahrain (130), Lebanon (120), Nigeria (70), Hong Kong (50).
 
-- ADREC's list of the top non-resident investors in Abu Dhabi includes the UK, US, France and Germany, which supports this order. It also lists China and Russia.
-- China and Russia are undercounted: Semrush measures Google, and buyers there mostly use Baidu and Yandex. Google in Russia still shows "купить квартиру в дубае" at 720.
-- Interest is overwhelmingly in Dubai. Outside the UAE, "abu dhabi real estate" is searched 210 times a month in the US, 140 in India and 110 in the UK.
+- **Outside the UAE, demand is for Dubai.** Abu Dhabi is about 10% of the measured buying searches in the UK, 8% in the US, 4% in France, 3% in Germany and 1% in India.
+- **Google understates China and Russia.** Buyers there use Baidu and Yandex. Semrush has no China database, and Hong Kong returned almost nothing in Chinese. The brochure figures on the site name both among the top investors.
+- **Gulf figures are small in number, not in value.** Saudi, Kuwaiti and Qatari ad prices are about USD 3.70 a click, the highest measured.
+
+## Renting (kept separate: no rental pages until there are rentals)
+
+| UAE term | Volume | KD |
+| --- | --- | --- |
+| apartments for rent in dubai | 14,800 | 44 |
+| apartments for rent in abu dhabi | 6,600 | 39 |
+| room for rent in abu dhabi | 6,600 | 22 |
+| studio for rent in abu dhabi | 2,900 | 16 |
+| شقق للايجار في ابوظبي | 2,900 | 22 |
+| villa for rent in abu dhabi | 1,900 | 39 |
+| شقق للايجار في دبي | 1,600 | 18 |
+| apartments for rent in al reem island | 480 | 19 |
+| short term rental abu dhabi | 210 | 15 |
+
+Abroad, renting is searched most in India (6,600 for "apartments for rent in dubai"), Germany ("wohnung mieten dubai", 1,600, KD 14), Pakistan (1,300), France ("location appartement dubai", 880) and South Africa (720).
+
+## More UAE terms (31 December)
+
+| Topic | Terms (volume, KD) |
+| --- | --- |
+| Buying | buy property in abu dhabi (320, 12); buy apartment in abu dhabi (260, 38); flats for sale in abu dhabi (320, 40); houses for sale in abu dhabi (480, 23); villas for sale in abu dhabi (1,300, 36); studio for sale in abu dhabi (170, 9) |
+| Companies | real estate companies in abu dhabi (1,000, 23, falling); real estate agents in abu dhabi (590, 35) |
+| Rules | adrec (3,600, 39); tawtheeq (1,600, 22); escrow account dubai (140, 32); abu dhabi real estate market (110, 31) |
+| Places | al maryah island (14,800, 16); hudayriyat island (1,600, 20); saadiyat island (6,600, 43); yas island (49,500, 42) |
+| Reem Island buildings | mangrove place (8,100, 29); tamouh tower (2,900, 16); wave tower (2,900, 10); marina square (1,600, 16); sun tower (880, 21); y tower (390, 10); gate towers (260, 14) |
+| Arabic | فلل للبيع في ابوظبي (480, 13); شراء شقة في ابوظبي (30, 9) |
+
+No data in the UAE: every "Object 1" and "O1" spelling, rental yield for Abu Dhabi, Golden Visa with property or off-plan, non-resident mortgages, branded residences, registration and transfer fees. "Object 1 dubai" has 20 searches in the UK and 20 in the US.
+
+## Search result features
+
+- **AI Overviews appear on all 12 property terms returned for "abu dhabi for sale"**, and on "abu dhabi off plan", "off plan projects in abu dhabi", "freehold property in abu dhabi", "buy property in abu dhabi" and "al reem island". Being quoted there matters as much as ranking.
+- "People also ask" appears on "buy property in abu dhabi", "freehold property in abu dhabi" and "off plan projects in abu dhabi".
+- For "al reem island apartments for sale" nine of the first ten are portals and agencies with many listings. For "buy property in abu dhabi" one is a guide, by nord.ae. A site with one project has a better chance with guides than with "for sale" terms.
+- Semrush has no result page for "off plan abu dhabi" or "freehold property abu dhabi".
 
 ## Who ranks, and the gaps
 
@@ -89,6 +128,8 @@ Next: Pakistan (4,300), Australia (2,700), Canada (2,600). For Germany, "immobil
 | al reem island | Wikipedia, Bayut, al-reem-island.com, Instagram, Abu Dhabi Media Office |
 | off plan projects in dubai | offplan-dubai.com, propertyfinder.ae, dxboffplan.com, opr.ae, emaar.com |
 
+Real competitors by shared keywords with abudhabioffplan.ae: abu-dhabi.realestate (417 shared), psinv.net (301), mpinv.ae (255), aldar.com (223), gravity-re.com (130), royallp.com (123), metropolitan.realestate (309 of a much larger set).
+
 What they have and Velbay does not:
 
 - **District and building pages.** abudhabioffplan.ae gets most of its visits from them, in English, Arabic and Russian.
@@ -96,31 +137,15 @@ What they have and Velbay does not:
 - **Market reports.** Crompton Partners' 2024 secondary market report is its second most visited page.
 - **A plain explanation of off-plan buying.** metropolitan.realestate ranks for 15 terms with one. The guide now answers the question.
 
+- **Building and street names.** abudhabioffplan.ae's visits come mostly from searches such as "nahel tower" and "hamdan street", not from buyers searching for homes. psinv.net does the same on Reem Island. This brings visits, but few of them are buyers.
+- **Press links.** abu-dhabi.realestate is linked from gulfnews.com, khaleejtimes.com, thenationalnews.com, arabianbusiness.com and aletihad.ae.
+
 Velbay's advantage is dated and sourced figures, including the Golden Visa rule for off-plan homes.
 
 ## AI visibility
 
 Not available. Semrush's AI prompt tracking needs an Enterprise AIO subscription that this account does not have. See `launch.md` for a free manual check.
 
-## Proposed pages (not built)
+## Velbay's own backlinks
 
-| Order | Page | Evidence | Needs |
-| --- | --- | --- | --- |
-| 1 | Golden Visa for off-plan property in Abu Dhabi | golden visa uae, 3,600, KD 50; "do you get residency if you buy…" KD 12 | Nothing: the official rule is already sourced |
-| 2 | Off-plan buying explained: escrow, stages, selling before handover | what is off plan property, 320, KD 20; how to sell off plan property in dubai, 140, KD 8 | Your process and any resale limits in the contract |
-| 3 | Developers in Abu Dhabi | real estate developers in abu dhabi, 390, KD 25 | Confirmed developer list and facts about each |
-| 4 | Dubai projects, then a Dubai buyer guide | off plan dubai, 1,600, KD 35; freehold question, 1,000, KD 22 | A real Dubai project |
-| 5 | Saadiyat and Yas district pages | 110, KD 14 and 140, KD 10 | Own content, ideally a project there |
-
-No country pages are proposed. A page such as "Buying from the UK" needs advice on tax and money transfer in that country, reviewed by someone qualified.
-
-## Proposed languages (not built)
-
-| Order | Language | Evidence | Note |
-| --- | --- | --- | --- |
-| 1 | Arabic | جزيرة الريم 6,600, KD 22; شقق للبيع في دبي 1,300, KD 40; عقارات ابوظبي 320, KD 20; شقق للبيع في ابوظبي 260, KD 15 | First. Needs right-to-left layout and a native writer. Demand from Saudi Arabia is small: 320 for عقارات دبي |
-| 2 | German | wohnung dubai kaufen 1,000, KD 10 | Easiest terms found, but about Dubai. Do it with a Dubai project |
-| 3 | French | appartement dubai 1,600, KD 11 | Same |
-| 4 | Russian | купить квартиру в дубае 720; купить квартиру в абу даби 40, KD 10 | Real demand is on Yandex and is not measured here |
-
-English already serves India, the UK and the US.
+1,217 links from 1,158 domains, Authority Score 2, almost all spam (link shorteners, "fiverr-seo" and crypto domains). The domain was registered on 17 March 2026 and the first of these links was seen ten days later. This is typical of automated spam aimed at new domains. Velbay ranks for nothing yet, which is normal for a site this new.

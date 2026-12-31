@@ -4,7 +4,10 @@
  *   npm run check:endpoints -- https://velbay.com     (a deployed site)
  */
 import { createHash } from 'node:crypto';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { serve } from './serve.mjs';
+
+setDefaultAutoSelectFamilyAttemptTimeout(3000); // Node's 250 ms fails on far servers
 
 const target = process.argv[2];
 const { base, stop } = target ? { base: new URL(target).origin, stop() {} } : await serve(Number(process.env.PORT ?? 4397));
@@ -42,7 +45,7 @@ const fences = (t) => { const marks = t.match(/^\s*```.*$/gm) ?? []; need(marks.
 const md = (extra) => ({ type: 'text/markdown', test: ({ text }) => { need(/^# /m.test(text), 'no H1'); fences(text); extra?.(text); } });
 
 // Discovery files name the public address, which need not be the one being tested.
-const { text: robots } = await check('robots.txt', '/robots.txt', { type: 'text/plain', test: ({ text }) => need(/^User-agent: \*/m.test(text) && /^Sitemap: https:\/\//m.test(text), 'needs User-agent and Sitemap') });
+const { text: robots } = await check('robots.txt', '/robots.txt', { type: 'text/plain', test: ({ text }) => need(!/thank-you/.test(text) && /^User-agent: \*/m.test(text) && /^Sitemap: https:\/\//m.test(text), 'needs User-agent and Sitemap') });
 const site = new URL(robots?.match(/^Sitemap: (\S+)/m)?.[1] ?? 'https://velbay.com').origin;
 const { text: xml } = await check('sitemap.xml', '/sitemap.xml', { type: 'application/xml', test: ({ text }) => {
   const count = (re) => text.match(re)?.length ?? 0;
@@ -66,6 +69,8 @@ for (const p of pages) {
   await check(`negotiated ${p}`, p, { type: 'text/markdown', headers: { Accept: 'text/markdown, text/html;q=0.9' }, test: ({ text, res }) => need(text === file.text && /\bAccept\b(?!-)/.test(res.headers.get('vary')), 'differs from the .md file') });
 }
 await check('HTML preferred by q', '/', { type: 'text/html', headers: { Accept: 'text/html, text/markdown;q=0.5' } });
+await check('thank-you is noindex', '/thank-you', { type: 'text/html', test: ({ text }) => need(/content="noindex/.test(text), 'indexable') });
+if (!target) await check('HSTS behind HTTPS', '/', { headers: { 'X-Forwarded-Proto': 'https' }, test: ({ res }) => need(/max-age=\d{8}/.test(res.headers.get('strict-transport-security')), 'no HSTS header') });
 await check('unknown .md', '/no-such-page.md', { ...md(), status: 404 });
 await check('unknown page', '/no-such-page', { status: 404, type: 'text/html' });
 await check('old address', '/inquire', { status: 301 });

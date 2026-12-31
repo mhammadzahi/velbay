@@ -10,7 +10,7 @@ import { nav, site } from '@/lib/site';
     </div>
     <nav aria-label="Footer" class="md:col-span-3 md:col-start-7">
       <ul class="space-y-3">
-        {[...nav, { href: '/contact', label: 'Private enquiries' }].map((n) => <li><a class="link decoration-transparent hover:decoration-sand" href={n.href}>{n.label}</a></li>)}
+        {[...nav, { href: '/guides/golden-visa-off-plan', label: 'Golden Visa guide' }, { href: '/contact', label: 'Private enquiries' }].map((n) => <li><a class="link decoration-transparent hover:decoration-sand" href={n.href}>{n.label}</a></li>)}
       </ul>
     </nav>
     <address class="not-italic text-pearl/85 md:col-span-3">

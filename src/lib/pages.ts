@@ -8,20 +8,29 @@ export const staticPages = {
   home: {
     path: '/',
     name: 'Velbay home',
-    title: 'Off-Plan Property in Abu Dhabi | O1 D1STRICT Tower 1 | Velbay',
+    title: 'Abu Dhabi Off-Plan Property: New Homes on Al Reem | Velbay',
     description: 'New off-plan homes in Abu Dhabi, led by O1 D1STRICT Tower 1 on Al Reem Island: 349 freehold residences from AED 2.018M on a 40/60 payment plan.',
     summary: 'Overview of the tower, starting prices, market figures and district ranking',
     published: new Date('2026-12-30'),
-    updated: new Date('2026-12-30'),
+    updated: new Date('2026-12-31'),
   },
   guide: {
     path: '/investor-guide',
     name: 'Investor guide',
-    title: 'Buying Property in Abu Dhabi: A Guide for Foreign Buyers',
-    description: 'Can foreigners buy property in Abu Dhabi? Yes, freehold in designated zones. A sourced guide to costs, tax, ADGM law, escrow and the Golden Visa.',
-    summary: 'Who can buy, tax, buying costs, ADGM law, Golden Visa rules and the buying steps',
+    title: 'How to Buy Property in Abu Dhabi: Guide for Foreigners',
+    description: 'How to buy property in Abu Dhabi as a foreigner: the five steps, freehold areas, fees, tax and how off-plan payments are protected, with sources.',
+    summary: 'The buying steps, freehold areas, costs, tax, ADGM law and off-plan buyer protection',
     published: new Date('2026-12-30'),
-    updated: new Date('2026-12-30'),
+    updated: new Date('2026-12-31'),
+  },
+  goldenVisa: {
+    path: '/guides/golden-visa-off-plan',
+    name: 'Golden Visa for off-plan property',
+    title: 'Golden Visa for Off-Plan Property in Abu Dhabi | Velbay',
+    description: 'An off-plan home can qualify you for the UAE Golden Visa in Abu Dhabi, but only once AED 2 million has been paid. The rule, documents and worked dates.',
+    summary: 'When an off-plan home qualifies, the documents, mortgages, and worked dates for Tower 1',
+    published: new Date('2026-12-31'),
+    updated: new Date('2026-12-31'),
   },
   contact: {
     path: '/contact',
@@ -48,7 +57,7 @@ export async function getPages(): Promise<PageInfo[]> {
     path: `/neighborhoods/${slug}`, name: n.name, title: n.seoTitle!, description: n.seoDescription!,
     summary: 'Location, ADGM rules, drive times, schools, healthcare and market data', published: n.published!, updated: n.updated!,
   }));
-  return [staticPages.home, ...projects, ...areas, staticPages.guide, staticPages.contact];
+  return [staticPages.home, ...projects, ...areas, staticPages.guide, staticPages.goldenVisa, staticPages.contact];
 }
 
 export const day = (d: Date) => d.toISOString().slice(0, 10);

@@ -1,0 +1,23 @@
+[
+ {
+  "domain": "velbay.com",
+  "domain_unicode": "velbay.com",
+  "permissions": {
+   "delete": true,
+   "downgraded": false,
+   "edit": true,
+   "read": true,
+   "share": true
+  },
+  "project_id": 32556026,
+  "project_name": "velbay.com",
+  "tools": [
+   {
+    "name": "tracking"
+   },
+   {
+    "name": "siteaudit"
+   }
+  ]
+ }
+]

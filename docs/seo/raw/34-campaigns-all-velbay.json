@@ -1,0 +1,25 @@
+{
+ "project_id": "32556026",
+ "campaigns": [
+  {
+   "id": "32556026_6069229",
+   "url": "velbay.com",
+   "type": "rootdomain",
+   "engine": "google",
+   "location": {
+    "id": 2840,
+    "name": "United States",
+    "type": "country",
+    "code": "us",
+    "hl": "en"
+   },
+   "isGathering": false,
+   "language": "English",
+   "device": "desktop",
+   "keywords_count": 1
+  }
+ ],
+ "limits": {
+  "targets": 10
+ }
+}

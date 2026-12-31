@@ -553,5 +553,1135 @@
    ]
   },
   "units": 1400
+ },
+ {
+  "file": "31-list_projects-all-velbay-com.json",
+  "report": "list_projects",
+  "date": "2026-12-31",
+  "params": {
+   "domain": "velbay.com"
+  },
+  "units": 0
+ },
+ {
+  "file": "32-info-all-velbay.json",
+  "report": "info",
+  "date": "2026-12-31",
+  "params": {
+   "project_id": 32556026
+  },
+  "units": 100
+ },
+ {
+  "file": "33-snapshots-all-velbay.json",
+  "report": "snapshots",
+  "date": "2026-12-31",
+  "params": {
+   "project_id": 32556026
+  },
+  "units": 100
+ },
+ {
+  "file": "34-campaigns-all-velbay.json",
+  "report": "campaigns",
+  "date": "2026-12-31",
+  "params": {
+   "project_id": 32556026
+  },
+  "units": 100
+ },
+ {
+  "file": "35-meta_issues-all-velbay.json",
+  "report": "meta_issues",
+  "date": "2026-12-31",
+  "params": {
+   "project_id": 32556026
+  },
+  "units": 100
+ },
+ {
+  "file": "36-issue_details-all-16.json",
+  "report": "issue_details",
+  "date": "2026-12-31",
+  "params": {
+   "project_id": 32556026,
+   "snapshot_id": "6b36415951bb041d8e476d72",
+   "issue_id": 16,
+   "display_limit": 10
+  },
+  "units": 0
+ },
+ {
+  "file": "37-issue_details-all-4.json",
+  "report": "issue_details",
+  "date": "2026-12-31",
+  "params": {
+   "project_id": 32556026,
+   "snapshot_id": "6b36415951bb041d8e476d72",
+   "issue_id": 4,
+   "display_limit": 10
+  },
+  "units": 0
+ },
+ {
+  "file": "38-issue_details-all-213.json",
+  "report": "issue_details",
+  "date": "2026-12-31",
+  "params": {
+   "project_id": 32556026,
+   "snapshot_id": "6b36415951bb041d8e476d72",
+   "issue_id": 213,
+   "display_limit": 10
+  },
+  "units": 0
+ },
+ {
+  "file": "39-issue_details-all-117.json",
+  "report": "issue_details",
+  "date": "2026-12-31",
+  "params": {
+   "project_id": 32556026,
+   "snapshot_id": "6b36415951bb041d8e476d72",
+   "issue_id": 117,
+   "display_limit": 10
+  },
+  "units": 0
+ },
+ {
+  "file": "40-issue_details-all-205.json",
+  "report": "issue_details",
+  "date": "2026-12-31",
+  "params": {
+   "project_id": 32556026,
+   "snapshot_id": "6b36415951bb041d8e476d72",
+   "issue_id": 205,
+   "display_limit": 10
+  },
+  "units": 0
+ },
+ {
+  "file": "41-phrase_these-sa-apartments-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "sa",
+   "phrase": "apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi;شقق للايجار في دبي;شقق للايجار في ابوظبي;شراء شقة في دبي",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 100
+ },
+ {
+  "file": "42-phrase_these-qa-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "qa",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi;عقارات دبي;شقق للبيع في دبي;شقق للبيع في ابوظبي;عقارات ابوظبي;شقق للايجار في دبي;شقق للايجار في ابوظبي;الاقامة الذهبية الامارات",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 110
+ },
+ {
+  "file": "43-phrase_these-kw-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "kw",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi;عقارات دبي;شقق للبيع في دبي;شقق للبيع في ابوظبي;عقارات ابوظبي;شقق للايجار في دبي;شقق للايجار في ابوظبي;الاقامة الذهبية الامارات",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 140
+ },
+ {
+  "file": "44-phrase_these-om-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "om",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi;عقارات دبي;شقق للبيع في دبي;شقق للبيع في ابوظبي;عقارات ابوظبي;شقق للايجار في دبي;شقق للايجار في ابوظبي;الاقامة الذهبية الامارات",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 120
+ },
+ {
+  "file": "45-phrase_these-bh-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "bh",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi;عقارات دبي;شقق للبيع في دبي;شقق للبيع في ابوظبي;عقارات ابوظبي;شقق للايجار في دبي;شقق للايجار في ابوظبي;الاقامة الذهبية الامارات",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 110
+ },
+ {
+  "file": "46-phrase_these-eg-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "eg",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi;عقارات دبي;شقق للبيع في دبي;شقق للبيع في ابوظبي;عقارات ابوظبي;شقق للايجار في دبي;شقق للايجار في ابوظبي;الاقامة الذهبية الامارات",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 150
+ },
+ {
+  "file": "47-phrase_these-jo-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "jo",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi;عقارات دبي;شقق للبيع في دبي;شقق للبيع في ابوظبي;عقارات ابوظبي;شقق للايجار في دبي;شقق للايجار في ابوظبي;الاقامة الذهبية الامارات",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 110
+ },
+ {
+  "file": "48-phrase_these-lb-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "lb",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi;عقارات دبي;شقق للبيع في دبي;شقق للبيع في ابوظبي;شقق للايجار في دبي;الاقامة الذهبية الامارات;immobilier dubai;appartement dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 90
+ },
+ {
+  "file": "49-phrase_these-ma-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ma",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;golden visa uae;property for sale in abu dhabi;عقارات دبي;شقق للبيع في دبي;شقق للايجار في دبي;الاقامة الذهبية الامارات;immobilier dubai;appartement dubai;acheter appartement dubai;investissement immobilier dubai;immobilier abu dhabi;location appartement dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 120
+ },
+ {
+  "file": "50-phrase_these-kz-local-language.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "kz",
+   "phrase": "недвижимость в дубае;недвижимость дубай;купить квартиру в дубае;квартиры в дубае;купить квартиру в абу даби;недвижимость в абу даби;аренда квартиры в дубае;golden visa uae;property for sale in dubai;apartments for sale in dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 70
+ },
+ {
+  "file": "51-phrase_these-it-immobiliare-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "it",
+   "phrase": "immobiliare dubai;case a dubai;comprare casa a dubai;appartamenti dubai;appartamenti in vendita a dubai;investire a dubai;investimenti immobiliari dubai;immobiliare abu dhabi;case abu dhabi;affitto dubai;golden visa dubai;property for sale in dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 110
+ },
+ {
+  "file": "52-phrase_these-nl-vastgoed-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "nl",
+   "phrase": "vastgoed dubai;huis kopen dubai;huis kopen in dubai;appartement dubai kopen;appartement kopen dubai;investeren in dubai;vastgoed abu dhabi;huis huren dubai;golden visa dubai;property for sale in dubai;apartments for sale in dubai;off plan dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 120
+ },
+ {
+  "file": "53-phrase_these-ch-immobilien-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ch",
+   "phrase": "immobilien dubai;wohnung dubai kaufen;wohnung in dubai kaufen;immobilien dubai kaufen;immobilien abu dhabi;immobilier dubai;appartement dubai;acheter appartement dubai;golden visa dubai;property for sale in dubai;apartments for sale in dubai;wohnung mieten dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 120
+ },
+ {
+  "file": "54-phrase_these-tr-dubai-emlak.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "tr",
+   "phrase": "dubai emlak;dubai satılık daire;dubai ev fiyatları;dubai daire fiyatları;dubaide ev almak;dubai gayrimenkul;dubai kiralık daire;abu dabi satılık daire;abu dabi ev fiyatları;dubai golden visa;property for sale in dubai;apartments for sale in dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 80
+ },
+ {
+  "file": "55-phrase_these-za-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "za",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 70
+ },
+ {
+  "file": "56-phrase_these-ng-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ng",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 60
+ },
+ {
+  "file": "57-phrase_these-es-inmobiliaria-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "es",
+   "phrase": "inmobiliaria dubai;pisos en dubai;comprar piso en dubai;comprar casa en dubai;invertir en dubai;apartamentos en dubai;alquiler dubai;golden visa dubai;property for sale in dubai;buy property in dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 100
+ },
+ {
+  "file": "58-phrase_these-pl-nieruchomo-ci-dubaj.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "pl",
+   "phrase": "nieruchomości dubaj;mieszkanie w dubaju;mieszkania dubaj;kupno mieszkania w dubaju;apartamenty dubaj;inwestycje w dubaju;nieruchomości abu dhabi;golden visa dubai;property for sale in dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 80
+ },
+ {
+  "file": "59-phrase_these-be-immobilier-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "be",
+   "phrase": "immobilier dubai;appartement dubai;acheter appartement dubai;vastgoed dubai;appartement kopen dubai;investeren in dubai;immobilier abu dhabi;golden visa dubai;property for sale in dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 90
+ },
+ {
+  "file": "60-phrase_these-sg-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "sg",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 60
+ },
+ {
+  "file": "61-phrase_these-hk-local-language.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "hk",
+   "phrase": "杜拜樓盤;杜拜買樓;杜拜房地產;迪拜房产;杜拜置業;阿布扎比樓盤;property for sale in dubai;apartments for sale in dubai;buy property in dubai;golden visa uae",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 40
+ },
+ {
+  "file": "62-phrase_these-ie-property-for-sale-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ie",
+   "phrase": "property for sale in dubai;apartments for sale in dubai;buy property in dubai;off plan dubai;golden visa uae;property for sale in abu dhabi;apartments for rent in dubai;apartments for rent in abu dhabi",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 70
+ },
+ {
+  "file": "63-phrase_these-ae-apartments-for-rent-in-abu-dhabi.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "apartments for rent in abu dhabi;apartments for rent in dubai;apartments for rent in al reem island;apartments for rent in reem island;reem island apartments for rent;studio for rent in abu dhabi;studio for rent in reem island;1 bedroom apartment for rent in abu dhabi;1 bedroom apartment for rent in reem island;2 bedroom apartment for rent in reem island;villa for rent in abu dhabi;rent in abu dhabi;room for rent in abu dhabi;short term rental abu dhabi;object 1;object 1 developer;object one developer;object 1 dubai;object 1 abu dhabi;object 1 real estate development;object 1 projects;o1 properties;o1 developer;object 1 reem island;rental yield abu dhabi;rental yield in dubai;best areas to invest in abu dhabi;best areas to invest in dubai;abu dhabi real estate market;abu dhabi real estate market 2026;reem island investment zone;investment zones abu dhabi;adrec;tawtheeq;adgm property registration;escrow account uae real estate;escrow account dubai;buy property in abu dhabi;buy apartment in abu dhabi;flats for sale in abu dhabi;villas for sale in abu dhabi;studio for sale in abu dhabi;1 bedroom apartment for sale in abu dhabi;studio for sale in reem island;waterfront apartments abu dhabi;branded residences abu dhabi;luxury apartments abu dhabi;handover payment plan abu dhabi;property registration fee abu dhabi;property transfer fee abu dhabi;service charges reem island;golden visa property investment;golden visa uae property 2 million;golden visa for property owners;golden visa off plan property;non resident mortgage uae;mortgage for non residents uae;snagging inspection abu dhabi;real estate agents in abu dhabi;real estate companies in abu dhabi;abu dhabi off plan payment plan;hudayriyat island;al maryah island;saadiyat island;yas island",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty",
+    "trend"
+   ]
+  },
+  "units": 310
+ },
+ {
+  "file": "64-phrase_fullsearch-ae-reem-island.csv",
+  "report": "phrase_fullsearch",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "reem island",
+   "display_limit": 40,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 800
+ },
+ {
+  "file": "65-phrase_fullsearch-ae-object-1.csv",
+  "report": "phrase_fullsearch",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "object 1",
+   "display_limit": 12,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 240
+ },
+ {
+  "file": "66-phrase_fullsearch-ae-abu-dhabi-for-sale.csv",
+  "report": "phrase_fullsearch",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "abu dhabi for sale",
+   "display_limit": 25,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 500
+ },
+ {
+  "file": null,
+  "report": "phrase_questions",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "reem island",
+   "display_limit": 10,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 0,
+  "result": "validation_failed"
+ },
+ {
+  "file": "68-phrase_these-in-apartments-for-rent-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "in",
+   "phrase": "apartments for rent in dubai;apartments for rent in abu dhabi;off plan abu dhabi;buy property in abu dhabi;apartments for sale in abu dhabi;flats for sale in dubai;flat price in dubai;flat in dubai price;buy flat in dubai;house price in dubai;flat price in abu dhabi;dubai property investment;can indians buy property in dubai;can foreigners buy property in dubai;golden visa dubai;rental yield in dubai;object 1 dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 150
+ },
+ {
+  "file": "69-phrase_these-uk-apartments-for-rent-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "uk",
+   "phrase": "apartments for rent in dubai;apartments for rent in abu dhabi;off plan abu dhabi;buy property in abu dhabi;apartments for sale in abu dhabi;houses for sale in abu dhabi;houses for sale in dubai;abu dhabi real estate investment;dubai property investment;can foreigners buy property in dubai;can uk citizens buy property in dubai;golden visa dubai;golden visa abu dhabi;rental yield in dubai;object 1 dubai;property for rent in dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 160
+ },
+ {
+  "file": "70-phrase_these-us-apartments-for-rent-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "us",
+   "phrase": "apartments for rent in dubai;apartments for rent in abu dhabi;off plan abu dhabi;buy property in abu dhabi;apartments for sale in abu dhabi;houses for sale in abu dhabi;houses for sale in dubai;abu dhabi real estate investment;dubai property investment;can foreigners buy property in dubai;can americans buy property in dubai;golden visa dubai;golden visa abu dhabi;rental yield in dubai;object 1 dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 150
+ },
+ {
+  "file": "71-phrase_these-de-wohnung-abu-dhabi-kaufen.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "de",
+   "phrase": "wohnung abu dhabi kaufen;wohnung in abu dhabi kaufen;haus in abu dhabi kaufen;abu dhabi immobilien;wohnung mieten dubai;wohnung in dubai mieten;wohnung mieten abu dhabi;dubai immobilien investment;golden visa abu dhabi;off plan dubai;immobilien vae;abu dhabi real estate",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 120
+ },
+ {
+  "file": "72-phrase_these-fr-appartement-abu-dhabi.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "fr",
+   "phrase": "appartement abu dhabi;acheter appartement abu dhabi;achat appartement abu dhabi;investir a abu dhabi;location appartement dubai;location appartement abu dhabi;prix appartement dubai;golden visa abu dhabi;off plan dubai;acheter a dubai;immobilier emirats arabes unis",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 110
+ },
+ {
+  "file": "73-phrase_these-ae-local-language.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "شقق للايجار في ابوظبي;شقق للإيجار في أبوظبي;شقق للايجار في دبي;شقق للايجار في جزيرة الريم;شراء شقة في ابوظبي;مشاريع عقارية في ابوظبي;مشاريع ابوظبي الجديدة;تملك الاجانب في ابوظبي;التملك الحر في ابوظبي;فلل للبيع في ابوظبي;شقق تمليك ابوظبي;مطورين عقاريين ابوظبي;العائد الايجاري",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty",
+    "trend"
+   ]
+  },
+  "units": 70
+ },
+ {
+  "file": "74-resource_organic-ae-abudhabioffplan-ae.csv",
+  "report": "resource_organic",
+  "date": "2026-12-31",
+  "params": {
+   "target": "abudhabioffplan.ae",
+   "database": "ae",
+   "display_limit": 40,
+   "display_sort": "traffic_desc",
+   "export_columns": [
+    "keyword",
+    "position",
+    "volume",
+    "keyword_difficulty",
+    "cpc",
+    "url",
+    "traffic",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 400
+ },
+ {
+  "file": "75-resource_organic-ae-providentestate-com.csv",
+  "report": "resource_organic",
+  "date": "2026-12-31",
+  "params": {
+   "target": "providentestate.com",
+   "database": "ae",
+   "display_limit": 30,
+   "display_sort": "traffic_desc",
+   "display_filter": [
+    {
+     "sign": "+",
+     "field": "keyword",
+     "operation": "contains",
+     "value": "abu dhabi"
+    }
+   ],
+   "export_columns": [
+    "keyword",
+    "position",
+    "volume",
+    "keyword_difficulty",
+    "cpc",
+    "url",
+    "traffic",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 300
+ },
+ {
+  "file": "76-domain_organic_organic-ae-abudhabioffplan-ae.csv",
+  "report": "domain_organic_organic",
+  "date": "2026-12-31",
+  "params": {
+   "target": "abudhabioffplan.ae",
+   "database": "ae",
+   "display_limit": 15,
+   "display_sort": "competition_level_desc",
+   "export_columns": [
+    "domain",
+    "competition_level",
+    "common_keywords",
+    "organic_keywords",
+    "organic_traffic"
+   ]
+  },
+  "units": 600
+ },
+ {
+  "file": "77-resource_organic-ae-abu-dhabi-realestate.csv",
+  "report": "resource_organic",
+  "date": "2026-12-31",
+  "params": {
+   "target": "abu-dhabi.realestate",
+   "database": "ae",
+   "display_limit": 30,
+   "display_sort": "traffic_desc",
+   "display_filter": [
+    {
+     "sign": "+",
+     "field": "keyword",
+     "operation": "contains",
+     "value": "sale"
+    }
+   ],
+   "export_columns": [
+    "keyword",
+    "position",
+    "volume",
+    "keyword_difficulty",
+    "cpc",
+    "url",
+    "traffic",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 300
+ },
+ {
+  "file": "78-resource_organic-ae-psinv-net.csv",
+  "report": "resource_organic",
+  "date": "2026-12-31",
+  "params": {
+   "target": "psinv.net",
+   "database": "ae",
+   "display_limit": 30,
+   "display_sort": "traffic_desc",
+   "display_filter": [
+    {
+     "sign": "+",
+     "field": "keyword",
+     "operation": "contains",
+     "value": "reem"
+    }
+   ],
+   "export_columns": [
+    "keyword",
+    "position",
+    "volume",
+    "keyword_difficulty",
+    "cpc",
+    "url",
+    "traffic",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 300
+ },
+ {
+  "file": "79-phrase_questions-ae-reem-island.csv",
+  "report": "phrase_questions",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "reem island",
+   "display_limit": 10,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 400
+ },
+ {
+  "file": "80-phrase_fullsearch-ae-off-plan-abu-dhabi.csv",
+  "report": "phrase_fullsearch",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "off plan abu dhabi",
+   "display_limit": 12,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 140
+ },
+ {
+  "file": "81-phrase_fullsearch-ae-golden-visa-property.csv",
+  "report": "phrase_fullsearch",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "golden visa property",
+   "display_limit": 12,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 120
+ },
+ {
+  "file": "82-phrase_fullsearch-ae-freehold-abu-dhabi.csv",
+  "report": "phrase_fullsearch",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "freehold abu dhabi",
+   "display_limit": 8,
+   "display_sort": "volume_desc",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty",
+    "triggered_serp_features"
+   ]
+  },
+  "units": 140
+ },
+ {
+  "file": null,
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "off plan abu dhabi",
+   "display_limit": 10
+  },
+  "units": 0,
+  "result": "no_data"
+ },
+ {
+  "file": "84-phrase_organic-ae-buy-property-in-abu-dhabi.csv",
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "buy property in abu dhabi",
+   "display_limit": 10
+  },
+  "units": 100
+ },
+ {
+  "file": "85-phrase_organic-ae-al-reem-island-apartments-for-sale.csv",
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "al reem island apartments for sale",
+   "display_limit": 10
+  },
+  "units": 100
+ },
+ {
+  "file": null,
+  "report": "phrase_organic",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ae",
+   "phrase": "freehold property abu dhabi",
+   "display_limit": 10
+  },
+  "units": 0,
+  "result": "no_data"
+ },
+ {
+  "file": "87-phrase_these-pk-apartments-for-rent-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "pk",
+   "phrase": "apartments for rent in dubai;apartments for rent in abu dhabi;flats for sale in dubai;flat price in dubai;golden visa dubai;apartments for sale in abu dhabi;house price in dubai",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 70
+ },
+ {
+  "file": "88-phrase_these-au-apartments-for-rent-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "au",
+   "phrase": "apartments for rent in dubai;apartments for rent in abu dhabi;houses for sale in dubai;golden visa dubai;apartments for sale in abu dhabi;houses for sale in abu dhabi",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 60
+ },
+ {
+  "file": "89-phrase_these-ca-apartments-for-rent-in-dubai.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ca",
+   "phrase": "apartments for rent in dubai;apartments for rent in abu dhabi;houses for sale in dubai;golden visa dubai;apartments for sale in abu dhabi;houses for sale in abu dhabi",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 60
+ },
+ {
+  "file": "90-phrase_these-ru-local-language.csv",
+  "report": "phrase_these",
+  "date": "2026-12-31",
+  "params": {
+   "database": "ru",
+   "phrase": "аренда квартиры в дубае;снять квартиру в дубае;аренда квартир абу даби;квартиры в абу даби;цены на квартиры в дубае",
+   "export_columns": [
+    "keyword",
+    "volume",
+    "cpc",
+    "intent",
+    "keyword_difficulty"
+   ]
+  },
+  "units": 50
+ },
+ {
+  "file": "91-backlinks_refdomains-all-abu-dhabi-realestate.csv",
+  "report": "backlinks_refdomains",
+  "date": "2026-12-31",
+  "params": {
+   "target": "abu-dhabi.realestate",
+   "target_type": "root_domain",
+   "display_limit": 15,
+   "display_sort": "domain_authority_score_desc",
+   "export_columns": [
+    "domain_authority_score",
+    "domain",
+    "backlinks_num",
+    "country",
+    "first_seen"
+   ]
+  },
+  "units": 600
+ },
+ {
+  "file": "92-backlinks_refdomains-all-psinv-net.csv",
+  "report": "backlinks_refdomains",
+  "date": "2026-12-31",
+  "params": {
+   "target": "psinv.net",
+   "target_type": "root_domain",
+   "display_limit": 15,
+   "display_sort": "domain_authority_score_desc",
+   "export_columns": [
+    "domain_authority_score",
+    "domain",
+    "backlinks_num",
+    "country",
+    "first_seen"
+   ]
+  },
+  "units": 600
+ },
+ {
+  "file": "93-backlinks_refdomains-all-abudhabioffplan-ae.csv",
+  "report": "backlinks_refdomains",
+  "date": "2026-12-31",
+  "params": {
+   "target": "abudhabioffplan.ae",
+   "target_type": "root_domain",
+   "display_limit": 15,
+   "display_sort": "domain_authority_score_desc",
+   "export_columns": [
+    "domain_authority_score",
+    "domain",
+    "backlinks_num",
+    "country",
+    "first_seen"
+   ]
+  },
+  "units": 1200
+ },
+ {
+  "file": "94-backlinks_overview-all-velbay-com.csv",
+  "report": "backlinks_overview",
+  "date": "2026-12-31",
+  "params": {
+   "target": "velbay.com",
+   "target_type": "root_domain",
+   "export_columns": [
+    "authority_score",
+    "total",
+    "domains_num",
+    "follows_num",
+    "nofollows_num"
+   ]
+  },
+  "units": 40
+ },
+ {
+  "file": "95-backlinks_refdomains-all-velbay-com.csv",
+  "report": "backlinks_refdomains",
+  "date": "2026-12-31",
+  "params": {
+   "target": "velbay.com",
+   "target_type": "root_domain",
+   "display_limit": 10,
+   "display_sort": "first_seen_asc",
+   "export_columns": [
+    "domain_authority_score",
+    "domain",
+    "backlinks_num",
+    "country",
+    "first_seen",
+    "last_seen"
+   ]
+  },
+  "units": 400
+ },
+ {
+  "file": "96-backlinks_refdomains-all-velbay-com.csv",
+  "report": "backlinks_refdomains",
+  "date": "2026-12-31",
+  "params": {
+   "target": "velbay.com",
+   "target_type": "root_domain",
+   "display_limit": 10,
+   "display_sort": "domain_authority_score_desc",
+   "export_columns": [
+    "domain_authority_score",
+    "domain",
+    "backlinks_num",
+    "country",
+    "first_seen",
+    "last_seen"
+   ]
+  },
+  "units": 400
+ },
+ {
+  "file": "97-locations-all-ae.json",
+  "report": "locations",
+  "date": "2026-12-31",
+  "params": {
+   "country": "AE",
+   "filter_engine": "google",
+   "type": "city"
+  },
+  "units": 100
  }
 ]

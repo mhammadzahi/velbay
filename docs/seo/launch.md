@@ -28,19 +28,7 @@ For whoever puts velbay.com online. Do the steps in order.
 
 ## Week 1: Semrush
 
-**Site Audit**: create a project for `velbay.com`, crawl up to 100 pages, take pages from the sitemap, and repeat weekly. Expect these notices, which are intended: `/thank-you` is `noindex`, and `/api/enquiry` is blocked in robots.txt.
-
-**Position Tracking**: Google, United Arab Emirates, English, mobile and desktop. Track velbay.com against propertyfinder.ae, bayut.com, abudhabioffplan.ae and providentestate.com.
-
-| Group | Keywords |
-| --- | --- |
-| Brand | velbay; o1 district tower 1; o1 d1strict; o1 district reem island |
-| Home | off plan abu dhabi; new projects in abu dhabi; abu dhabi property; off plan properties abu dhabi |
-| Tower | al reem island apartments for sale; 3 bedroom apartment for sale in abu dhabi; townhouse for sale in abu dhabi |
-| Area | al reem island |
-| Guide | freehold property abu dhabi; freehold areas in abu dhabi; can foreigners buy property in abu dhabi; what is off plan property |
-
-Add a second location, the United Kingdom, for the home and guide groups.
+Site Audit and Position Tracking are set up. [`monthly.md`](monthly.md) lists the campaigns, the two still to create, the audit notices to ignore, and the monthly review.
 
 **AI answers**: once a month, ask ChatGPT, Gemini, Perplexity and Copilot these questions and note whether Velbay is cited: "Can foreigners buy property on Al Reem Island?", "Does an off-plan apartment in Abu Dhabi qualify for the Golden Visa?", "What is the payment plan at O1 D1STRICT Tower 1?"
 
@@ -66,4 +54,4 @@ A sourced quarterly report on Abu Dhabi districts is the best candidate for earn
 
 ## What to expect
 
-A new domain often takes weeks to be indexed and months to rank. Look for the brand and project name first, then the KD 4 to 17 terms. Review after 90 days and decide on the pages and languages proposed in [`keywords.md`](keywords.md).
+A new domain often takes weeks to be indexed and months to rank. Look for the brand and project name first, then the KD 4 to 17 terms. Review after 90 days and decide on the pages and languages proposed in [`plan.md`](plan.md).

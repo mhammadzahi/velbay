@@ -481,6 +481,7 @@ server {
     listen [::]:443 ssl http2;
     server_name $WWW_DOMAIN;
 $tls
+    add_header Strict-Transport-Security "max-age=31536000" always; # the app sends it for $DOMAIN
     return 301 https://$DOMAIN\$request_uri;
 }
 

@@ -9,7 +9,7 @@ import InvestmentCalculator from '@/components/InvestmentCalculator.astro';
 import Faq from '@/components/Faq.astro';
 import Byline from '@/components/Byline.astro';
 import LeadForm from '@/components/LeadForm.astro';
-import { adgm, adgmSources, buyingSteps, costs, fundamentals, goldenVisa, goldenVisaSource, market, marketSources, taxes, taxNote } from '@/lib/market';
+import { adgm, adgmSources, buyingSteps, costs, freeholdAreas, freeholdSource, fundamentals, goldenVisa, goldenVisaSource, market, marketSources, taxes, taxNote } from '@/lib/market';
 import { guideFaqs as faqs } from '@/lib/faqs';
 import { staticPages } from '@/lib/pages';
 import { article, breadcrumbs, faqPage } from '@/lib/schema';
@@ -24,36 +24,38 @@ const { guide } = staticPages;
 ---
 <Layout title={guide.title} description={guide.description} dates={guide}
   image={terrace} imageAlt="Three investors looking over the Abu Dhabi skyline" type="article"
-  schema={[article({ ...guide, headline: 'Buying property in Abu Dhabi, by the numbers' }), breadcrumbs([{ name: 'Investor guide', path: '/investor-guide' }]), faqPage(faqs)]}>
+  schema={[article({ ...guide, headline: 'How to buy property in Abu Dhabi' }), breadcrumbs([{ name: 'Investor guide', path: '/investor-guide' }]), faqPage(faqs)]}>
 
   <section class="on-light wrap pb-section pt-36 lg:pt-44">
-    <h1 class="max-w-[16ch] text-hero font-light">Buying property in Abu Dhabi, by the numbers</h1>
-    <p class="mt-8 max-w-measure font-serif text-lede text-charcoal">Foreigners can buy freehold property in Abu Dhabi’s designated investment zones, including Al Reem Island. This guide sets out what they pay, what law protects them and how residency works.</p>
+    <h1 class="max-w-[16ch] text-hero font-light">How to buy property in Abu Dhabi</h1>
+    <p class="mt-8 max-w-measure font-serif text-lede text-charcoal">Foreigners can buy freehold property in Abu Dhabi’s designated investment zones, whether or not they live in the UAE. You reserve, sign the contract, pay in stages, register and collect the keys. This guide covers each step, the costs and the protection you have.</p>
     <Byline {...guide} class="mt-6" />
     <Figure src={terrace} alt="Three men looking out from a terrace restaurant over the Abu Dhabi skyline" class="-mx-gutter mt-14" frame="aspect-[4/3] sm:aspect-[21/9]" eager />
   </section>
 
-  <section id="market" class="on-light wrap pb-section">
-    <h2 class="mb-14 max-w-[18ch] text-title">The Abu Dhabi market in nine months</h2>
-    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{market.map((m) => <MetricCard {...m} />)}</div>
-    <p class="note mt-12 max-w-3xl text-charcoal">{marketSources}</p>
+  <section id="buying-steps" class="on-light wrap grid gap-12 pb-section lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="text-title">Five steps to buy, from abroad or in person</h2>
+      <Figure src={signing} alt="Two people shaking hands over a signed folder and a set of keys" class="mt-10" frame="aspect-[4/3]" position="70% 50%" sizes="(min-width: 1024px) 40vw, 100vw" />
+    </div>
+    <DefinitionList items={buyingSteps} ordered class="lg:col-span-7" />
   </section>
 
-  <section id="golden-visa" class="bg-night text-pearl">
+  <section id="freehold-areas" class="on-light bg-alabaster">
     <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-5">
-        <h2 class="text-title">Golden Visa: ten years of residency</h2>
-        <p class="mt-6 max-w-md text-pearl/80">The Golden Visa gives renewable UAE residency to owners of property worth AED 2 million or more. The authorities decide each application, so confirm current rules before you commit.</p>
-        <p class="note mt-6 max-w-md text-pearl/75">Source: <a class="link" href={goldenVisaSource.url} rel="noopener">{goldenVisaSource.text}</a>, checked {goldenVisaSource.checked}.</p>
-        <Figure src={skyline} alt="Mangroves in front of the Abu Dhabi skyline at sunrise" class="mt-10" frame="aspect-[3/2]" sizes="(min-width: 1024px) 40vw, 100vw" />
+      <div class="lg:col-span-6">
+        <h2 class="text-title">Where foreigners can buy freehold</h2>
+        <p class="mt-6 max-w-measure text-charcoal">Since a 2019 change in the law, foreigners can own property in Abu Dhabi’s investment areas. The UAE Government portal names the nine areas listed here. ADREC counted 50 zones in mid-2026, so newer projects may lie outside this list.</p>
+        <p class="mt-5 max-w-measure text-charcoal">Check the type of title before you reserve. The same portal also describes 99-year ownership deeds, 50-year musataha and long leases, which are not the same as freehold.</p>
+        <p class="note mt-6 max-w-md text-charcoal">Source: <a class="link" href={freeholdSource.url} rel="noopener">{freeholdSource.text}</a>, updated {freeholdSource.updated}.</p>
       </div>
-      <DefinitionList items={goldenVisa} dark class="lg:col-span-7" />
+      <ul class="lg:col-span-5 lg:col-start-8">{freeholdAreas.map((a) => <li class="rule py-3 font-serif text-[1.35rem] leading-snug">{a === 'Al Reem Island' ? <a class="link" href="/neighborhoods/al-reem-island">{a}</a> : a}</li>)}</ul>
     </div>
   </section>
 
   <section class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
     <div id="tax" class="lg:col-span-6">
-      <h2 class="mb-10 text-title">What you don’t pay</h2>
+      <h2 class="mb-10 text-title">Tax for individual owners</h2>
       <table class="w-full border-collapse text-left">
         <caption class="sr-only">UAE tax for individual property owners</caption>
         <thead><tr><th scope="col" class="note pb-3 text-charcoal">UAE tax for individual owners</th><th scope="col" class="note pb-3 text-right text-charcoal">Rate</th></tr></thead>
@@ -62,7 +64,7 @@ const { guide } = staticPages;
       <p class="note rule pt-5 text-charcoal">{taxNote}</p>
     </div>
     <div id="costs" class="lg:col-span-6">
-      <h2 class="mb-10 text-title">What you do</h2>
+      <h2 class="mb-10 text-title">Fees and running costs</h2>
       <DefinitionList items={costs} />
       <Figure src={desk} alt="Hands signing on a tablet beside an open property brochure" class="mt-8" frame="aspect-[2/1]" sizes="(min-width: 1024px) 45vw, 100vw" />
     </div>
@@ -71,13 +73,32 @@ const { guide } = staticPages;
   <section id="adgm" class="on-light bg-alabaster">
     <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-5">
-        <h2 class="text-title">The ADGM advantage</h2>
-        <p class="mt-6 max-w-md text-charcoal">Al Reem Island joined Abu Dhabi Global Market in 2023. Property there is owned, registered and disputed under rules that international buyers recognise.</p>
+        <h2 class="text-title">How buyers are protected on Al Reem Island</h2>
+        <p class="mt-6 max-w-md text-charcoal">Al Reem Island joined Abu Dhabi Global Market in 2023. Off-plan payments go into regulated escrow accounts, so your money is held for the project you are buying. Property is owned, registered and disputed under rules that international buyers recognise.</p>
         <p class="note mt-8 max-w-md text-charcoal">{adgmSources}</p>
         <p class="mt-6"><a class="link font-medium" href="/neighborhoods/al-reem-island">Read about Al Reem Island</a></p>
       </div>
       <DefinitionList items={adgm} class="lg:col-span-7" />
     </div>
+  </section>
+
+  <section id="golden-visa" class="bg-night text-pearl">
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 class="text-title">Golden Visa for property owners</h2>
+        <p class="mt-6 max-w-md text-pearl/80">The Golden Visa gives renewable UAE residency to owners of property worth AED 2 million or more. For an off-plan home, what counts is the sum already paid.</p>
+        <p class="mt-6"><a class="link font-medium" href="/guides/golden-visa-off-plan">Read the Golden Visa guide for off-plan homes</a></p>
+        <p class="note mt-6 max-w-md text-pearl/75">Source: <a class="link" href={goldenVisaSource.url} rel="noopener">{goldenVisaSource.text}</a>, checked {goldenVisaSource.checked}.</p>
+        <Figure src={skyline} alt="Mangroves in front of the Abu Dhabi skyline at sunrise" class="mt-10" frame="aspect-[3/2]" sizes="(min-width: 1024px) 40vw, 100vw" />
+      </div>
+      <DefinitionList items={goldenVisa.slice(0, 3)} dark class="lg:col-span-7" />
+    </div>
+  </section>
+
+  <section id="market" class="on-light wrap pt-section">
+    <h2 class="mb-14 max-w-[18ch] text-title">The Abu Dhabi market in nine months</h2>
+    <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{market.map((m) => <MetricCard {...m} />)}</div>
+    <p class="note mt-12 max-w-3xl text-charcoal">{marketSources}</p>
   </section>
 
   <section class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
@@ -93,14 +114,6 @@ const { guide } = staticPages;
       <p class="mb-14 max-w-measure text-pearl/80">Starting prices from O1 D1STRICT Tower 1. You supply the rent and growth assumptions.</p>
       <InvestmentCalculator project={project} />
     </div>
-  </section>
-
-  <section id="buying-steps" class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
-    <div class="lg:col-span-5">
-      <h2 class="text-title">Buying from abroad, step by step</h2>
-      <Figure src={signing} alt="Two people shaking hands over a signed folder and a set of keys" class="mt-10" frame="aspect-[4/3]" position="70% 50%" sizes="(min-width: 1024px) 40vw, 100vw" />
-    </div>
-    <DefinitionList items={buyingSteps} ordered class="lg:col-span-7" />
   </section>
 
   <div class="bg-alabaster"><Faq items={faqs} /></div>

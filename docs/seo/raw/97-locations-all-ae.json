@@ -1,0 +1,644 @@
+{
+ "locations": [
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 1000013,
+    "name": "Dubai",
+    "formatted_name": "Dubai, Dubai, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Dubai, Dubai",
+    "canonical_name": "Dubai,Dubai,United Arab Emirates",
+    "parent_id": 9041083,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 2914
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 1000010,
+    "name": "Abu Dhabi",
+    "formatted_name": "Abu Dhabi, Abu Dhabi, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Abu Dhabi, Abu Dhabi",
+    "canonical_name": "Abu Dhabi,Abu Dhabi,United Arab Emirates",
+    "parent_id": 9041082,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 128
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9047580,
+    "name": "Sharjah",
+    "formatted_name": "Sharjah, Sharjah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Sharjah, Sharjah",
+    "canonical_name": "Sharjah,Sharjah,United Arab Emirates",
+    "parent_id": 9047099,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 69
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 1000011,
+    "name": "Ajman",
+    "formatted_name": "Ajman, Ajman, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Ajman, Ajman",
+    "canonical_name": "Ajman,Ajman,United Arab Emirates",
+    "parent_id": 9047096,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 23
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 1000012,
+    "name": "Al Ain",
+    "formatted_name": "Al Ain, Abu Dhabi, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Abu Dhabi, Al Ain",
+    "canonical_name": "Al Ain,Abu Dhabi,United Arab Emirates",
+    "parent_id": 9041082,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 11
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 1000014,
+    "name": "Ras Al-Khaimah",
+    "formatted_name": "Ras Al-Khaimah, Ras Al Khaimah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Ras Al Khaimah, Ras Al-Khaimah",
+    "canonical_name": "Ras Al-Khaimah,Ras Al Khaimah,United Arab Emirates",
+    "parent_id": 9047098,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 9
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9047577,
+    "name": "Fujairah",
+    "formatted_name": "Fujairah, Fujairah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Fujairah, Fujairah",
+    "canonical_name": "Fujairah,Fujairah,United Arab Emirates",
+    "parent_id": 9047097,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 7
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9047578,
+    "name": "Madinat Zayed",
+    "formatted_name": "Madinat Zayed, Abu Dhabi, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Abu Dhabi, Madinat Zayed",
+    "canonical_name": "Madinat Zayed,Abu Dhabi,United Arab Emirates",
+    "parent_id": 9041082,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 1
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9264040,
+    "name": "Masafi",
+    "formatted_name": "Masafi, Ras Al Khaimah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Ras Al Khaimah, Masafi",
+    "canonical_name": "Masafi,Ras Al Khaimah,United Arab Emirates",
+    "parent_id": 9047098,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9253449,
+    "name": "Al Dhaid",
+    "formatted_name": "Al Dhaid, Sharjah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Sharjah, Al Dhaid",
+    "canonical_name": "Al Dhaid,Sharjah,United Arab Emirates",
+    "parent_id": 9047099,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9252263,
+    "name": "Al Aweer",
+    "formatted_name": "Al Aweer, Dubai, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Dubai, Al Aweer",
+    "canonical_name": "Al Aweer,Dubai,United Arab Emirates",
+    "parent_id": 9041083,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9251141,
+    "name": "Adhen",
+    "formatted_name": "Adhen, Ras Al Khaimah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Ras Al Khaimah, Adhen",
+    "canonical_name": "Adhen,Ras Al Khaimah,United Arab Emirates",
+    "parent_id": 9047098,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9250866,
+    "name": "Al Salamah",
+    "formatted_name": "Al Salamah, Emirate of Umm Al Quwain, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Emirate of Umm Al Quwain, Al Salamah",
+    "canonical_name": "Al Salamah,Emirate of Umm Al Quwain,United Arab Emirates",
+    "parent_id": 9047100,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9248598,
+    "name": "Sayh Mudayrah",
+    "formatted_name": "Sayh Mudayrah, Ajman, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Ajman, Sayh Mudayrah",
+    "canonical_name": "Sayh Mudayrah,Ajman,United Arab Emirates",
+    "parent_id": 9047096,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9248540,
+    "name": "Maleha",
+    "formatted_name": "Maleha, Sharjah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Sharjah, Maleha",
+    "canonical_name": "Maleha,Sharjah,United Arab Emirates",
+    "parent_id": 9047099,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9247543,
+    "name": "Dibba Al-Hisn",
+    "formatted_name": "Dibba Al-Hisn, Sharjah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Sharjah, Dibba Al-Hisn",
+    "canonical_name": "Dibba Al-Hisn,Sharjah,United Arab Emirates",
+    "parent_id": 9047099,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9243336,
+    "name": "Al Madam",
+    "formatted_name": "Al Madam, Sharjah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Sharjah, Al Madam",
+    "canonical_name": "Al Madam,Sharjah,United Arab Emirates",
+    "parent_id": 9047099,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9232247,
+    "name": "Khatt",
+    "formatted_name": "Khatt, Ras Al Khaimah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Ras Al Khaimah, Khatt",
+    "canonical_name": "Khatt,Ras Al Khaimah,United Arab Emirates",
+    "parent_id": 9047098,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9222819,
+    "name": "Dibba Al-Fujairah",
+    "formatted_name": "Dibba Al-Fujairah, Fujairah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Fujairah, Dibba Al-Fujairah",
+    "canonical_name": "Dibba Al-Fujairah,Fujairah,United Arab Emirates",
+    "parent_id": 9047097,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  },
+  {
+   "available_volume_types": [
+    "national",
+    "regional",
+    "local"
+   ],
+   "location": {
+    "id": 9221881,
+    "name": "Al Jazeera Al Hamra",
+    "formatted_name": "Al Jazeera Al Hamra, Ras Al Khaimah, United Arab Emirates",
+    "reversed_name": "United Arab Emirates, Ras Al Khaimah, Al Jazeera Al Hamra",
+    "canonical_name": "Al Jazeera Al Hamra,Ras Al Khaimah,United Arab Emirates",
+    "parent_id": 9047098,
+    "country_code": "ae",
+    "type": "city",
+    "languages": [
+     {
+      "id": 0,
+      "hl": "ar",
+      "name": "Arabic",
+      "is_default": true
+     },
+     {
+      "id": 0,
+      "hl": "en",
+      "name": "English",
+      "is_default": false
+     }
+    ],
+    "weight": 0
+   }
+  }
+ ]
+}

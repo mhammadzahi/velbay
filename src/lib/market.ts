@@ -40,19 +40,32 @@ export const costs = [
   { title: 'Management', text: 'If an agent lets and runs the apartment, a fee taken as a share of the rent.' },
 ];
 
-/** Checked against the Abu Dhabi Residents Office page on 30 December 2026. */
+/** Areas the UAE Government portal names as open to foreign owners in Abu Dhabi. Read on 31 December 2026. */
+export const freeholdSource = {
+  text: 'UAE Government portal, Expatriates buying a property in the UAE',
+  url: 'https://u.ae/en/information-and-services/moving-to-the-uae/expatriates-buying-a-property-in-the-uae',
+  updated: '2 November 2026',
+};
+export const freeholdAreas = ['Al Reem Island', 'Saadiyat Island', 'Yas Island', 'Al Maryah Island', 'Al Raha Beach', 'Masdar City', 'Al Reef', 'Lulu Island', 'Sayh Al Sedairah'];
+
+/** Checked against the Abu Dhabi Residents Office page on 31 December 2026. */
 export const goldenVisaSource = {
   text: 'Abu Dhabi Residents Office, Golden Visa for real estate investors',
   url: 'https://adro.gov.ae/Visas/Types-of-Visas/Abu-Dhabi-Golden-Visa/Investors',
-  checked: '30 December 2026',
+  checked: '31 December 2026',
+};
+export const federalVisaSource = {
+  text: 'UAE Government portal, Golden visa',
+  url: 'https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa',
+  updated: '30 December 2026',
 };
 export const goldenVisa = [
   { title: 'Threshold', text: 'AED 2 million (about USD 545,000). Several properties can be combined.' },
   { title: 'Off-plan homes', text: 'Abu Dhabi asks for evidence that at least AED 2 million has already been paid to the developer. The price alone is not enough.' },
   { title: 'Mortgages', text: 'Allowed, but your own capital in the property must be at least AED 2 million.' },
-  { title: 'Family', text: 'Sponsor your spouse and children of any age, with no local sponsor.' },
+  { title: 'Family', text: 'Sponsor your spouse and children. You need no local sponsor yourself.' },
   { title: 'Time abroad', text: 'The visa stays valid even after more than six months outside the UAE.' },
-  { title: 'Applying from abroad', text: 'A six-month multiple-entry visa lets you finish the process.' },
+  { title: 'Applying from abroad', text: 'Buyers who live outside the UAE can ask for a nomination by email.' },
 ];
 
 export const buyingSteps = [

@@ -1,0 +1,101 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Figure from '@/components/Figure.astro';
+import DefinitionList from '@/components/DefinitionList.astro';
+import Faq from '@/components/Faq.astro';
+import Byline from '@/components/Byline.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { federalVisaSource, goldenVisa, goldenVisaSource } from '@/lib/market';
+import { goldenVisaFaqs as faqs } from '@/lib/faqs';
+import { aedM, GOLDEN_VISA_THRESHOLD } from '@/lib/format';
+import { staticPages } from '@/lib/pages';
+import { article, breadcrumbs, faqPage } from '@/lib/schema';
+import skyline from '@/assets/area/skyline.jpg';
+
+const project = (await getEntry('projects', 'o1-district-tower-1'))!.data;
+const page = staticPages.goldenVisa;
+const headline = 'Golden Visa for off-plan property in Abu Dhabi';
+const handover = project.paymentPlan.at(-1)!;
+const beforeHandover = project.paymentPlan.slice(0, -1).reduce((n, s) => n + s.percent, 0);
+/** The first payment that takes the total paid to AED 2 million, at the starting price. */
+const rows = project.units.map((u) => {
+  let paid = 0;
+  const reached = project.paymentPlan.find((s) => (paid += (u.priceFrom * s.percent) / 100) >= GOLDEN_VISA_THRESHOLD);
+  return { name: u.name, price: aedM(u.priceFrom), before: aedM((u.priceFrom * beforeHandover) / 100), when: !reached ? 'Not reached' : reached === handover ? `Handover, ${handover.due}` : `${reached.due}, with ${reached.label.toLowerCase()}` };
+});
+const documents = [
+  { title: 'Off-plan home', text: 'A purchase agreement with an approved developer, and evidence that at least AED 2 million has already been paid to that developer.' },
+  { title: 'Finished home, fully paid', text: 'A purchase agreement registered with the Department of Municipalities and Transport or another UAE property registry, or a unit value certificate from one of them.' },
+  { title: 'Home with a mortgage', text: 'A unit value certificate, and a search certificate showing the home is not under judicial seizure and is worth at least AED 2 million.' },
+];
+const steps = [
+  { title: 'Check the sum paid', text: 'Add up what you have paid to the developer. Ask the developer for a statement that shows the total.' },
+  { title: 'Confirm the paperwork', text: 'Al Reem Island homes are registered with ADGM. Ask the Residents Office which ADGM document it accepts.' },
+  { title: 'Ask for a nomination', text: 'UAE residents apply online through the Abu Dhabi Residents Office page. Buyers who live abroad apply by email, to the address on the same page.' },
+  { title: 'Wait for the decision', text: 'The authorities decide each application. No developer or agent can promise a visa.' },
+];
+---
+<Layout title={page.title} description={page.description} dates={page} image={skyline} imageAlt="Mangroves in front of the Abu Dhabi skyline at sunrise" type="article"
+  schema={[article({ ...page, headline }), breadcrumbs([{ name: 'Investor guide', path: '/investor-guide' }, { name: page.name, path: page.path }]), faqPage(faqs)]}>
+
+  <section class="on-light wrap pb-section pt-36 lg:pt-44">
+    <h1 class="max-w-[16ch] text-hero font-light">{headline}</h1>
+    <p class="mt-8 max-w-measure font-serif text-lede text-charcoal">An off-plan home can qualify you for the Golden Visa in Abu Dhabi, but only once you have paid at least AED 2 million to the developer. The price in the contract is not enough on its own.</p>
+    <Byline {...page} class="mt-6" />
+    <Figure src={skyline} alt="Mangroves in front of the Abu Dhabi skyline at sunrise" class="-mx-gutter mt-14" frame="aspect-[4/3] sm:aspect-[21/9]" eager />
+  </section>
+
+  <section id="worked-dates" class="on-light bg-alabaster">
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <h2 class="text-title">When each home reaches AED 2 million</h2>
+        <p class="mt-6 text-charcoal">O1 D1STRICT Tower 1 is sold on a 40/60 payment plan, so most of the price falls due on handover. At starting prices only the townhouses pass AED 2 million before then.</p>
+        <p class="mt-5"><a class="link font-medium" href="/projects/o1-district-tower-1#payment-plan">See the payment plan</a></p>
+      </div>
+      <div class="lg:col-span-8">
+        <table class="ledger">
+          <caption>Tower 1, at starting prices</caption>
+          <thead><tr><th scope="col">Residence</th><th scope="col" class="max-sm:hidden">Starting price</th><th scope="col" class="max-sm:hidden">Paid before handover</th><th scope="col">AED 2M paid by</th></tr></thead>
+          <tbody>{rows.map((r) => (
+            <tr>
+              <th scope="row">{r.name}<span class="nums mt-1 block font-sans text-[0.875rem] font-normal text-charcoal sm:hidden">{r.price}, {r.before} before handover</span></th>
+              <td class="whitespace-nowrap max-sm:hidden">{r.price}</td><td class="whitespace-nowrap max-sm:hidden">{r.before}</td><td>{r.when}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+        <p class="note mt-5 text-charcoal">Calculated from the published starting prices and payment plan. A higher price reaches the sum sooner. Dates are the developer’s and can move.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules" class="bg-night text-pearl">
+    <div class="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 class="text-title">The rules for property investors</h2>
+        <p class="mt-6 max-w-md text-pearl/80">The Abu Dhabi Residents Office lists this visa at 10 years. The UAE Government portal lists 5 years for real estate investment. The pages do not explain the difference, so ask the office which term applies to you.</p>
+        <p class="note mt-6 max-w-md text-pearl/75">Sources: <a class="link" href={goldenVisaSource.url} rel="noopener">{goldenVisaSource.text}</a>, checked {goldenVisaSource.checked}; <a class="link" href={federalVisaSource.url} rel="noopener">{federalVisaSource.text}</a>, updated {federalVisaSource.updated}.</p>
+      </div>
+      <DefinitionList items={goldenVisa} dark class="lg:col-span-7" />
+    </div>
+  </section>
+
+  <section id="documents" class="on-light wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="text-title">What you need to show</h2>
+      <p class="mt-6 max-w-md text-charcoal">The documents depend on whether the home is finished, mortgaged or still being built.</p>
+    </div>
+    <DefinitionList items={documents} class="lg:col-span-7" />
+  </section>
+
+  <section id="how-to-apply" class="on-light wrap grid gap-12 pb-section lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="text-title">How to apply</h2>
+      <p class="mt-6 max-w-md text-charcoal">Buying comes first. <a class="link" href="/investor-guide#buying-steps">Read the five steps to buy property in Abu Dhabi</a>.</p>
+    </div>
+    <DefinitionList items={steps} ordered class="lg:col-span-7" />
+  </section>
+
+  <div class="bg-alabaster"><Faq items={faqs} heading="Golden Visa questions" /></div>
+  <LeadForm intent="advisor" heading="Ask about the Golden Visa and Tower 1" text="Tell us your budget and timing. We will show you what each home would have you pay, and when." />
+</Layout>

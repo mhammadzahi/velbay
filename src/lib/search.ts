@@ -1,6 +1,6 @@
-import { faqId, guideFaqs, homeFaqs } from './faqs';
+import { faqId, goldenVisaFaqs, guideFaqs, homeFaqs } from './faqs';
 import { aed, aedM, sqft } from './format';
-import { adgm, buyingSteps, costs, fundamentals, goldenVisa, market, taxes, taxNote } from './market';
+import { adgm, buyingSteps, costs, freeholdAreas, fundamentals, goldenVisa, market, taxes, taxNote } from './market';
 import { getAreas, getPages, getProjects, getReem } from './pages';
 
 type Doc = { title: string; text: string; path: string; kind: string };
@@ -15,6 +15,7 @@ async function build(): Promise<Doc[]> {
   const [pages, projects, areas, reem] = await Promise.all([getPages(), getProjects(), getAreas(), getReem()]);
   const docs: Doc[] = pages.map((p) => ({ title: p.name, text: `${p.description} ${p.summary}`, path: p.path, kind: 'Page' }));
   const guide = '/investor-guide';
+  const visa = '/guides/golden-visa-off-plan';
   const seen = new Set<string>();
   const faqs = (path: string, items: { question: string; answer: string }[]) => {
     for (const f of items) if (!seen.has(f.question) && seen.add(f.question)) docs.push({ title: f.question, text: f.answer, path: `${path}#${faqId(f.question)}`, kind: 'Question' });
@@ -37,15 +38,17 @@ async function build(): Promise<Doc[]> {
     for (const x of [...n.education, ...n.healthcare]) docs.push({ title: x.name, text: `${x.note}. Schools, education and healthcare near ${n.name}.`, path: `${path}#schools-healthcare`, kind: 'Area' });
     faqs(path, n.faqs);
   }
-  const facts = (anchor: string, prefix: string, items: { title: string; text: string }[]) =>
-    items.forEach((f) => docs.push({ title: `${prefix}: ${f.title}`, text: f.text, path: `${guide}#${anchor}`, kind: 'Guide' }));
+  const facts = (anchor: string, prefix: string, items: { title: string; text: string }[], page = guide) =>
+    items.forEach((f) => docs.push({ title: `${prefix}: ${f.title}`, text: f.text, path: `${page}#${anchor}`, kind: 'Guide' }));
   facts('market', 'Abu Dhabi market', market.map((m) => ({ title: m.value, text: `${m.label}. ${m.detail}` })));
-  facts('golden-visa', 'Golden Visa', goldenVisa);
+  facts('rules', 'Golden Visa', goldenVisa, visa);
+  facts('freehold-areas', 'Buying in Abu Dhabi', [{ title: 'Freehold areas for foreigners', text: `${freeholdAreas.join(', ')}.` }]);
   facts('tax', 'Tax', taxes.map((t) => ({ title: `${t.item.replace('*', '')} ${t.rate}`, text: taxNote.replace('* ', '') })));
   facts('costs', 'Buying costs', costs);
   facts('adgm', 'ADGM', adgm);
   facts('fundamentals', 'Abu Dhabi', fundamentals);
   facts('buying-steps', 'How to buy', buyingSteps);
+  faqs(visa, goldenVisaFaqs);
   faqs(guide, guideFaqs);
   faqs('/', homeFaqs(projects[0].data, reem));
   return docs;

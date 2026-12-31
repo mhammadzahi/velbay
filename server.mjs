@@ -121,6 +121,8 @@ const missingMarkdown = (req, res) => {
 const DISCOVERY = '</.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"';
 
 const server = http.createServer((req, res) => {
+  // Browsers then use HTTPS only, for a year. Nginx sets the forwarded scheme, so local HTTP is not affected.
+  if (req.headers['x-forwarded-proto'] === 'https') res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   let path;
   try {
     path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
