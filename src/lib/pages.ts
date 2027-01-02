@@ -57,7 +57,7 @@ export const staticPages = {
     description: 'What Velbay learns when you visit this site or send an enquiry, which analytics cookies it uses, how to refuse them, and how to have your details deleted.',
     summary: 'What the site records, analytics cookies and how to refuse them, and how to have details deleted',
     published: new Date('2026-12-31'),
-    updated: new Date('2026-12-31'),
+    updated: new Date('2027-01-02'),
   },
 } satisfies Record<string, PageInfo>;
 

@@ -3,9 +3,10 @@ import { analytics, site } from '@/lib/site';
 
 /**
  * Google Tag Manager, which holds the Google Analytics tag, and Microsoft Clarity.
- * - They start once the page has loaded, and only on the public address, so tests are not counted.
+ * - They start when the visitor first scrolls, taps, types or moves the pointer, so they never slow the page down
+ *   while it loads. Visits without any of these are not counted. Only on the public address, so tests are not either.
  * - Devices on a UK or European time zone, or on none, are asked first: nothing loads until they accept.
- *   Elsewhere they start at once. "Cookie choices" in the footer changes the answer anywhere.
+ *   Elsewhere they start without asking. "Cookie choices" in the footer changes the answer anywhere.
  * - Advertising storage is always denied. /privacy describes all of this: keep the two in step.
  */
 const vars = { gtm: analytics.gtm, clarityId: analytics.clarity, host: new URL(site.url).hostname };
@@ -57,7 +58,10 @@ const vars = { gtm: analytics.gtm, clarityId: analytics.clarity, host: new URL(s
       window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
       add(`https://www.clarity.ms/tag/${clarityId}`);
     };
-    const startAfterLoad = () => (document.readyState === 'complete' ? start() : addEventListener('load', start, { once: true }));
+    const SIGNS = ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown'];
+    const wait = () => SIGNS.forEach((s) => addEventListener(s, wake, { passive: true, capture: true }));
+    const stopWaiting = () => SIGNS.forEach((s) => removeEventListener(s, wake, { capture: true }));
+    const wake = () => { stopWaiting(); setTimeout(start); }; // after the browser has answered the visitor
 
     const forget = () => {
       const root = host.replace(/^www\./, '');
@@ -70,8 +74,8 @@ const vars = { gtm: analytics.gtm, clarityId: analytics.clarity, host: new URL(s
       if (!answer) return;
       try { localStorage.setItem(KEY, `${answer} ${Date.now()}`); } catch {}
       box.hidden = true;
-      if (answer === 'yes') return startAfterLoad();
-      removeEventListener('load', start);
+      if (answer === 'yes') return start();
+      stopWaiting();
       forget();
       if (started) location.reload(); // the only sure way to stop scripts that already run
     });
@@ -81,7 +85,7 @@ const vars = { gtm: analytics.gtm, clarityId: analytics.clarity, host: new URL(s
     }
 
     const answer = read();
-    if (answer === 'yes' || (!answer && !mustAsk())) startAfterLoad();
+    if (answer === 'yes' || (!answer && !mustAsk())) wait();
     else if (answer === 'no') forget();
     else box.hidden = false;
   }

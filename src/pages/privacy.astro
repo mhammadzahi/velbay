@@ -12,6 +12,8 @@ const cookies = [
   { name: '_clck', by: 'Microsoft Clarity', use: 'Keeps a visitor number across visits', kept: 'Up to 1 year' },
   { name: '_clsk', by: 'Microsoft Clarity', use: 'Joins page views into one recording', kept: '1 day' },
   { name: 'CLID', by: 'Microsoft Clarity, on its own domain clarity.ms', use: 'Recognises a browser on sites that use Clarity', kept: 'Up to 1 year' },
+  { name: 'MUID, SRM_B', by: 'Microsoft, on clarity.ms and bing.com', use: 'Recognise a browser across Microsoft sites. Microsoft says it uses MUID for advertising and site analytics', kept: 'About 13 months' },
+  { name: 'SM, MR, ANONCHK', by: 'Microsoft, on clarity.ms and bing.com', use: 'Keep MUID in step between those sites', kept: 'From 10 minutes to 7 days, or until you close the browser' },
 ];
 ---
 <Layout title={page.title} description={page.description} dates={page} schema={[breadcrumbs([{ name: page.name, path: page.path }])]}>
@@ -39,8 +41,8 @@ const cookies = [
           <tr><th scope="row" class="!font-sans !text-[0.9375rem]">{c.name}</th><td>{c.use} ({c.by})</td><td>{c.kept}</td></tr>
         ))}</tbody>
       </table>
-      <p>If your device is set to a UK or European time zone, hides its time zone, or sends the Global Privacy Control signal, we ask first, and neither service loads unless you accept. Elsewhere they start when you open a page. Wherever you are, you can change your mind with “Cookie choices” at the foot of every page. If you decline, both services stop and we delete their cookies from this site. We cannot delete CLID, because it belongs to clarity.ms; you can remove it in your browser’s settings.</p>
-      <p>Your answer is saved in your browser for a year so that we do not have to ask again. We show no advertising, and we tell both services that storage for advertising is refused.</p>
+      <p>If your device is set to a UK or European time zone, hides its time zone, or sends the Global Privacy Control signal, we ask first, and neither service loads unless you accept. Elsewhere they start when you first scroll, tap, type or move the pointer on a page. Wherever you are, you can change your mind with “Cookie choices” at the foot of every page. If you decline, both services stop and we delete their cookies from this site. We cannot delete the cookies on clarity.ms and bing.com, because they belong to Microsoft; you can remove them in your browser’s settings.</p>
+      <p>Your answer is saved in your browser for a year so that we do not have to ask again. We show no advertising, and we tell both services that storage for advertising is refused. Clarity still sets the Microsoft cookies listed above. <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies" rel="noopener">Microsoft explains each one</a>.</p>
 
       <h2 id="server">What our server records</h2>
       <p>Like most websites, our server keeps a log of requests: the IP address, the time, the address requested, the page you came from and the browser. If you use the search, your search words are part of that address. We use the log to keep the site secure and to find faults.</p>

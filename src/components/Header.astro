@@ -5,6 +5,7 @@ interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
 const path = Astro.url.pathname;
 ---
+<div data-page-top aria-hidden="true" class="pointer-events-none absolute left-0 top-0 h-[60px] w-px"></div>
 <header data-header data-overlay={overlay ? '' : undefined} class="site-header fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500">
   <div class="wrap flex h-20 items-center justify-between gap-8">
     <a href="/" class="shrink-0 py-3" aria-label="Velbay home"><Logo class="h-[1.6rem] w-auto" /></a>
@@ -45,9 +46,9 @@ const path = Astro.url.pathname;
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]');
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
-  const paint = () => header?.toggleAttribute('data-solid', window.scrollY > 60);
-  paint();
-  window.addEventListener('scroll', paint, { passive: true });
+  // Solid once the top 60 pixels are out of view. Reading scrollY here would force an extra layout while the page loads.
+  const top = document.querySelector('[data-page-top]');
+  if (top) new IntersectionObserver(([e]) => header?.toggleAttribute('data-solid', !e.isIntersecting)).observe(top);
   document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
   document.querySelector('[data-menu-close]')?.addEventListener('click', () => menu?.close());
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.close()));
