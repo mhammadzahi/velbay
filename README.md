@@ -8,6 +8,7 @@ npm run dev               # http://localhost:4321
 npm run check             # type check
 npm run build && npm start
 npm run check:endpoints   # requests every public URL: status, content type, syntax
+npm run check:schema      # structured data: Schema.org rules, and the same facts as the page
 npm run lighthouse        # every page, mobile and desktop, median of 3 (needs: npm i -g lighthouse)
 npm run indexnow          # tells Bing and others which pages to fetch (the deploy script does this)
 ```

@@ -1,6 +1,5 @@
 ---
 import { getEntry } from 'astro:content';
-import { getImage } from 'astro:assets';
 import Layout from '@/layouts/Layout.astro';
 import Figure from '@/components/Figure.astro';
 import UnitsTable from '@/components/UnitsTable.astro';
@@ -11,7 +10,7 @@ import Faq from '@/components/Faq.astro';
 import Byline from '@/components/Byline.astro';
 import LeadForm from '@/components/LeadForm.astro';
 import { breadcrumbs, faqPage, listing } from '@/lib/schema';
-import { site } from '@/lib/site';
+import { socialImage } from '@/lib/images';
 import { aed, aedM, num, sqft } from '@/lib/format';
 import mangroves from '@/assets/o1/mangrove-towers.jpg';
 import canal from '@/assets/o1/canal.jpg';
@@ -29,9 +28,9 @@ const entry = (await getEntry('projects', 'o1-district-tower-1'))!;
 const p = entry.data;
 const { Content } = await entry.render();
 const reem = (await getEntry('neighborhoods', 'al-reem-island'))!.data;
-const og = await getImage({ src: p.heroImage, width: 1200, height: 900, format: 'jpg' });
+const lede = `${p.residencesTotal} freehold residences by ${p.developer} on ${p.island}, ${p.city}. From ${aedM(p.units[0].priceFrom)}.`;
 const schema = [
-  ...listing(p, entry.slug, new URL(og.src, site.url).href),
+  ...listing(p, entry.slug, { image: await socialImage(mangroves), description: lede }),
   breadcrumbs([{ name: p.name, path: `/projects/${entry.slug}` }]),
   faqPage(p.faqs),
 ];
@@ -58,7 +57,7 @@ const facts: [string, string][] = [
     <div class="wrap relative pb-14 pt-40">
       <h1 class="text-hero font-light">O1 D1STRICT <span class="block">Tower 1</span></h1>
       <div class="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <p class="max-w-xl font-serif text-lede">{p.residencesTotal} freehold residences by {p.developer} on {p.island}, {p.city}. From {aedM(p.units[0].priceFrom)}.</p>
+        <p class="max-w-xl font-serif text-lede">{lede}</p>
         <a href="#enquire" class="btn-gold">Request brochure and availability</a>
       </div>
     </div>
@@ -93,7 +92,7 @@ const facts: [string, string][] = [
       <UnitsTable project={p} full />
       <div class="mt-20 space-y-20">
         {p.units.map((u) => (
-          <article class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <article id={u.id} class="grid gap-8 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-4">
               <h3 class="text-heading">{u.name}</h3>
               <p class="nums mt-2 font-medium">{sqft(u.sizeMin, u.sizeMax)}, from {aedM(u.priceFrom)}</p>

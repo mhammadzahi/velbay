@@ -2,11 +2,11 @@
 import Layout from '@/layouts/Layout.astro';
 import LeadForm from '@/components/LeadForm.astro';
 import { staticPages } from '@/lib/pages';
-import { abs, breadcrumbs } from '@/lib/schema';
+import { breadcrumbs, contactPage } from '@/lib/schema';
 import lobby from '@/assets/o1/uae.jpg';
 ---
 <Layout overlay title={staticPages.contact.title} description={staticPages.contact.description} dates={staticPages.contact}
   image={lobby}
-  schema={[{ '@type': 'ContactPage', name: 'Private enquiries', url: abs('/contact') }, breadcrumbs([{ name: 'Private enquiries', path: '/contact' }])]}>
+  schema={[contactPage('Private enquiries'), breadcrumbs([{ name: 'Private enquiries', path: '/contact' }])]}>
   <LeadForm level="h1" class="pt-16" intent="viewing" heading="Private enquiries" text="Ask for the Tower 1 brochure and availability, speak with an advisor, or arrange a consultation in person or by video." image={lobby} imageAlt="The vaulted lobby of O1 D1STRICT Tower 1 beneath a glass chandelier" />
 </Layout>

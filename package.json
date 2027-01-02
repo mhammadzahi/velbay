@@ -13,6 +13,7 @@
     "preview": "node server.mjs",
     "start": "node server.mjs",
     "check:endpoints": "node scripts/check-endpoints.mjs",
+    "check:schema": "node scripts/check-schema.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },

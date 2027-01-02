@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import SearchForm from '@/components/SearchForm.astro';
+import { breadcrumbs } from '@/lib/schema';
 import { search } from '@/lib/search';
 
 export const prerender = false;
@@ -11,7 +12,7 @@ const popular = ['Starting prices', 'Payment plan', 'Golden Visa', 'Registration
 ---
 <Layout title={query ? `${query} | Search Velbay` : 'Search Velbay | Homes, Prices and Rules in Abu Dhabi'}
   description="Search O1 D1STRICT Tower 1 residences, prices, payment plan and amenities, Al Reem Island, and Abu Dhabi buying rules."
-  image={null} noindex={!!query}>
+  image={null} noindex={!!query} schema={[breadcrumbs([{ name: 'Search', path: '/search' }])]}>
   <section class="on-light wrap min-h-[80svh] pb-section pt-36 lg:pt-44">
     <h1 class="mb-12 text-title">Search</h1>
     <SearchForm query={query} />

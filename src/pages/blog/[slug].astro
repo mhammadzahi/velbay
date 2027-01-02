@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
 import Figure from '@/components/Figure.astro';
@@ -12,7 +11,7 @@ import FullExample from '@/components/blog/FullExample.astro';
 import AttorneyCost from '@/components/blog/AttorneyCost.astro';
 import { getPosts, staticPages } from '@/lib/pages';
 import { blogPosting, breadcrumbs } from '@/lib/schema';
-import { site } from '@/lib/site';
+import { socialImage } from '@/lib/images';
 
 export const getStaticPaths = async () => (await getPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
 const { post } = Astro.props as { post: CollectionEntry<'blog'> };
@@ -20,11 +19,10 @@ const { data: b, slug } = post;
 const { Content, headings } = await post.render();
 const path = `/blog/${slug}`;
 const dates = { published: b.published, updated: b.updated };
-const social = new URL((await getImage({ src: b.image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src, site.url).href;
 const others = (await getPosts()).filter((p) => p.slug !== slug);
 ---
 <Layout title={b.seoTitle} description={b.seoDescription} dates={dates} image={b.image} imageAlt={b.alt} type="article"
-  schema={[blogPosting({ ...dates, path, headline: b.name, description: b.seoDescription, image: social, sources: b.sources }), breadcrumbs([{ name: staticPages.blog.name, path: '/blog' }, { name: b.name, path }])]}>
+  schema={[blogPosting({ ...dates, path, headline: b.name, description: b.seoDescription, image: await socialImage(b.image), sources: b.sources }), breadcrumbs([{ name: staticPages.blog.name, path: '/blog' }, { name: b.name, path }])]}>
 
   <article>
     <header class="on-light wrap pt-36 lg:pt-44">

@@ -12,6 +12,7 @@ import LeadForm from '@/components/LeadForm.astro';
 import { adgm, adgmSources, buyingSteps, costs, freeholdAreas, freeholdSource, fundamentals, goldenVisa, goldenVisaSource, market, marketSources, taxes, taxNote } from '@/lib/market';
 import { guideFaqs as faqs } from '@/lib/faqs';
 import { staticPages } from '@/lib/pages';
+import { socialImage } from '@/lib/images';
 import { article, breadcrumbs, faqPage } from '@/lib/schema';
 import terrace from '@/assets/area/terrace.jpg';
 import desk from '@/assets/area/desk.jpg';
@@ -24,7 +25,7 @@ const { guide } = staticPages;
 ---
 <Layout title={guide.title} description={guide.description} dates={guide}
   image={terrace} imageAlt="Three investors looking over the Abu Dhabi skyline" type="article"
-  schema={[article({ ...guide, headline: 'How to buy property in Abu Dhabi' }), breadcrumbs([{ name: 'Investor guide', path: '/investor-guide' }]), faqPage(faqs)]}>
+  schema={[article({ ...guide, image: await socialImage(terrace), headline: 'How to buy property in Abu Dhabi' }), breadcrumbs([{ name: 'Investor guide', path: '/investor-guide' }]), faqPage(faqs)]}>
 
   <section class="on-light wrap pb-section pt-36 lg:pt-44">
     <h1 class="max-w-[16ch] text-hero font-light">How to buy property in Abu Dhabi</h1>

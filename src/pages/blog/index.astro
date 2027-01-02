@@ -7,11 +7,12 @@ import { blog, breadcrumbs } from '@/lib/schema';
 
 const page = staticPages.blog;
 const posts = await getPosts();
+const heading = 'Buying off-plan in Abu Dhabi, explained';
 ---
 <Layout title={page.title} description={page.description} dates={page} image={posts[0].data.image} imageAlt={posts[0].data.alt}
-  schema={[blog({ name: 'Velbay blog', description: page.description }, posts.map((p) => ({ path: `/blog/${p.slug}`, ...p.data }))), breadcrumbs([{ name: page.name, path: page.path }])]}>
+  schema={[blog({ name: heading, description: page.description }, posts.map((p) => ({ path: `/blog/${p.slug}`, ...p.data }))), breadcrumbs([{ name: page.name, path: page.path }])]}>
   <section class="on-light wrap pb-section pt-36 lg:pt-44">
-    <h1 class="max-w-[18ch] text-title">Buying off-plan in Abu Dhabi, explained</h1>
+    <h1 class="max-w-[18ch] text-title">{heading}</h1>
     <p class="mt-8 max-w-measure font-serif text-lede text-charcoal">Contracts, mortgages and buying from abroad. Each article answers one question, shows the sums and links to the official source.</p>
     <Byline {...page} class="mt-6" />
     <ul class="mt-16">

@@ -4,6 +4,7 @@ import { site } from './site';
 
 type Node = Record<string, unknown>;
 export const abs = (path: string) => new URL(path, site.url).href.replace(/\/$/, '');
+const SITE = { '@id': `${site.url}/#website` };
 const ORG = `${site.url}/#organization`;
 const AUTHOR = `${site.url}/#author`;
 const ABU_DHABI = { '@type': 'City', name: 'Abu Dhabi', sameAs: 'https://www.wikidata.org/wiki/Q1519' };
@@ -14,8 +15,8 @@ export const organization = (): Node => ({
   name: site.name,
   alternateName: site.domain,
   url: site.url,
-  logo: { '@type': 'ImageObject', url: `${site.url}/icon.png`, width: 512, height: 512 },
-  description: site.description,
+  logo: { '@type': 'ImageObject', url: `${site.url}/icon.png` },
+  description: site.tagline,
   areaServed: ABU_DHABI,
   ...(site.email && { email: site.email }),
   ...(site.phone && { telephone: site.phone }),
@@ -34,11 +35,13 @@ export const website = (): Node => ({
   },
 });
 
-export const article = (a: { path: string; headline: string; description: string; published: Date; updated: Date; about?: Node }): Node => ({
+export const article = (a: { path: string; headline: string; description: string; published: Date; updated: Date; image: string; about?: Node }): Node => ({
   '@type': 'Article',
   '@id': `${abs(a.path)}#article`,
   headline: a.headline,
   description: a.description,
+  image: a.image,
+  isPartOf: SITE,
   mainEntityOfPage: abs(a.path),
   inLanguage: 'en',
   datePublished: day(a.published),
@@ -48,10 +51,9 @@ export const article = (a: { path: string; headline: string; description: string
   ...(a.about && { about: a.about }),
 });
 
-export const blogPosting = (a: Parameters<typeof article>[0] & { image: string; sources: { title: string; url: string }[] }): Node => ({
+export const blogPosting = (a: Parameters<typeof article>[0] & { sources: { title: string; url: string }[] }): Node => ({
   ...article(a),
   '@type': 'BlogPosting',
-  image: a.image,
   isPartOf: { '@id': `${abs('/blog')}#blog` },
   citation: a.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
 });
@@ -85,57 +87,73 @@ export const reemPlace = (n: CollectionEntry<'neighborhoods'>['data']): Node => 
   name: `${n.name}, Abu Dhabi`,
   description: n.summary,
   url: abs('/neighborhoods/al-reem-island'),
-  ...(n.coordinates && { geo: { '@type': 'GeoCoordinates', latitude: n.coordinates.lat, longitude: n.coordinates.lng } }),
   containedInPlace: ABU_DHABI,
 });
 
-export const listing = (p: CollectionEntry<'projects'>['data'], slug: string, image: string): Node[] => {
+export const contactPage = (name: string): Node => ({ '@type': 'ContactPage', '@id': `${abs('/contact')}#page`, name, url: abs('/contact'), isPartOf: SITE });
+
+/**
+ * A project page. Every value comes from the collection entry the page is drawn from.
+ * Offers hang on the listing and point to each home by URL: Schema.org lets itemOffered name a
+ * Product or Service, not a home. Prices are starting prices, so they are minimums, and availability is not published.
+ */
+export const listing = (p: CollectionEntry<'projects'>['data'], slug: string, page: { image: string; description: string }): Node[] => {
   const url = abs(`/projects/${slug}`);
+  const developer = `${url}#developer`;
   const address = { '@type': 'PostalAddress', streetAddress: p.island, addressLocality: p.city, addressCountry: 'AE' };
-  const geo = { '@type': 'GeoCoordinates', latitude: p.coordinates.lat, longitude: p.coordinates.lng };
+  const fact = (name: string, value: string) => ({ '@type': 'PropertyValue', name, value });
   return [
     {
       '@type': 'RealEstateListing',
       '@id': `${url}#listing`,
       url,
       name: `${p.name}, ${p.island}, ${p.city}`,
-      description: p.summary,
+      description: p.seoDescription,
       datePosted: day(p.published),
       datePublished: day(p.published),
       dateModified: day(p.updated),
       author: author(),
-      image,
-      inLanguage: 'en',
       publisher: { '@id': ORG },
-      about: { '@id': `${url}#building` },
-      mainEntity: p.units.map((u) => ({ '@id': `${url}#${u.id}` })),
+      image: page.image,
+      inLanguage: 'en',
+      isPartOf: SITE,
+      mainEntity: { '@id': `${url}#building` },
+      mentions: { '@id': developer },
+      offers: p.units.map((u) => ({
+        '@type': 'Offer',
+        '@id': `${url}#offer-${u.id}`,
+        name: `${u.name}, ${p.name}`,
+        url: `${url}#${u.id}`,
+        priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'AED', minPrice: u.priceFrom },
+      })),
     },
+    { '@type': 'Organization', '@id': developer, name: p.developer },
     {
       '@type': 'ApartmentComplex',
       '@id': `${url}#building`,
+      url,
       name: p.name,
-      description: p.summary,
-      image,
+      description: page.description,
+      image: page.image,
       address,
-      geo,
-      numberOfAccommodationUnits: p.residencesTotal,
+      geo: { '@type': 'GeoCoordinates', latitude: p.coordinates.lat, longitude: p.coordinates.lng },
+      numberOfAccommodationUnits: { '@type': 'QuantitativeValue', value: p.residencesTotal },
+      additionalProperty: [fact('Developer', p.developer), fact('Anticipated completion', p.completion)],
       containedInPlace: { '@type': 'Place', ...(p.area && { '@id': `${abs(`/neighborhoods/${p.area}`)}#place` }), name: `${p.island}, ${p.city}` },
+      containsPlace: p.units.map((u) => ({ '@id': `${url}#${u.id}` })),
       amenityFeature: p.amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: `${a.name} (${a.country})`, value: true })),
     },
     ...p.units.map((u) => ({
       '@type': u.kind === 'townhouse' ? 'SingleFamilyResidence' : 'Apartment',
       '@id': `${url}#${u.id}`,
+      url: `${url}#${u.id}`,
       name: `${u.name}, ${p.name}`,
       description: u.description,
       address,
-      geo,
       numberOfBedrooms: u.bedrooms,
       floorSize: { '@type': 'QuantitativeValue', minValue: u.sizeMin, maxValue: u.sizeMax, unitCode: 'FTK' },
-      potentialAction: {
-        '@type': 'BuyAction',
-        target: `${url}#enquire`,
-        priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'AED', minPrice: u.priceFrom },
-      },
+      amenityFeature: u.features.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+      containedInPlace: { '@id': `${url}#building` },
     })),
   ];
 };

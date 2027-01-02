@@ -10,6 +10,7 @@ import UnitsTable from '@/components/UnitsTable.astro';
 import Byline from '@/components/Byline.astro';
 import LeadForm from '@/components/LeadForm.astro';
 import { adgm, adgmSources } from '@/lib/market';
+import { socialImage } from '@/lib/images';
 import { article, breadcrumbs, faqPage, reemPlace } from '@/lib/schema';
 import almaryah from '@/assets/area/al-maryah.jpg';
 import campus from '@/assets/area/campus.jpg';
@@ -47,7 +48,7 @@ const culture = [
 ];
 ---
 <Layout title={n.seoTitle!} description={n.seoDescription!} dates={dates} image={waterfront} type="article"
-  schema={[article({ ...dates, path: '/neighborhoods/al-reem-island', headline: 'Al Reem Island', description: n.seoDescription! }), reemPlace(n), breadcrumbs([{ name: n.name, path: '/neighborhoods/al-reem-island' }]), faqPage(n.faqs)]}>
+  schema={[article({ ...dates, path: '/neighborhoods/al-reem-island', headline: 'Al Reem Island', description: n.seoDescription!, image: await socialImage(n.image!), about: { '@id': reemPlace(n)['@id'] } }), reemPlace(n), breadcrumbs([{ name: n.name, path: '/neighborhoods/al-reem-island' }]), faqPage(n.faqs)]}>
 
   <section class="on-light wrap grid gap-10 pb-section pt-36 lg:grid-cols-12 lg:pt-44">
     <h1 class="text-hero font-light lg:col-span-7">Al Reem Island</h1>

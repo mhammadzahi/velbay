@@ -10,9 +10,10 @@ export const site = {
   url,
   description:
     'Velbay presents a private selection of new residential developments in Abu Dhabi, with sourced market data for international buyers.',
+  tagline: 'New residential developments in Abu Dhabi, presented with the numbers and their sources.', // footer and Organization markup
   author: 'Mohamed Zahi',
   email: 'info@velbay.com' as string | null, // also receives the enquiries, unless LEAD_TO is set
-  phone: null as string | null, // E.164, e.g. +9712xxxxxxx
+  phone: '+971509267545' as string | null, // E.164
   whatsapp: null as string | null, // digits only
   address: null as string | null,
   licence: null as string | null, // brokerage licence / advertising permit no.

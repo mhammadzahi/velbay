@@ -10,6 +10,7 @@ import { federalVisaSource, goldenVisa, goldenVisaSource } from '@/lib/market';
 import { goldenVisaFaqs as faqs } from '@/lib/faqs';
 import { aedM, GOLDEN_VISA_THRESHOLD } from '@/lib/format';
 import { staticPages } from '@/lib/pages';
+import { socialImage } from '@/lib/images';
 import { article, breadcrumbs, faqPage } from '@/lib/schema';
 import skyline from '@/assets/area/skyline.jpg';
 
@@ -37,7 +38,7 @@ const steps = [
 ];
 ---
 <Layout title={page.title} description={page.description} dates={page} image={skyline} imageAlt="Mangroves in front of the Abu Dhabi skyline at sunrise" type="article"
-  schema={[article({ ...page, headline }), breadcrumbs([{ name: 'Investor guide', path: '/investor-guide' }, { name: page.name, path: page.path }]), faqPage(faqs)]}>
+  schema={[article({ ...page, headline, image: await socialImage(skyline) }), breadcrumbs([{ name: 'Investor guide', path: '/investor-guide' }, { name: page.name, path: page.path }]), faqPage(faqs)]}>
 
   <section class="on-light wrap pb-section pt-36 lg:pt-44">
     <h1 class="max-w-[16ch] text-hero font-light">{headline}</h1>
